@@ -1,0 +1,31 @@
+{
+  "events": [
+    {
+      "id": "evt-01",
+      "date": "[Date Placeholder]",
+      "category": "Technical",
+      "department": "B.C.A.",
+      "title": "Annual Tech Symposium & Project Showcase [Placeholder]",
+      "description": "Placeholder event: Update with verified coding workshops, project exhibitions, and guest lectures held by the B.C.A. department.",
+      "image": "assets/images/bca-lab.jpg"
+    },
+    {
+      "id": "evt-02",
+      "date": "[Date Placeholder]",
+      "category": "Healthcare",
+      "department": "Nursing",
+      "title": "Lamp Lighting & Health Awareness Camp [Placeholder]",
+      "description": "Placeholder event: Update with verified nursing orientation ceremonies, community health drives, and clinical workshops.",
+      "image": "assets/images/nursing-stethoscope.jpg"
+    },
+    {
+      "id": "evt-03",
+      "date": "[Date Placeholder]",
+      "category": "Campus Life",
+      "department": "All Wings",
+      "title": "Cultural & Academic Orientation Week [Placeholder]",
+      "description": "Placeholder event: Update with verified annual day programs, library orientations, and student seminar dates.",
+      "image": "assets/images/campus-life.jpg"
+    }
+  ]
+}

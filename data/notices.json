@@ -1,0 +1,28 @@
+{
+  "notices": [
+    {
+      "id": "notice-01",
+      "date": "[YYYY-MM-DD Placeholder]",
+      "category": "Admissions",
+      "title": "Academic Admissions Inquiry Desk — Update Official Schedule in data/notices.json",
+      "summary": "Placeholder notice: Replace this entry with verified admission dates, GCAS/university circulars, and official prospectus PDF links.",
+      "urgent": true
+    },
+    {
+      "id": "notice-02",
+      "date": "[YYYY-MM-DD Placeholder]",
+      "category": "Academics",
+      "title": "Academic Calendar & Internal Assessment Schedule [Placeholder]",
+      "summary": "Placeholder notice: Publish verified university examination timetables and semester commencement circulars here.",
+      "urgent": false
+    },
+    {
+      "id": "notice-03",
+      "date": "[YYYY-MM-DD Placeholder]",
+      "category": "Campus",
+      "title": "Student Orientation & Campus Guidelines [Placeholder]",
+      "summary": "Placeholder notice: Update with verified orientation dates, uniform/lab guidelines, and library registration schedules.",
+      "urgent": false
+    }
+  ]
+}

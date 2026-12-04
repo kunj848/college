@@ -1,0 +1,166 @@
+{
+  "departments": [
+    {
+      "id": "bca",
+      "slug": "bca.php",
+      "code": "B.C.A.",
+      "name": "Department of Computer Applications",
+      "short_title": "Bachelor of Computer Applications",
+      "gujarati_title": "કમ્પ્યુટર એપ્લિકેશન વિભાગ",
+      "theme_accent": "technology",
+      "duration_placeholder": "[3 / 4 Years — Verify NEP Structure]",
+      "intake_placeholder": "[Sanctioned Intake Placeholder]",
+      "affiliation_placeholder": "[Affiliated University Placeholder]",
+      "eligibility_placeholder": "[Official 10+2 Eligibility Criteria Placeholder — Update via Admission Prospectus]",
+      "image": "assets/images/bca-coding.jpg",
+      "summary": "Building strong foundations in software engineering, database architecture, web technologies, cloud fundamentals, and analytical problem-solving through project-led laboratory learning.",
+      "pillars": [
+        {
+          "title": "Programming & Logic",
+          "description": "Structured coding foundations spanning C, C++, Python, Java, and modern algorithmic thinking."
+        },
+        {
+          "title": "Full-Stack Web & Mobile",
+          "description": "Hands-on interface engineering with HTML5, CSS3, JavaScript, PHP, and responsive application design."
+        },
+        {
+          "title": "Data & Cloud Systems",
+          "description": "Relational database modeling, SQL fundamentals, networking concepts, and enterprise system architecture."
+        },
+        {
+          "title": "Industry Readiness",
+          "description": "Capstone software projects, technical seminars, version control workflows, and career mentorship."
+        }
+      ],
+      "curriculum_tracks": [
+        {
+          "stage": "Foundation Year (Semesters I – II)",
+          "focus": "Computational Thinking & Core Programming",
+          "topics": [
+            "Programming Fundamentals & Problem Solving",
+            "Computer Organization & Operating Systems",
+            "Web Markup, Styling & Client Scripting",
+            "Discrete Mathematics & Digital Logic"
+          ],
+          "note": "[Placeholder syllabus outline — replace with official university syllabus]"
+        },
+        {
+          "stage": "Intermediate Year (Semesters III – IV)",
+          "focus": "Software Architecture & Data Systems",
+          "topics": [
+            "Object-Oriented Programming & Data Structures",
+            "Database Management Systems (RDBMS)",
+            "Server-Side Web Development & PHP",
+            "Computer Networks & Software Engineering"
+          ],
+          "note": "[Placeholder syllabus outline — replace with official university syllabus]"
+        },
+        {
+          "stage": "Advanced Year (Semesters V – VI)",
+          "focus": "Modern Frameworks & Capstone Delivery",
+          "topics": [
+            "Enterprise Application Frameworks",
+            "Information Security & Cloud Fundamentals",
+            "Data Analytics & Emerging Technologies",
+            "Guided Major Software Project & Viva"
+          ],
+          "note": "[Placeholder syllabus outline — replace with official university syllabus]"
+        }
+      ],
+      "careers": [
+        { "role": "Software & Web Developer", "domain": "Application Engineering" },
+        { "role": "Database & Systems Analyst", "domain": "Enterprise Data" },
+        { "role": "UI/UX & Frontend Engineer", "domain": "Digital Products" },
+        { "role": "QA & Test Automation Specialist", "domain": "Software Quality" },
+        { "role": "Cloud & IT Support Associate", "domain": "Infrastructure" },
+        { "role": "Higher Studies (M.C.A. / M.Sc. IT)", "domain": "Academic Progression" }
+      ]
+    },
+    {
+      "id": "nursing",
+      "slug": "nursing.php",
+      "code": "NURSING",
+      "name": "Department of Nursing Sciences",
+      "short_title": "Nursing Education Wing",
+      "gujarati_title": "નર્સિંગ વિભાગ",
+      "theme_accent": "healthcare",
+      "duration_placeholder": "[Program Duration Placeholder — Verify Official Curriculum]",
+      "intake_placeholder": "[Sanctioned Intake Placeholder]",
+      "affiliation_placeholder": "[University & Council Recognition Placeholder — Verify Before Publishing]",
+      "eligibility_placeholder": "[Official Academic & Age Eligibility Criteria Placeholder — Update via Prospectus]",
+      "image": "assets/images/nursing-lab.jpg",
+      "summary": "Cultivating skilled, ethical, and compassionate healthcare caregivers through structured anatomy foundations, supervised skills-lab demonstrations, and community health awareness.",
+      "pillars": [
+        {
+          "title": "Foundational Medical Sciences",
+          "description": "Structured classroom study in Anatomy, Physiology, Microbiology, Nutrition, and Biochemistry."
+        },
+        {
+          "title": "Nursing Foundations Lab",
+          "description": "Guided demonstration practice covering patient hygiene, vital monitoring, and foundational care procedures."
+        },
+        {
+          "title": "Community & Preventive Health",
+          "description": "Promoting public health awareness, maternal-child care concepts, and rural health outreach education."
+        },
+        {
+          "title": "Ethics & Patient Empathy",
+          "description": "Professional conduct, clinical communication, patient safety standards, and compassionate bedside manner."
+        }
+      ],
+      "curriculum_tracks": [
+        {
+          "stage": "Phase I — Pre-Clinical Foundations",
+          "focus": "Human Biology & Nursing Fundamentals",
+          "topics": [
+            "Anatomy & Physiology",
+            "Foundations of Nursing & First Aid",
+            "Nutrition & Applied Microbiology",
+            "Healthcare Communication & Ethics"
+          ],
+          "note": "[Placeholder curriculum overview — verify against official council syllabus]"
+        },
+        {
+          "stage": "Phase II — Core Care Disciplines",
+          "focus": "Medical-Surgical & Maternal-Child Concepts",
+          "topics": [
+            "Medical-Surgical Nursing Foundations",
+            "Pharmacology & Pathology Concepts",
+            "Child Health & Obstetric Care Principles",
+            "Skills Demonstration & Case Documentation"
+          ],
+          "note": "[Placeholder curriculum overview — verify against official council syllabus]"
+        },
+        {
+          "stage": "Phase III — Community & Professional Practice",
+          "focus": "Public Health, Leadership & Ward Readiness",
+          "topics": [
+            "Community Health Nursing Principles",
+            "Mental Health & Behavioral Sciences",
+            "Nursing Administration & Ward Management",
+            "Supervised Field & Practical Training [Verify Tie-ups]"
+          ],
+          "note": "[Placeholder curriculum overview — verify against official council syllabus]"
+        }
+      ],
+      "labs_showcase": [
+        {
+          "name": "Nursing Foundation Demonstration Lab",
+          "description": "Equipped for foundational patient care practice, vital-sign assessment, and sterile technique demonstrations."
+        },
+        {
+          "name": "Anatomy & Physiology Study Unit",
+          "description": "Structured anatomical models, charts, and skeletal specimens supporting visual biological learning."
+        },
+        {
+          "name": "Maternal, Child & Community Lab",
+          "description": "Dedicated simulation space for preventive healthcare education and family health counseling models."
+        },
+        {
+          "name": "Nutrition & Health Education Unit",
+          "description": "Practical instruction space focused on therapeutic nutrition planning and community wellness."
+        }
+      ]
+    }
+  ]
+}

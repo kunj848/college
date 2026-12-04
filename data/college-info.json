@@ -1,0 +1,83 @@
+{
+  "institution": {
+    "name": "N.D. Nakum Nursing & B.C.A. College",
+    "short_name": "N.D. Nakum College",
+    "gujarati_name": "એન. ડી. નાકુમ નર્સિંગ અને બી.સી.એ. કોલેજ",
+    "tagline": "Where Compassionate Healthcare Meets Digital Innovation",
+    "gujarati_tagline": "શિક્ષણ, સેવા અને સંસ્કારનું ઉત્તમ કેન્દ્ર",
+    "established_placeholder": "[Year Placeholder — Update in data/college-info.json]",
+    "trust_name_placeholder": "[Managing Trust Name Placeholder — Update in data/college-info.json]",
+    "affiliation_placeholder": "[University Affiliation Placeholder — Verify & Update]",
+    "nursing_council_placeholder": "[Nursing Regulatory Approval Placeholder — Verify & Update]",
+    "campus_type": "Co-Educational Higher Education Campus"
+  },
+  "contact": {
+    "address_line1": "[Campus Street / Road Placeholder]",
+    "city": "Sihor",
+    "district": "Bhavnagar",
+    "state": "Gujarat",
+    "postal_code": "364240",
+    "country": "India",
+    "phone_primary": "+91 00000 00000 [Placeholder]",
+    "phone_admissions": "+91 00000 00001 [Placeholder]",
+    "email_general": "info@ndnakumcollege.example [Placeholder]",
+    "email_admissions": "admissions@ndnakumcollege.example [Placeholder]",
+    "office_hours": "Monday – Saturday | 08:30 AM – 04:30 PM [Verify Hours]"
+  },
+  "stats_placeholders": [
+    {
+      "id": "programs",
+      "value": "02",
+      "suffix": "",
+      "label": "Core Academic Wings",
+      "note": "Nursing & Computer Applications"
+    },
+    {
+      "id": "student_strength",
+      "value": "[Update]",
+      "is_placeholder": true,
+      "label": "Enrolled Scholars",
+      "note": "Verified intake figure placeholder"
+    },
+    {
+      "id": "faculty_count",
+      "value": "[Update]",
+      "is_placeholder": true,
+      "label": "Dedicated Educators",
+      "note": "Verified faculty count placeholder"
+    },
+    {
+      "id": "labs",
+      "value": "[Update]",
+      "is_placeholder": true,
+      "label": "Specialized Labs",
+      "note": "Computing & Clinical Skills Labs"
+    }
+  ],
+  "about_timeline_placeholders": [
+    {
+      "phase": "Foundation Milestone [Year Placeholder]",
+      "title": "Establishment of the Institution",
+      "description": "Placeholder: Document the founding vision, trust resolution, and inaugural academic batch of N.D. Nakum College in data/college-info.json."
+    },
+    {
+      "phase": "Academic Expansion [Year Placeholder]",
+      "title": "Launch of Specialized Degree Streams",
+      "description": "Placeholder: Record the expansion into Computer Applications (B.C.A.) and Nursing education with dedicated laboratory infrastructure."
+    },
+    {
+      "phase": "Campus Modernization [Year Placeholder]",
+      "title": "Digital Computing & Skills Labs",
+      "description": "Placeholder: Add verified milestones regarding library expansion, computer center upgrades, and healthcare demonstration rooms."
+    },
+    {
+      "phase": "Present Era",
+      "title": "Shaping Future-Ready Professionals",
+      "description": "Continuing our dual commitment to compassionate clinical care and modern software engineering education in Gujarat."
+    }
+  ],
+  "seo": {
+    "canonical_base": "https://www.ndnakumcollege.example/",
+    "default_description": "N.D. Nakum Nursing & B.C.A. College — An educational institution uniting modern Computer Applications (B.C.A.) and compassionate Nursing education."
+  }
+}

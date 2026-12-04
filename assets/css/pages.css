@@ -1,0 +1,609 @@
+/* ==========================================================================
+   Page-Specific Editorial & Cinematic Layouts (Phase 2 Priority Pages)
+   ========================================================================== */
+
+/* Shared Hero Canvas Host */
+.three-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-bg-canvas);
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+/* Standard Subpage Cinematic Hero */
+.page-hero {
+  position: relative;
+  min-height: clamp(460px, 66vh, 660px);
+  padding-top: calc(var(--nav-height) + 5.5rem);
+  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+  display: flex;
+  align-items: center;
+  background: radial-gradient(circle at 75% 25%, rgba(40, 103, 165, 0.34), transparent 55%),
+              linear-gradient(155deg, #091223 0%, #101D35 55%, #163360 100%);
+  color: var(--clr-white);
+  overflow: hidden;
+  z-index: var(--z-content);
+}
+
+.page-hero__bg-glow {
+  position: absolute;
+  width: 540px;
+  height: 540px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(216, 181, 106, 0.16), transparent 68%);
+  top: -140px;
+  right: -120px;
+  pointer-events: none;
+}
+
+.page-hero__title {
+  font-size: var(--fs-h1);
+  color: var(--clr-white);
+  margin-bottom: 1.15rem;
+  max-width: 18ch;
+}
+
+.page-hero__lead {
+  font-size: var(--fs-lead);
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 58ch;
+  margin-bottom: 1.85rem;
+}
+
+/* ==========================================================================
+   PAGE 01: HOME (index.php)
+   ========================================================================== */
+.home-hero {
+  position: relative;
+  min-height: 100svh;
+  padding-top: calc(var(--nav-height) + 4.5rem);
+  padding-bottom: 4.5rem;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(145deg, rgba(8, 15, 29, 0.94) 0%, rgba(16, 29, 53, 0.88) 52%, rgba(24, 63, 114, 0.82) 100%);
+  color: var(--clr-white);
+  overflow: hidden;
+  z-index: var(--z-content);
+}
+
+.home-hero__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  opacity: 0.28;
+}
+
+.home-hero__backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+}
+
+.home-hero__mouse-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(620px circle at var(--mx, 50%) var(--my, 40%), rgba(216, 181, 106, 0.16), transparent 60%);
+}
+
+.home-hero__grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.85fr;
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+@media (max-width: 980px) {
+  .home-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.home-hero__title {
+  font-size: var(--fs-hero);
+  color: var(--clr-white);
+  margin-bottom: 1.25rem;
+  line-height: 1.07;
+}
+
+.home-hero__subtitle {
+  font-size: clamp(1.02rem, 1.4vw, 1.22rem);
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 54ch;
+  margin-bottom: 2rem;
+}
+
+.home-hero__cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.home-hero__visual-stack {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.home-hero__frame {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--border-gold-strong);
+  box-shadow: 0 28px 70px rgba(4, 10, 22, 0.55);
+}
+
+.home-hero__floating-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  border-radius: var(--radius-md);
+  background: rgba(16, 29, 53, 0.78);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-gold);
+}
+
+.scroll-indicator {
+  position: absolute;
+  left: 50%;
+  bottom: 1.6rem;
+  transform: translateX(-50%);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-accent);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.scroll-indicator__line {
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(180deg, var(--clr-gold), transparent);
+  animation: scrollDrop 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollDrop {
+  0%, 100% { transform: scaleY(0.5); opacity: 0.4; transform-origin: top; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* Marquee Band */
+.marquee-band {
+  position: relative;
+  background: var(--clr-deep-navy);
+  border-top: 1px solid rgba(216, 181, 106, 0.28);
+  border-bottom: 1px solid rgba(216, 181, 106, 0.28);
+  padding-block: 0.95rem;
+  overflow: hidden;
+  z-index: var(--z-content);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-accent);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.88);
+  white-space: nowrap;
+}
+
+.marquee-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--clr-gold);
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Home Dual Department 3D Cards */
+.dept-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+@media (max-width: 900px) {
+  .dept-showcase-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dept-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+  transform-style: preserve-3d;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, var(--tr-theme);
+}
+
+.dept-card:hover {
+  border-color: var(--border-gold-strong);
+  box-shadow: var(--shadow-lg), var(--shadow-gold);
+}
+
+.dept-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.dept-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.75s var(--ease-out-expo);
+}
+
+.dept-card:hover .dept-card__media img {
+  transform: scale(1.06);
+}
+
+.dept-card__tag {
+  position: absolute;
+  top: 1.1rem;
+  left: 1.1rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: rgba(16, 29, 53, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-gold);
+  color: var(--clr-gold-light);
+  font-family: var(--font-accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dept-card__body {
+  padding: clamp(1.5rem, 2.8vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.85rem;
+}
+
+.dept-card__list {
+  display: grid;
+  gap: 0.5rem;
+  margin-block: 0.5rem 1.25rem;
+}
+
+.dept-card__list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.dept-card__list li::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--clr-gold);
+  flex-shrink: 0;
+}
+
+/* Horizontal Academic Showcase */
+.horizontal-showcase {
+  overflow: hidden;
+}
+
+.horizontal-track {
+  display: flex;
+  gap: 1.5rem;
+  will-change: transform;
+}
+
+.showcase-slide {
+  flex: 0 0 clamp(290px, 34vw, 410px);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(216, 181, 106, 0.3);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.showcase-slide__num {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  color: var(--clr-gold);
+  line-height: 1;
+}
+
+@media (max-width: 960px) {
+  .horizontal-track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    transform: none !important;
+  }
+  .showcase-slide {
+    flex: initial;
+  }
+}
+
+@media (max-width: 640px) {
+  .horizontal-track {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Stats Band */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 960px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.stat-card {
+  padding: 1.75rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--clr-gold);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  transition: var(--tr-theme), transform 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+.stat-card__value {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  color: var(--clr-royal-blue);
+  line-height: 1.1;
+  margin-bottom: 0.45rem;
+}
+
+/* ==========================================================================
+   PAGE 02: ABOUT COLLEGE (about.php)
+   ========================================================================== */
+.about-split-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+@media (max-width: 960px) {
+  .about-split-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.editorial-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(2rem, 4vw, 3.75rem);
+  align-items: start;
+}
+
+@media (max-width: 920px) {
+  .editorial-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Animated Institutional Timeline */
+.timeline-wrapper {
+  position: relative;
+  max-width: 900px;
+  margin-inline: auto;
+  padding-left: 2.5rem;
+}
+
+.timeline-svg-rail {
+  position: absolute;
+  top: 0;
+  left: 11px;
+  width: 4px;
+  height: 100%;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.75rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -2.18rem;
+  top: 1.85rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--clr-gold);
+  border: 3px solid var(--bg-page);
+  box-shadow: 0 0 0 2px var(--clr-gold);
+}
+
+/* ==========================================================================
+   PAGE 03: ACADEMICS (academics.php)
+   ========================================================================== */
+.program-matrix-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.program-matrix-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(216, 181, 106, 0.08), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.program-matrix-card:hover::after {
+  opacity: 1;
+}
+
+.icon-badge {
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(24, 63, 114, 0.14), rgba(216, 181, 106, 0.2));
+  border: 1px solid var(--border-gold);
+  color: var(--clr-royal-blue);
+}
+
+/* ==========================================================================
+   PAGE 04: BCA DEPARTMENT (bca.php)
+   ========================================================================== */
+.bca-hero {
+  background: radial-gradient(circle at 80% 25%, rgba(59, 130, 246, 0.25), transparent 50%),
+              linear-gradient(155deg, #070E1C 0%, #0E1D38 60%, #153463 100%);
+}
+
+.tech-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+.tech-chip {
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  color: #DBEAFE;
+}
+
+.curriculum-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.curriculum-tab-btn {
+  padding: 0.72rem 1.3rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-family: var(--font-accent);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.curriculum-tab-btn.is-active {
+  background: var(--clr-royal-blue);
+  color: var(--clr-white);
+  border-color: var(--clr-gold);
+  box-shadow: var(--shadow-sm);
+}
+
+.curriculum-panel {
+  display: none;
+}
+
+.curriculum-panel.is-active {
+  display: block;
+}
+
+/* ==========================================================================
+   PAGE 05: NURSING DEPARTMENT (nursing.php)
+   ========================================================================== */
+.nursing-hero {
+  background: radial-gradient(circle at 78% 28%, rgba(20, 150, 138, 0.26), transparent 52%),
+              linear-gradient(155deg, #09172A 0%, #102744 58%, #15435B 100%);
+}
+
+.pulse-line-svg {
+  width: min(320px, 100%);
+  height: 44px;
+  margin-bottom: 1rem;
+}
+
+.pulse-line-path {
+  stroke: #5EEAD4;
+  stroke-width: 2.4;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nursing-care-card {
+  border-top: 3px solid var(--clr-nursing-accent);
+}

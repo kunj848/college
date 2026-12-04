@@ -1,0 +1,32 @@
+{
+  "achievements": [
+    {
+      "id": "ach-01",
+      "year": "[Year Placeholder]",
+      "category": "Academic",
+      "title": "University Examination Merit Recognition [Placeholder]",
+      "description": "Placeholder: Add verified student rank holders and university merit results only after official verification."
+    },
+    {
+      "id": "ach-02",
+      "year": "[Year Placeholder]",
+      "category": "Community",
+      "title": "Community Health & Digital Literacy Outreach [Placeholder]",
+      "description": "Placeholder: Document verified NSS, health awareness, or technical outreach initiatives conducted by students."
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "test-01",
+      "name": "[Student Name Placeholder]",
+      "program": "B.C.A. Program [Batch Placeholder]",
+      "quote": "Placeholder perspective: Replace with an authentic, verified student or alumni reflection after consent."
+    },
+    {
+      "id": "test-02",
+      "name": "[Student Name Placeholder]",
+      "program": "Nursing Program [Batch Placeholder]",
+      "quote": "Placeholder perspective: Replace with an authentic, verified nursing scholar reflection after consent."
+    }
+  ]
+}

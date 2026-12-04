@@ -1,0 +1,71 @@
+<?php
+/**
+ * Common HTML5 Document Head, Theme Bootstrap, Loader, Navbar & Barba Wrapper
+ * Expected variables before include:
+ *   $pageId (string)        e.g. 'home', 'about', 'academics', 'bca', 'nursing'
+ *   $pageTitle (string)     Page <title>
+ *   $pageDescription (string) Meta description
+ *   $pageNamespace (string) Barba namespace (defaults to $pageId)
+ */
+
+$pageId = $pageId ?? 'home';
+$pageNamespace = $pageNamespace ?? $pageId;
+$pageTitle = $pageTitle ?? $siteName;
+$pageDescription = $pageDescription ?? ($collegeInfo['seo']['default_description'] ?? '');
+$canonicalBase = rtrim($collegeInfo['seo']['canonical_base'] ?? 'https://www.ndnakumcollege.example', '/');
+$currentFile = basename($_SERVER['SCRIPT_NAME'] ?? 'index.php');
+$canonicalUrl = $canonicalBase . '/' . ($currentFile === 'index.php' ? '' : $currentFile);
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><?= esc($pageTitle) ?></title>
+  <meta name="description" content="<?= esc($pageDescription) ?>">
+  <meta name="theme-color" content="#101D35">
+  <link rel="canonical" href="<?= esc($canonicalUrl) ?>">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="<?= esc($pageTitle) ?>">
+  <meta property="og:description" content="<?= esc($pageDescription) ?>">
+  <meta property="og:site_name" content="<?= esc($siteName) ?>">
+  <meta property="og:url" content="<?= esc($canonicalUrl) ?>">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="<?= esc(asset('assets/images/crest.svg')) ?>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Gujarati:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <!-- Vendor Styles -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">
+
+  <!-- Core Design System Styles -->
+  <link rel="stylesheet" href="<?= esc(asset('assets/css/tokens.css')) ?>">
+  <link rel="stylesheet" href="<?= esc(asset('assets/css/base.css')) ?>">
+  <link rel="stylesheet" href="<?= esc(asset('assets/css/components.css')) ?>">
+  <link rel="stylesheet" href="<?= esc(asset('assets/css/pages.css')) ?>">
+</head>
+<body data-page="<?= esc($pageId) ?>">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Centralized WebGL Background Canvas -->
+  <canvas id="three-bg-canvas" class="three-bg-canvas" aria-hidden="true"></canvas>
+
+  <?php include __DIR__ . '/page-loader.php'; ?>
+  <?php include __DIR__ . '/announcement.php'; ?>
+  <?php include __DIR__ . '/navbar.php'; ?>
+
+  <!-- Barba Transition Curtain -->
+  <div class="barba-curtain" id="barba-curtain" aria-hidden="true">
+    <img src="<?= esc(asset('assets/images/crest.svg')) ?>" alt="" class="barba-curtain__seal">
+  </div>
+
+  <!-- Barba Wrapper -->
+  <div id="barba-wrapper" data-barba="wrapper">
+    <main id="main-content" class="barba-container" data-barba="container" data-barba-namespace="<?= esc($pageNamespace) ?>" data-page-id="<?= esc($pageId) ?>" data-page-title="<?= esc($pageTitle) ?>">

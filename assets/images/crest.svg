@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="N.D. Nakum College Crest">
+  <defs>
+    <linearGradient id="goldGrad" x1="12" y1="8" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2D99B"/>
+      <stop offset="50%" stop-color="#D8B56A"/>
+      <stop offset="100%" stop-color="#9E7B34"/>
+    </linearGradient>
+    <linearGradient id="navyGrad" x1="20" y1="14" x2="100" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#183F72"/>
+      <stop offset="100%" stop-color="#101D35"/>
+    </linearGradient>
+  </defs>
+  <path d="M60 8L104 24V58C104 84.5 85.2 103.8 60 112C34.8 103.8 16 84.5 16 58V24L60 8Z" fill="url(#navyGrad)" stroke="url(#goldGrad)" stroke-width="3"/>
+  <path d="M60 16L96 29.5V57.5C96 79.5 80.5 95.8 60 103C39.5 95.8 24 79.5 24 57.5V29.5L60 16Z" stroke="url(#goldGrad)" stroke-opacity="0.45" stroke-width="1.2"/>
+  <path d="M38 72C46 66 54 66 60 72C66 66 74 66 82 72V44C74 39 66 39 60 44C54 39 46 39 38 44V72Z" stroke="url(#goldGrad)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M60 44V72" stroke="url(#goldGrad)" stroke-width="2"/>
+  <circle cx="60" cy="31" r="4.5" fill="url(#goldGrad)"/>
+  <path d="M48 84H72" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round"/>
+</svg>

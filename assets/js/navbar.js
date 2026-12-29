@@ -18,11 +18,35 @@
 
   function updateActiveLinks(pageId) {
     document.querySelectorAll('[data-nav-id]').forEach(function (link) {
-      link.classList.toggle('is-active', link.getAttribute('data-nav-id') === pageId);
+      const matchAttr = link.getAttribute('data-match-ids') || link.getAttribute('data-nav-id') || '';
+      const ids = matchAttr.split(',').map(function (s) { return s.trim(); });
+      link.classList.toggle('is-active', ids.indexOf(pageId) !== -1);
+    });
+    document.querySelectorAll('[data-dropdown-id]').forEach(function (item) {
+      item.classList.toggle('is-active', item.getAttribute('data-dropdown-id') === pageId);
     });
     document.querySelectorAll('.mobile-drawer__link').forEach(function (link) {
       const href = link.getAttribute('href') || '';
-      const map = { home: 'index.php', about: 'about.php', academics: 'academics.php', bca: 'bca.php', nursing: 'nursing.php' };
+      const map = {
+        home: 'index.php',
+        about: 'about.php',
+        'vision-mission': 'vision-mission.php',
+        management: 'management.php',
+        principal: 'principal.php',
+        academics: 'academics.php',
+        bca: 'bca.php',
+        nursing: 'nursing.php',
+        gnm: 'gnm.php',
+        'pb-bsc-nursing': 'pb-bsc-nursing.php',
+        'bsc-nursing': 'bsc-nursing.php',
+        'msc-nursing': 'msc-nursing.php',
+        faculty: 'faculty.php',
+        events: 'events.php',
+        'student-activities': 'student-activities.php',
+        achievements: 'achievements.php',
+        gallery: 'gallery.php',
+        notices: 'notices.php'
+      };
       const target = map[pageId] || '';
       if (target && href.endsWith(target)) {
         link.classList.add('is-active');
@@ -98,13 +122,47 @@
       a.addEventListener('click', closeDrawer);
     });
 
+    drawer.querySelectorAll('.mobile-accordion__trigger').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const parent = btn.closest('.mobile-accordion');
+        if (!parent) return;
+        const isOpen = parent.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    });
+
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
         closeDrawer();
       }
     });
 
+    document.body.style.overflow = '';
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 1060 && drawer.classList.contains('is-open')) {
+        closeDrawer();
+      }
+    }, { passive: true });
+
     global.NDNavbarCloseDrawer = closeDrawer;
+  }
+
+  function closeAllDropdowns(dismissHover) {
+    const header = document.getElementById('site-header');
+    document.querySelectorAll('.nav-item.has-dropdown').forEach(function (item) {
+      item.classList.remove('is-open');
+      if (dismissHover) {
+        item.classList.add('is-dismissed');
+      }
+      const trigger = item.querySelector('.nav-link');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    });
+    if (header && document.activeElement && header.contains(document.activeElement)) {
+      if (typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
+    }
   }
 
   function initDropdownKeyboard() {
@@ -113,24 +171,42 @@
       if (!trigger) return;
 
       item.addEventListener('mouseenter', function () {
-        trigger.setAttribute('aria-expanded', 'true');
+        if (!item.classList.contains('is-dismissed')) {
+          trigger.setAttribute('aria-expanded', 'true');
+        }
       });
       item.addEventListener('mouseleave', function () {
         trigger.setAttribute('aria-expanded', 'false');
         item.classList.remove('is-open');
+        item.classList.remove('is-dismissed');
+      });
+      item.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeAllDropdowns(true);
+          trigger.focus();
+        }
       });
       trigger.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowDown') {
           e.preventDefault();
+          item.classList.remove('is-dismissed');
           item.classList.add('is-open');
           trigger.setAttribute('aria-expanded', 'true');
           const firstLink = item.querySelector('.nav-dropdown a');
           if (firstLink) firstLink.focus();
-        } else if (e.key === 'Escape') {
-          item.classList.remove('is-open');
-          trigger.setAttribute('aria-expanded', 'false');
         }
       });
+      item.querySelectorAll('.nav-dropdown__link, .nav-link').forEach(function (lnk) {
+        lnk.addEventListener('click', function () {
+          closeAllDropdowns(true);
+        });
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.nav-item.has-dropdown')) {
+        closeAllDropdowns(false);
+      }
     });
   }
 
@@ -168,6 +244,7 @@
   global.NDNavbar = {
     init: initNavbar,
     updateActive: updateActiveLinks,
-    bindMagnetic: initMagneticButtons
+    bindMagnetic: initMagneticButtons,
+    closeDropdowns: closeAllDropdowns
   };
 })(window);

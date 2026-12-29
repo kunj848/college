@@ -1,0 +1,109 @@
+name: Website CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'feature/**'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-package:
+    name: PHP, JS, Secret, Size & InfinityFree Package Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout Source Commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup PHP 8.2
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: '8.2'
+          extensions: curl, fileinfo, gd, json, mbstring, openssl, session, zlib
+          coverage: none
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '20'
+
+      - name: Verify PHP Syntax & Extensions
+        run: bash scripts/check-php.sh
+
+      - name: Run Project Integrity, JSON, URL Hygiene, InfinityFree 10MB & JS Checks
+        run: bash scripts/check-project.sh
+
+      - name: Audit Tracked Files For Secrets Or Runtime Data
+        run: |
+          if [ -f ".env" ]; then
+            echo "ERROR: .env must never be committed." >&2
+            exit 1
+          fi
+          BAD_TRACKED=$(git ls-files | grep -E '^(storage/.*\.json|backups/|\.env$|\.env\.(local|production)|.*\.key$|.*\.pem$|.*\.sql(\.gz)?$)' || true)
+          if [ -n "$BAD_TRACKED" ]; then
+            echo "ERROR: Sensitive or runtime files tracked in Git:" >&2
+            echo "$BAD_TRACKED" >&2
+            exit 1
+          fi
+          echo "Secret and runtime data audit clean."
+
+      - name: Build Allowlisted InfinityFree Deployment Package
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, zipfile
+          root = pathlib.Path('.').resolve()
+          out = root / 'ND-Nakum-Server-Deployment-Package.zip'
+          exclude_top = {'.git', '.github', 'backups', 'desktop-app', 'ai-service', 'tests', 'Release', 'node_modules', 'uploads', 'storage', 'docs', 'scripts', 'tools', 'deployment'}
+          exclude_rel = {
+              '.env',
+              'assets/images/campus/Collage Building Elivation Photo_page-0001.jpg.jpeg',
+              'assets/BCA    Major1   Office automation    sem - 1     2023-24.pdf',
+          }
+          max_bytes = 10 * 1024 * 1024
+          with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+              for item in sorted(root.iterdir()):
+                  if item.name in exclude_top:
+                      continue
+                  if item.is_file():
+                      rel = item.relative_to(root).as_posix()
+                      if rel in exclude_rel or item.stat().st_size > max_bytes:
+                          continue
+                      zf.write(item, rel)
+                  elif item.is_dir():
+                      for dp, dns, fns in os.walk(item):
+                          dns.sort()
+                          for fn in sorted(fns):
+                              fp = pathlib.Path(dp) / fn
+                              rel = fp.relative_to(root).as_posix()
+                              if rel in exclude_rel:
+                                  continue
+                              if fp.stat().st_size > max_bytes:
+                                  raise SystemExit(f'File exceeds InfinityFree 10 MB limit: {rel}')
+                              zf.write(fp, rel)
+              for guard in ['storage/.htaccess', 'storage/index.php', 'storage/logs/.htaccess', 'storage/logs/index.php', 'uploads/.htaccess', 'uploads/index.php']:
+                  gp = root / guard
+                  if gp.is_file():
+                      zf.write(gp, guard)
+          with zipfile.ZipFile(out, 'r') as zf:
+              assert zf.testzip() is None
+              print(f'Verified InfinityFree package: {len(zf.namelist())} entries, {out.stat().st_size / (1024*1024):.2f} MB')
+          PY
+
+      - name: Upload Verified Website Package Artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: infinityfree-website-package
+          path: ND-Nakum-Server-Deployment-Package.zip
+          retention-days: 14

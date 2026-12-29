@@ -1,0 +1,314 @@
+/* ==========================================================================
+   B.C.A. Department — Traditional Academic Typography & Scoped Design System (.bca-page)
+   Palette: Deep Navy #101D35 | Royal Blue #183F72 | Academic Blue #2867A5 |
+            Champagne Gold #D8B56A | Ivory #F8F7F2 | White #FFFFFF |
+            Dark Text #172337 | Muted Text #718096
+   Primary Font: 'Times New Roman', Times, Georgia, serif
+   ========================================================================== */
+
+.bca-page {
+  --bca-deep-navy: #101D35;
+  --bca-midnight: #08101F;
+  --bca-royal-blue: #183F72;
+  --bca-academic-blue: #2867A5;
+  --bca-gold: #D8B56A;
+  --bca-gold-soft: rgba(216, 181, 106, 0.34);
+  --bca-sapphire: #67B7F7;
+  --bca-cyan: #67B7F7;
+  --bca-cyan-soft: rgba(103, 183, 247, 0.16);
+  --bca-ivory: #F8F7F2;
+  --bca-white: #FFFFFF;
+  --bca-dark-text: #172337;
+  --bca-muted: #718096;
+  --bca-muted-light: #94A3B8;
+  --bca-serif: 'Times New Roman', Times, Georgia, serif;
+  --bca-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  font-family: var(--bca-serif);
+  font-size: clamp(1.0625rem, 1.1vw, 1.125rem); /* 17px–18px academic body */
+  line-height: 1.7;
+  color: var(--bca-dark-text);
+}
+
+.bca-page h1,
+.bca-page h2,
+.bca-page h3,
+.bca-page h4,
+.bca-page h5,
+.bca-page .font-display {
+  font-family: var(--bca-serif);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.bca-page .section-head__title {
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem); /* 28px–36px section headings */
+  line-height: 1.2;
+}
+
+.bca-page p,
+.bca-page li,
+.bca-page .lead {
+  font-family: var(--bca-serif);
+  font-size: clamp(1.04rem, 1.1vw, 1.125rem); /* 16.6px–18px */
+  line-height: 1.7;
+}
+
+.bca-page .bca-mono {
+  font-family: var(--bca-mono);
+}
+
+.bca-page .bca-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--bca-gold), var(--bca-academic-blue));
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 120;
+  pointer-events: none;
+}
+
+.bca-page .bca-section-dark {
+  position: relative;
+  background: radial-gradient(circle at 82% 18%, rgba(40, 103, 165, 0.22), transparent 48%),
+              linear-gradient(160deg, var(--bca-midnight) 0%, var(--bca-deep-navy) 58%, #0E1F3D 100%);
+  color: var(--bca-white);
+  overflow-x: clip;
+}
+
+.bca-page .bca-section-dark h2,
+.bca-page .bca-section-dark h3,
+.bca-page .bca-section-dark h4 {
+  color: var(--bca-white);
+}
+
+.bca-page .bca-section-dark p {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+/* ==========================================================================
+   Overview Editorial Layout & Academic Computing Studio Showcase
+   ========================================================================== */
+.bca-page .bca-overview-highlights {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.bca-page .bca-overview-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 14px;
+  background: var(--bca-white);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.bca-page .bca-overview-row:hover {
+  border-color: rgba(216, 181, 106, 0.6);
+  transform: translateY(-2px);
+}
+
+.bca-page .bca-overview-row__label {
+  display: block;
+  font-family: var(--font-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--clr-gold-dark);
+}
+
+.bca-page .bca-overview-row__title {
+  font-size: 1.22rem;
+  color: var(--bca-deep-navy);
+  margin: 0.2rem 0 0.25rem;
+}
+
+.bca-page .bca-overview-row__desc {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  line-height: 1.62;
+}
+
+.bca-page .bca-bento-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(24, 63, 114, 0.08);
+  border: 1px solid rgba(216, 181, 106, 0.42);
+  color: var(--bca-royal-blue);
+}
+
+/* Right Academic Studio Showcase (Replaces Red-Box Terminal) */
+.bca-page .bca-editorial-showcase {
+  border-radius: 16px;
+  background: var(--bca-white);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.bca-page .bca-studio-figure {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bca-deep-navy);
+}
+
+.bca-page .bca-studio-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bca-page .bca-studio-figure__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.72rem 1.15rem;
+  background: linear-gradient(180deg, transparent, rgba(8, 16, 31, 0.92));
+  color: #FFFFFF;
+  font-family: var(--font-accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.bca-page .bca-academic-ledger {
+  padding: 1.35rem 1.45rem 1.5rem;
+}
+
+.bca-page .bca-academic-ledger__head {
+  padding-bottom: 0.85rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.bca-page .bca-academic-ledger__kicker {
+  display: block;
+  font-family: var(--font-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--clr-gold-dark);
+  margin-bottom: 0.2rem;
+}
+
+.bca-page .bca-academic-ledger__head h3 {
+  font-size: 1.35rem;
+  color: var(--bca-deep-navy);
+}
+
+.bca-page .bca-academic-dl {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.bca-page .bca-academic-dl__row {
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.bca-page .bca-academic-dl__row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.bca-page .bca-academic-dl dt {
+  font-family: var(--font-accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bca-royal-blue);
+  margin-bottom: 0.16rem;
+}
+
+.bca-page .bca-academic-dl dd {
+  font-size: 0.98rem;
+  line-height: 1.58;
+  color: var(--text-secondary);
+}
+
+/* Four Pillars Clean Academic Cards */
+.bca-page .bca-pillar-card {
+  padding: 1.45rem 1.35rem;
+  border-radius: 14px;
+  background: var(--bca-white);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--bca-royal-blue);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.28s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bca-page .bca-pillar-card:hover {
+  transform: translateY(-3px);
+  border-top-color: var(--bca-gold);
+  box-shadow: var(--shadow-md);
+}
+
+.bca-page .bca-pillar-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.bca-page .bca-pillar-num {
+  font-family: var(--bca-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--clr-gold-dark);
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(216, 181, 106, 0.16);
+}
+
+.bca-page .bca-pillar-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.bca-page .bca-pillar-card h3 {
+  font-size: 1.25rem;
+  color: var(--bca-deep-navy);
+  margin-bottom: 0.45rem;
+}
+
+.bca-page .bca-pillar-card p {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+}
+
+.bca-page .bca-note-banner {
+  padding: 0.9rem 1.15rem;
+  border-radius: 10px;
+  background: rgba(216, 181, 106, 0.12);
+  border-left: 3px solid var(--bca-gold);
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+}
+
+.bca-page .bca-section-dark .bca-note-banner {
+  color: rgba(255, 255, 255, 0.88);
+  background: rgba(216, 181, 106, 0.1);
+}

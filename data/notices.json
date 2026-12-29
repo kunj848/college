@@ -2,26 +2,62 @@
   "notices": [
     {
       "id": "notice-01",
-      "date": "[YYYY-MM-DD Placeholder]",
+      "date": "Admissions Cycle",
       "category": "Admissions",
-      "title": "Academic Admissions Inquiry Desk — Update Official Schedule in data/notices.json",
-      "summary": "Placeholder notice: Replace this entry with verified admission dates, GCAS/university circulars, and official prospectus PDF links.",
+      "filter": "admissions",
+      "title": "Admissions Inquiry Desk — Schedule Will Be Announced Soon",
+      "summary": "Official admission dates, state counseling circulars, and prospectus verification details will be published once confirmed by the college admission committee.",
+      "action_note": "Reach the Admissions Desk at +91 9512688910 or submit an inquiry via the Home WhatsApp form.",
       "urgent": true
     },
     {
       "id": "notice-02",
-      "date": "[YYYY-MM-DD Placeholder]",
-      "category": "Academics",
-      "title": "Academic Calendar & Internal Assessment Schedule [Placeholder]",
-      "summary": "Placeholder notice: Publish verified university examination timetables and semester commencement circulars here.",
+      "date": "Nursing Programs",
+      "category": "Nursing",
+      "filter": "nursing",
+      "title": "GNM, B.Sc. Nursing, P.B.B.Sc. & M.Sc. Nursing Eligibility Reference",
+      "summary": "Prospective applicants are advised to check INC/GNC eligibility frameworks and confirm seat matrix & institutional recognition details directly with the college office.",
+      "action_note": "View the Verification Ledger section on nursing.php for official regulatory links.",
       "urgent": false
     },
     {
       "id": "notice-03",
-      "date": "[YYYY-MM-DD Placeholder]",
+      "date": "B.C.A. Syllabus",
+      "category": "Academics",
+      "filter": "academics",
+      "title": "B.C.A. Semester 1 — Major 1 & Major 2 Official PDF Syllabi Available",
+      "summary": "Office Automation (Major 1) and C Programming - I (Major 2) official syllabus PDFs are accessible for inline preview and download inside the B.C.A. Curriculum Portal.",
+      "action_note": "Open bca.php and navigate to the Semester 1 Curriculum Workspace.",
+      "urgent": false
+    },
+    {
+      "id": "notice-04",
+      "date": "Academic Session",
+      "category": "Academics",
+      "filter": "academics",
+      "title": "Internal Assessment & Practical Journal Submission Guidelines",
+      "summary": "University examination timetables, practical lab evaluations, and internal assessment schedules will be notified on the campus academic notice board prior to exams.",
+      "action_note": "Consult respective Department Heads for batch-wise practical timetables.",
+      "urgent": false
+    },
+    {
+      "id": "notice-05",
+      "date": "Campus Desk",
       "category": "Campus",
-      "title": "Student Orientation & Campus Guidelines [Placeholder]",
-      "summary": "Placeholder notice: Update with verified orientation dates, uniform/lab guidelines, and library registration schedules.",
+      "filter": "campus",
+      "title": "Student Orientation, ID Cards & Library Membership",
+      "summary": "Newly admitted students should carry original verification copies for campus orientation, library card issuance, and computer/nursing lab induction.",
+      "action_note": "Campus Office Hours: Monday – Saturday, Nesda Road, Sihor.",
+      "urgent": false
+    },
+    {
+      "id": "notice-06",
+      "date": "Scholarships",
+      "category": "Admissions",
+      "filter": "admissions",
+      "title": "Government Scholarship Documentation Advisory",
+      "summary": "Students eligible for Digital Gujarat or state scholarship portals should verify document checklists and institutional bonafide timelines with the administrative office.",
+      "action_note": "Contact +91 9512688910 for administrative counter timings.",
       "urgent": false
     }
   ]

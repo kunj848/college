@@ -1,0 +1,34 @@
+/* ==========================================================================
+   B.C.A. Department — Responsive Rules (320px to 2560px) (.bca-page)
+   ========================================================================== */
+
+@media (max-width: 980px) {
+  .bca-page .bca-hero-grid,
+  .bca-page .bca-orbit-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .bca-page .bca-orbit-stage {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .bca-page .bca-hero-cta {
+    flex-direction: column;
+  }
+  .bca-page .bca-hero-cta .btn {
+    width: 100%;
+  }
+  .bca-page .bca-hero-stage {
+    padding: 0.72rem;
+  }
+}
+
+@media (min-width: 1920px) {
+  .bca-page .container {
+    max-width: 1400px;
+  }
+}

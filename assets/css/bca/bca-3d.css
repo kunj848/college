@@ -1,0 +1,248 @@
+/* ==========================================================================
+   B.C.A. Department — 3D Cards & Interactive Technology Orbit (.bca-page)
+   ========================================================================== */
+
+.bca-page .bca-card-3d {
+  position: relative;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: clamp(1.35rem, 2.4vw, 1.85rem);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transform: perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1);
+  transform-style: preserve-3d;
+  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.34s ease,
+              border-color 0.3s ease;
+}
+
+.bca-page .bca-section-dark .bca-card-3d {
+  background: linear-gradient(155deg, rgba(24, 63, 114, 0.36), rgba(10, 19, 36, 0.9));
+  border: 1px solid rgba(216, 181, 106, 0.32);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Mouse-Follow Ambient Light Layer */
+.bca-page .bca-card-3d::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(360px circle at var(--bca-mx, 50%) var(--bca-my, 50%), rgba(212, 175, 98, 0.12), rgba(103, 183, 247, 0.08) 45%, transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s ease;
+}
+
+/* Animated Inner Gold Hairline */
+.bca-page .bca-card-3d::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: calc(var(--radius-lg) - 5px);
+  border: 1px solid rgba(216, 181, 106, 0.15);
+  pointer-events: none;
+  transition: border-color 0.32s ease, inset 0.32s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bca-page .bca-card-3d:hover {
+    border-color: rgba(216, 181, 106, 0.56);
+    box-shadow: var(--shadow-md);
+  }
+  .bca-page .bca-card-3d:hover::before {
+    opacity: 1;
+  }
+  .bca-page .bca-card-3d:hover::after {
+    inset: 10px;
+    border-color: rgba(216, 181, 106, 0.42);
+  }
+}
+
+.bca-page .bca-card-3d__layer {
+  position: relative;
+  z-index: 2;
+  transform: translateZ(16px);
+}
+
+/* Interactive Technology Orbit */
+.bca-page .bca-orbit-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.bca-page .bca-orbit-stage {
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+}
+
+.bca-page .bca-orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(56, 189, 248, 0.32);
+  pointer-events: none;
+}
+
+.bca-page .bca-orbit-ring--outer {
+  inset: 4%;
+  border-color: rgba(216, 181, 106, 0.32);
+}
+
+.bca-page .bca-orbit-ring--inner {
+  inset: 23%;
+}
+
+.bca-page .bca-orbit-core {
+  position: relative;
+  z-index: 3;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #2867A5, #101D35 72%);
+  border: 2px solid var(--bca-gold);
+  box-shadow: 0 0 36px rgba(56, 189, 248, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.bca-page .bca-orbit-core strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--bca-gold);
+}
+
+.bca-page .bca-orbit-core span {
+  font-family: var(--bca-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: #BAE6FD;
+}
+
+.bca-page .bca-orbit-nodes {
+  position: absolute;
+  inset: 0;
+  animation: bcaOrbitSpin 38s linear infinite;
+}
+
+.bca-page .bca-orbit-stage.is-paused .bca-orbit-nodes,
+.bca-page .bca-orbit-stage:hover .bca-orbit-nodes,
+.bca-page .bca-orbit-stage:focus-within .bca-orbit-nodes {
+  animation-play-state: paused;
+}
+
+.bca-page .bca-orbit-node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 58px;
+  min-height: 44px;
+  padding: 0.38rem 0.7rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  background: rgba(10, 19, 36, 0.94);
+  color: #E0F2FE;
+  font-family: var(--bca-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transform: translate(-50%, -50%) rotate(var(--node-angle, 0deg)) translateY(calc(-1 * var(--node-radius, 184px))) rotate(calc(-1 * var(--node-angle, 0deg)));
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bca-page .bca-orbit-node--emerging {
+  border-style: dashed;
+  border-color: rgba(216, 181, 106, 0.55);
+  color: var(--clr-gold-light);
+}
+
+.bca-page .bca-orbit-node.is-active,
+.bca-page .bca-orbit-node:hover {
+  background: linear-gradient(135deg, #E5C785, #D4AF62);
+  border-color: #FFF2CC;
+  color: var(--bca-midnight);
+  box-shadow: 0 0 18px rgba(212, 175, 98, 0.55);
+  z-index: 4;
+}
+
+@keyframes bcaOrbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.bca-page .bca-orbit-node-label {
+  display: inline-block;
+  animation: bcaOrbitCounterSpin 38s linear infinite;
+}
+
+.bca-page .bca-orbit-stage.is-paused .bca-orbit-node-label,
+.bca-page .bca-orbit-stage:hover .bca-orbit-node-label,
+.bca-page .bca-orbit-stage:focus-within .bca-orbit-node-label {
+  animation-play-state: paused;
+}
+
+@keyframes bcaOrbitCounterSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.bca-page .bca-tech-group-label {
+  font-family: var(--font-accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--clr-gold-light);
+  margin-bottom: 0.65rem;
+}
+
+.bca-page .bca-tech-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.25rem;
+}
+
+.bca-page .bca-tech-pill-btn {
+  min-height: 44px;
+  padding: 0.45rem 0.92rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(103, 183, 247, 0.32);
+  background: rgba(15, 29, 53, 0.8);
+  color: #E2E8F0;
+  font-family: var(--font-accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.bca-page .bca-tech-pill-btn.is-active,
+.bca-page .bca-tech-pill-btn:hover {
+  background: linear-gradient(135deg, #E5C785, #D4AF62);
+  border-color: #FFF2CC;
+  color: var(--bca-midnight);
+}
+
+.bca-page .bca-tech-pill-btn--emerging {
+  border-style: dashed;
+  border-color: rgba(212, 175, 98, 0.48);
+  color: var(--clr-gold-light);
+}
+
+.bca-page .bca-tech-pill-btn--emerging.is-active,
+.bca-page .bca-tech-pill-btn--emerging:hover {
+  background: linear-gradient(135deg, #E5C785, #D4AF62);
+  border-color: #FFF2CC;
+  color: var(--bca-midnight);
+}

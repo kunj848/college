@@ -1,0 +1,1108 @@
+{
+  "meta": {
+    "title": "B.C.A. Department | N.D. Nakum Nursing & B.C.A. College, Bhavnagar",
+    "description": "Bachelor of Computer Applications (B.C.A.) at N.D. Nakum Institute of Nursing & B.C.A. College, Sihor, Bhavnagar — programming foundations, web technologies, databases, and computing labs.",
+    "keywords": "BCA College in Bhavnagar, Bachelor of Computer Applications, Computer Science Education, Software Development Course, BCA Admission, Programming and Web Development, N.D. Nakum BCA College"
+  },
+  "hero": {
+    "eyebrow": "Technology & Software Wing",
+    "title": "Bachelor of Computer Applications (B.C.A.)",
+    "badges": [
+      "C / C++ & Java",
+      "Python & Logic",
+      "HTML5 / JS / PHP",
+      "RDBMS & SQL",
+      "Cloud & Security"
+    ],
+    "fallback_image": "assets/images/departments/bca-department.webp",
+    "fallback_alt": "B.C.A. software engineering and dual-monitor coding workstation"
+  },
+  "overview": {
+    "eyebrow": "Department Overview",
+    "title": "Structured Computing Education Built for Modern Engineering",
+    "lead": "The Department of Computer Applications focuses on strong programming fundamentals, database modeling, web engineering, and disciplined problem-solving in a guided campus setting.",
+    "highlights": [
+      {
+        "label": "Program Structure",
+        "value": "Undergraduate B.C.A. Framework",
+        "detail": "University-aligned semester progression; confirm current 3-year / 4-year NEP schedule with the admission desk."
+      },
+      {
+        "label": "Practical Learning",
+        "value": "Workstation & Project Labs",
+        "detail": "Hands-on coding exercises, database design tasks, and guided semester project presentations."
+      },
+      {
+        "label": "Student Intake & Fees",
+        "value": "Admissions & Prospectus Desk",
+        "detail": "Official sanctioned intake, eligibility criteria, and fee structure are provided directly by the college admission office."
+      }
+    ]
+  },
+  "ecosystem": {
+    "eyebrow": "Technology Ecosystem",
+    "title": "Core Computing Foundations & Emerging Exposure",
+    "description": "Explore foundational computing topics alongside emerging industry domains. Select any node to inspect its educational context.",
+    "taught_group_label": "Indicative Core Computing Topics",
+    "taught": [
+      {
+        "id": "c-cpp",
+        "name": "C & C++",
+        "short": "C/C++",
+        "category": "Core Logic",
+        "desc": "Structured programming, pointers, memory concepts, and object-oriented foundations."
+      },
+      {
+        "id": "java",
+        "name": "Java",
+        "short": "JAVA",
+        "category": "OOP & Systems",
+        "desc": "Object-oriented design, collections, exception handling, and modular application architecture."
+      },
+      {
+        "id": "python",
+        "name": "Python",
+        "short": "PY",
+        "category": "Scripting & Logic",
+        "desc": "Readable problem-solving syntax, data structures, and foundational automation scripting."
+      },
+      {
+        "id": "web-stack",
+        "name": "HTML5 / CSS3 / JS",
+        "short": "WEB",
+        "category": "Frontend UI",
+        "desc": "Semantic markup, responsive layouts, accessible interfaces, and client-side interactivity."
+      },
+      {
+        "id": "php",
+        "name": "PHP & Server Web",
+        "short": "PHP",
+        "category": "Backend Web",
+        "desc": "Server-side templating, form validation, and structured web application architecture."
+      },
+      {
+        "id": "sql-db",
+        "name": "RDBMS & SQL",
+        "short": "SQL",
+        "category": "Data Systems",
+        "desc": "Relational schema normalization, queries, indexing fundamentals, and data integrity."
+      },
+      {
+        "id": "git",
+        "name": "Git & Software Tools",
+        "short": "GIT",
+        "category": "Engineering Workflow",
+        "desc": "Version control habits, collaborative code reviews, and structured project documentation."
+      }
+    ],
+    "emerging_group_label": "Emerging Technology Exposure (Career & Seminar Awareness — Confirm Syllabus With College)",
+    "emerging": [
+      {
+        "id": "ai-ml",
+        "name": "Artificial Intelligence & ML",
+        "short": "AI/ML",
+        "category": "Emerging Exposure",
+        "desc": "Conceptual awareness of machine learning pipelines, model evaluation, and applied AI tools."
+      },
+      {
+        "id": "cloud",
+        "name": "Cloud Computing",
+        "short": "CLOUD",
+        "category": "Emerging Exposure",
+        "desc": "Introduction to virtualization, cloud deployment concepts, and scalable web hosting."
+      },
+      {
+        "id": "cybersec",
+        "name": "Cybersecurity Fundamentals",
+        "short": "SEC",
+        "category": "Emerging Exposure",
+        "desc": "Web security hygiene, authentication concepts, and network defense awareness."
+      },
+      {
+        "id": "aspnet",
+        "name": "Enterprise Frameworks (.NET)",
+        "short": ".NET",
+        "category": "Emerging Exposure",
+        "desc": "Exposure to enterprise web application patterns and cross-platform backend tooling."
+      }
+    ]
+  },
+  "laboratory": {
+    "eyebrow": "Computing Infrastructure",
+    "title": "Practical Coding & Software Laboratory Visuals",
+    "note": "Authentic campus views of N.D. Nakum Institute of Nursing & B.C.A. College, Sihor, Bhavnagar. Confirm current workstation specifications and lab count with the college office.",
+    "images": [
+      {
+        "src": "assets/images/campus/nd-nakum-campus-original.webp",
+        "alt": "N.D. Nakum Institute of Nursing & B.C.A. College campus building in Sihor, Bhavnagar",
+        "caption": "N.D. Nakum Institute of Nursing & B.C.A. College — Sihor Campus"
+      },
+      {
+        "src": "assets/images/campus/nd-nakum-campus-original.webp",
+        "alt": "N.D. Nakum Institute of Nursing & B.C.A. College main academic building",
+        "caption": "Department of Computer Applications — Main Academic Block"
+      },
+      {
+        "src": "assets/images/campus/nd-nakum-campus-original.webp",
+        "alt": "N.D. Nakum College campus courtyard and institutional building",
+        "caption": "Campus Courtyard & Student Academic Wing"
+      }
+    ]
+  },
+  "careers_list": [
+    { "role": "Software Developer", "domain": "Application Engineering", "note": "Entry-level coding & software maintenance" },
+    { "role": "Full Stack Developer", "domain": "End-to-End Web", "note": "Frontend UI + server & database integration" },
+    { "role": "Web Developer", "domain": "Frontend & PHP", "note": "Responsive websites and web portals" },
+    { "role": "Mobile Application Developer", "domain": "Android / Cross-Platform", "note": "Requires platform SDK specialization" },
+    { "role": "Database Administrator", "domain": "Data Systems", "note": "RDBMS tuning, backup & schema stewardship" },
+    { "role": "Software Tester / QA", "domain": "Quality Assurance", "note": "Manual testing & automated test suites" },
+    { "role": "Cloud Engineer", "domain": "Cloud Infrastructure", "note": "Typically requires cloud certification/experience" },
+    { "role": "Cybersecurity Analyst", "domain": "Information Security", "note": "Typically requires specialized security training" },
+    { "role": "Data Analyst", "domain": "Analytics & BI", "note": "SQL, Python & statistical visualization" },
+    { "role": "AI / ML Developer", "domain": "Applied Intelligence", "note": "Often requires M.C.A. / specialized ML training" }
+  ],
+  "career_disclaimer": "Note: Career readiness depends on individual skill mastery, project portfolio, and employer criteria. Specialized roles such as Cloud Engineer, Cybersecurity Analyst, Data Analyst, and AI/ML Developer typically require additional training, industry certifications, practical experience, or postgraduate study (such as M.C.A. / M.Sc. IT).",
+  "sem1_papers": [
+    {
+      "id": "paper-105",
+      "code_short": "Paper 105",
+      "tab_label": "Office Automation",
+      "credits_badge": "04 Credits",
+      "pdf_path": "assets/docs/bca-sem-1-office-automation-syllabus.pdf",
+      "download_filename": "BCA-Sem-1-105-Office-Automation-Syllabus.pdf",
+      "file_label": "BCA SEM 1 — Paper 105 Office Automation.pdf (3 Pages • 686 KB)",
+      "eyebrow": "BCA SEM 1 • CBCS MAJOR SYLLABUS",
+      "title": "105 — Office Automation (MS Office 2007)",
+      "subtitle": "Pre-requisite: 12th Standard in relevant Stream • Focus: Employability & Knowledge Enhancement (Global Level / Professional Skill)",
+      "kpis": [
+        { "label": "Course Code", "value": "105", "sub": "Office Automation" },
+        { "label": "Course Type", "value": "Major", "sub": "Professional Skill" },
+        { "label": "Total Credits", "value": "04 Credits", "sub": "03 Theory + 01 Practical" },
+        { "label": "Contact Hours", "value": "5 Hrs / Week", "sub": "80% Attendance Mandatory" },
+        { "label": "Theory Exam", "value": "70 + 30 Marks", "sub": "External + Internal • 2.5 Hrs" },
+        { "label": "Practical Exam", "value": "25 Marks", "sub": "Semester-End • 2 Hrs" }
+      ],
+      "objectives": "Designed as a core BCA course under the Choice-Based Credit System (CBCS) to build foundational computer operational and office automation competencies.",
+      "units": [
+        {
+          "unit": "Unit 1",
+          "title": "Windows Operating & Word-Processing",
+          "hours": "15 Hrs",
+          "marks": "24 Marks (Ext.)",
+          "topics": "Windows OS & editors; DOS internal and external commands; Windows environment (Desktop, files, folders, icons, Windows Explorer, Control Panel, Accessories). Word Processing packages & uses; creating, editing, and formatting documents; Global Search & Replace; special printing, Mail Merge, Spelling Checker, Tables, Templates, inserting Pictures, Drawing, Equations, and Macros."
+        },
+        {
+          "unit": "Unit 2",
+          "title": "Spreadsheet Package",
+          "hours": "15 Hrs",
+          "marks": "23 Marks (Ext.)",
+          "topics": "Spreadsheet fundamentals; formulas, conditional calculations, and built-in functions; Conditional Formatting; writing macros and spreadsheet menus for user interfaces; Graph-plotting; external data usage; What-if analysis, sheet protection, Pivot Tables, table operations, and creating/running/saving worksheet macros."
+        },
+        {
+          "unit": "Unit 3",
+          "title": "PowerPoint Presentation Tool",
+          "hours": "15 Hrs",
+          "marks": "23 Marks (Ext.)",
+          "topics": "Preparing presentations and formatting slides; Slide transitions and special effects; inserting Pictures, Sound, Charts, and objects; Slide Design and Slide Animation."
+        }
+      ],
+      "practical": {
+        "title": "Paper No. 105 — Office Automation (Practical) MS Office 2007",
+        "meta": "Credits: 01 • Semester-End Examination: 25 Marks • Duration: 2 Hrs",
+        "scope": "Practical laboratory exercises covering Units 1, 2, and 3 of the theory paper."
+      },
+      "outcomes": [
+        "LO 1 — Understand basic computer operations and desktop environment.",
+        "LO 2 — Acquire theoretical and practical knowledge for small-office automation.",
+        "LO 3 — Apply practical operational skills in day-to-day office workflows.",
+        "LO 4 — Prepare well-formatted documents, presentations, and analytical spreadsheets."
+      ],
+      "teaching_methods": "Lectures and ICT-enabled practical demonstrations. Regular class participation and a minimum of 80% attendance are required to appear for the Semester-End Examination.",
+      "references": [
+        "Microsoft Office 2007 In A Nutshell — Sanjay Saxena",
+        "Microsoft Office 2007 - Training Guide — Prof. Satish Jain"
+      ]
+    },
+    {
+      "id": "paper-106",
+      "code_short": "Paper 106",
+      "tab_label": "C-Programming-I",
+      "credits_badge": "04 Credits",
+      "pdf_path": "assets/docs/bca-sem-1-c-programming-1-syllabus.pdf",
+      "download_filename": "BCA-Sem-1-106-C-Programming-I-Syllabus.pdf",
+      "file_label": "BCA SEM 1 — Paper 106 C-Programming-I.pdf (3 Pages • 661 KB)",
+      "eyebrow": "BCA SEM 1 • CBCS MAJOR (CORE) SYLLABUS",
+      "title": "106 — C-Programming-I (Theory & Practical)",
+      "subtitle": "Pre-requisite: 12th Standard in relevant Stream • Focus: Knowledge Enhancement & Problem-Solving Skill (Global Level)",
+      "kpis": [
+        { "label": "Course Code", "value": "106", "sub": "C-Programming-I" },
+        { "label": "Course Type", "value": "Major (Core)", "sub": "Problem Solving Skill" },
+        { "label": "Total Credits", "value": "04 Credits", "sub": "03 Theory + 01 Practical" },
+        { "label": "Contact Hours", "value": "5 Hrs / Week", "sub": "80% Attendance Mandatory" },
+        { "label": "Theory Exam", "value": "70 + 30 Marks", "sub": "External + Internal • 2.5 Hrs" },
+        { "label": "Practical Exam", "value": "25 Marks", "sub": "Semester-End • 2 Hrs" }
+      ],
+      "objectives": "Core BCA course under the Choice-Based Credit System (CBCS) designed to develop foundational computer-based programming knowledge and analytical problem-solving skills using C.",
+      "units": [
+        {
+          "unit": "Unit 1",
+          "title": "Programming Language Fundamentals",
+          "hours": "15 Hrs",
+          "marks": "24 Marks (Ext.)",
+          "topics": "Flowchart and Algorithm; Introduction and types of programming languages; Concept of Editor, Compiler, Interpreter, Translator, and Assembler; Getting started with C — History, Structure of a C program, Compilation & linking; Character Set, Keywords, Identifiers, Data Types, Variables, and Constants; Debugging and tracing programs."
+        },
+        {
+          "unit": "Unit 2",
+          "title": "Programming Constructs",
+          "hours": "15 Hrs",
+          "marks": "23 Marks (Ext.)",
+          "topics": "Formatted Input and Output statements; Operators; Decision-making and Branching statements (if, if-else, switch, etc.); Looping statements (while loop, do..while loop, for loop, etc.); Jump/control statements: break, continue, goto, and exit."
+        },
+        {
+          "unit": "Unit 3",
+          "title": "Array, Sorting & Searching, Character and String Handling",
+          "hours": "15 Hrs",
+          "marks": "23 Marks (Ext.)",
+          "topics": "Introduction to arrays; Declaration, initialization, and programming using 1-D and 2-D arrays; Sorting method (Bubble Sort); Searching method (Linear Search); Declaration and initialization of string and character data; Character and string operations."
+        }
+      ],
+      "practical": {
+        "title": "Paper No. 106 — C-Programming-I (Practical)",
+        "meta": "Credits: 01 • Semester-End Examination: 25 Marks • Duration: 2 Hrs",
+        "scope": "Practical C programming laboratory exercises covering Units 1, 2, and 3 of the theory paper."
+      },
+      "outcomes": [
+        "LO 1 — Write structured computer programs using the C programming language.",
+        "LO 2 — Understand systematic problem analysis and algorithmic solving techniques.",
+        "LO 3 — Apply theoretical programming concepts to solve basic logical and mathematical problems."
+      ],
+      "teaching_methods": "Lectures, interactive discussions on assigned readings, and ICT-enabled practical demonstrations. Minimum 80% attendance is required to appear for the Semester-End Examination.",
+      "references": [
+        "Programming in ANSI 'C' — E. Balagurusamy (TMH)",
+        "Let Us C — Yashavant Kanetkar",
+        "The Spirit of C — Mullish Cooper, Jaico Publishing House (19th Edition, 1999)"
+      ]
+    }
+  ],
+  "curriculum_portal": [
+    {
+      "id": "sem-1",
+      "num": "01",
+      "label": "Semester I",
+      "sub": "First Year • CBCS",
+      "badge": "2 PDFs",
+      "verified": true,
+      "subjects": [
+        {
+          "id": "bca-105",
+          "code": "105",
+          "name": "Office Automation",
+          "full_title": "105 — Office Automation (MS Office 2007)",
+          "category": "Major • CBCS • Official Syllabus",
+          "credits": "04",
+          "credits_detail": "03 Theory + 01 Practical",
+          "hours": "05 Hrs/Wk",
+          "hours_detail": "80% Attendance Mandatory",
+          "marks": "125 Marks",
+          "marks_detail": "70 Ext + 30 Int + 25 Prac",
+          "prerequisite": "12th Standard in relevant Stream",
+          "focus": "Employability & Knowledge Enhancement (Global Level / Professional Skill)",
+          "pdf_path": "assets/docs/bca-sem-1-office-automation-syllabus.pdf",
+          "download_filename": "BCA-Sem-1-105-Office-Automation-Syllabus.pdf",
+          "file_label": "105 — Office Automation.pdf • 3 Pages",
+          "objectives": "Designed as a core BCA course under the Choice-Based Credit System (CBCS) to build foundational computer operational and office automation competencies.",
+          "units": [
+            {
+              "tag": "UNIT 01",
+              "title": "Windows Operating & Word-Processing",
+              "hours": "15 Hrs",
+              "marks": "24 Marks Ext.",
+              "topics": "Windows OS & editors; DOS internal and external commands; Windows environment (Desktop, files, folders, icons, Windows Explorer, Control Panel, Accessories). Word Processing packages & uses; creating, editing, and formatting documents; Global Search & Replace; special printing, Mail Merge, Spelling Checker, Tables, Templates, inserting Pictures, Drawing, Equations, and Macros."
+            },
+            {
+              "tag": "UNIT 02",
+              "title": "Spreadsheet Package",
+              "hours": "15 Hrs",
+              "marks": "23 Marks Ext.",
+              "topics": "Spreadsheet fundamentals; formulas, conditional calculations, and built-in functions; Conditional Formatting; writing macros and spreadsheet menus for user interfaces; Graph-plotting; external data usage; What-if analysis, sheet protection, Pivot Tables, table operations, and creating/running/saving worksheet macros."
+            },
+            {
+              "tag": "UNIT 03",
+              "title": "PowerPoint Presentation Tool",
+              "hours": "15 Hrs",
+              "marks": "23 Marks Ext.",
+              "topics": "Preparing presentations and formatting slides; Slide transitions and special effects; inserting Pictures, Sound, Charts, and objects; Slide Design and Slide Animation."
+            },
+            {
+              "tag": "PRACTICAL",
+              "title": "Paper No. 105 — Office Automation Practical (MS Office 2007)",
+              "hours": "01 Credit • 2 Hrs",
+              "marks": "25 Marks Ext.",
+              "topics": "Practical laboratory exercises covering Units 1, 2, and 3 of the theory paper (Windows utilities, word processing, spreadsheets, and presentations)."
+            }
+          ],
+          "outcomes": [
+            "LO 1 — Understand basic computer operations and desktop environment.",
+            "LO 2 — Acquire theoretical and practical knowledge for small-office automation.",
+            "LO 3 — Apply practical operational skills in day-to-day office workflows.",
+            "LO 4 — Prepare well-formatted documents, presentations, and analytical spreadsheets."
+          ],
+          "teaching_methods": "Lectures and ICT-enabled practical demonstrations. Regular class participation and a minimum of 80% attendance are required to appear for the Semester-End Examination.",
+          "evaluation": [
+            { "component": "Paper No. 105 (Theory) — MS Office 2007", "credits": "03 Credits", "marks": "70 External + 30 Internal Marks", "duration": "2.5 Hours" },
+            { "component": "Paper No. 105 (Practical) — MS Office 2007", "credits": "01 Credit", "marks": "25 Semester-End Marks", "duration": "2.0 Hours" }
+          ],
+          "references": [
+            "Microsoft Office 2007 In A Nutshell — Sanjay Saxena",
+            "Microsoft Office 2007 - Training Guide — Prof. Satish Jain"
+          ]
+        },
+        {
+          "id": "bca-106",
+          "code": "106",
+          "name": "C-Programming-I",
+          "full_title": "106 — C-Programming-I (Theory & Practical)",
+          "category": "Major (Core) • CBCS • Official Syllabus",
+          "credits": "04",
+          "credits_detail": "03 Theory + 01 Practical",
+          "hours": "05 Hrs/Wk",
+          "hours_detail": "80% Attendance Mandatory",
+          "marks": "125 Marks",
+          "marks_detail": "70 Ext + 30 Int + 25 Prac",
+          "prerequisite": "12th Standard in relevant Stream",
+          "focus": "Knowledge Enhancement & Problem-Solving Skill (Global Level)",
+          "pdf_path": "assets/docs/bca-sem-1-c-programming-1-syllabus.pdf",
+          "download_filename": "BCA-Sem-1-106-C-Programming-I-Syllabus.pdf",
+          "file_label": "106 — C-Programming-I.pdf • 3 Pages",
+          "objectives": "Core BCA course under the Choice-Based Credit System (CBCS) designed to develop foundational computer-based programming knowledge and analytical problem-solving skills using C.",
+          "units": [
+            {
+              "tag": "UNIT 01",
+              "title": "Programming Language Fundamentals",
+              "hours": "15 Hrs",
+              "marks": "24 Marks Ext.",
+              "topics": "Flowchart and Algorithm; Introduction and types of programming languages; Concept of Editor, Compiler, Interpreter, Translator, and Assembler; Getting started with C — History, Structure of a C program, Compilation & linking; Character Set, Keywords, Identifiers, Data Types, Variables, and Constants; Debugging and tracing programs."
+            },
+            {
+              "tag": "UNIT 02",
+              "title": "Programming Constructs",
+              "hours": "15 Hrs",
+              "marks": "23 Marks Ext.",
+              "topics": "Formatted Input and Output statements; Operators; Decision-making and Branching statements (if, if-else, switch, etc.); Looping statements (while loop, do..while loop, for loop, etc.); Jump/control statements: break, continue, goto, and exit."
+            },
+            {
+              "tag": "UNIT 03",
+              "title": "Array, Sorting & Searching, Character and String Handling",
+              "hours": "15 Hrs",
+              "marks": "23 Marks Ext.",
+              "topics": "Introduction to arrays; Declaration, initialization, and programming using 1-D and 2-D arrays; Sorting method (Bubble Sort); Searching method (Linear Search); Declaration and initialization of string and character data; Character and string operations."
+            },
+            {
+              "tag": "PRACTICAL",
+              "title": "Paper No. 106 — C-Programming-I Practical",
+              "hours": "01 Credit • 2 Hrs",
+              "marks": "25 Marks Ext.",
+              "topics": "Practical C programming laboratory exercises covering Units 1, 2, and 3 of the theory paper."
+            }
+          ],
+          "outcomes": [
+            "LO 1 — Write structured computer programs using the C programming language.",
+            "LO 2 — Understand systematic problem analysis and algorithmic solving techniques.",
+            "LO 3 — Apply theoretical programming concepts to solve basic logical and mathematical problems."
+          ],
+          "teaching_methods": "Lectures, interactive discussions on assigned readings, and ICT-enabled practical demonstrations. Minimum 80% attendance is required to appear for the Semester-End Examination.",
+          "evaluation": [
+            { "component": "Paper No. 106 (Theory) — C-Programming-I", "credits": "03 Credits", "marks": "70 External + 30 Internal Marks", "duration": "2.5 Hours" },
+            { "component": "Paper No. 106 (Practical) — C-Programming-I", "credits": "01 Credit", "marks": "25 Semester-End Marks", "duration": "2.0 Hours" }
+          ],
+          "references": [
+            "Programming in ANSI 'C' — E. Balagurusamy (TMH)",
+            "Let Us C — Yashavant Kanetkar",
+            "The Spirit of C — Mullish Cooper, Jaico Publishing House (19th Edition, 1999)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sem-2",
+      "num": "02",
+      "label": "Semester II",
+      "sub": "First Year • Indicative",
+      "badge": "Indicative",
+      "verified": false,
+      "subjects": [
+        {
+          "id": "s2-m1",
+          "code": "S2-M1",
+          "name": "Programming Fundamentals & Logic",
+          "full_title": "Structured Programming & Computational Problem Solving",
+          "category": "Indicative Foundation Module — Confirm Paper Code with Office",
+          "credits": "TBD",
+          "credits_detail": "Confirmed by Affiliated University",
+          "hours": "Lab + Theory",
+          "hours_detail": "As per Academic Calendar",
+          "marks": "Univ. Norms",
+          "marks_detail": "Confirm Weightage at Admission Desk",
+          "prerequisite": "Semester I Coursework",
+          "focus": "Algorithmic Reasoning, Memory Concepts & Modular Programming",
+          "pdf_path": "",
+          "download_filename": "",
+          "file_label": "Indicative Module • Pending Official PDF",
+          "objectives": "Indicative curriculum area bridging introductory C programming toward structured problem decomposition, pointers, functions, and disciplined debugging habits. Official paper codes and credit distributions are confirmed through the college office.",
+          "units": [
+            {
+              "tag": "MODULE 01",
+              "title": "Modular Functions & Memory Concepts",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "Function decomposition, parameter passing, recursion concepts, structured debugging, and code tracing workflows."
+            },
+            {
+              "tag": "MODULE 02",
+              "title": "Applied Logic & Laboratory Exercises",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "Guided lab programs emphasizing clean logic, structured problem statements, and test-case verification."
+            }
+          ],
+          "outcomes": [
+            "Translate multi-step computational problems into modular pseudocode and structured source files.",
+            "Confirm exact Semester II paper codes and university syllabus documents with the college office."
+          ],
+          "teaching_methods": "Classroom lectures paired with supervised computer laboratory coding sessions.",
+          "evaluation": [
+            { "component": "Theory & Practical Assessment", "credits": "Confirm with Office", "marks": "University Examination Structure", "duration": "Per Academic Circular" }
+          ],
+          "references": [
+            "Official affiliated university Semester II syllabus circular (confirm at college office)."
+          ]
+        },
+        {
+          "id": "s2-m2",
+          "code": "S2-M2",
+          "name": "Web Markup & Client Scripting",
+          "full_title": "HTML5, CSS3 & Client-Side Web Scripting",
+          "category": "Indicative Foundation Module — Confirm Paper Code with Office",
+          "credits": "TBD",
+          "credits_detail": "Confirmed by Affiliated University",
+          "hours": "Lab + Theory",
+          "hours_detail": "As per Academic Calendar",
+          "marks": "Univ. Norms",
+          "marks_detail": "Confirm Weightage at Admission Desk",
+          "prerequisite": "Basic Computer Literacy",
+          "focus": "Semantic Markup, Responsive Layouts & Browser Scripting",
+          "pdf_path": "",
+          "download_filename": "",
+          "file_label": "Indicative Module • Pending Official PDF",
+          "objectives": "Indicative frontend foundation introducing semantic document structure, accessible CSS layout grids, and client-side form validation.",
+          "units": [
+            {
+              "tag": "MODULE 01",
+              "title": "Semantic HTML5 & Modern CSS Styling",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "Document structure, forms, tables, Flexbox, CSS Grid, and responsive viewport design principles."
+            },
+            {
+              "tag": "MODULE 02",
+              "title": "Client-Side Interactivity",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "DOM selection, event listeners, client validation, and interactive browser workflows."
+            }
+          ],
+          "outcomes": [
+            "Author standards-compliant responsive web interfaces tested across desktop and mobile viewports."
+          ],
+          "teaching_methods": "Browser-based laboratory exercises and code walkthroughs.",
+          "evaluation": [
+            { "component": "Theory & Web Lab Practical", "credits": "Confirm with Office", "marks": "University Examination Structure", "duration": "Per Academic Circular" }
+          ],
+          "references": [
+            "Official affiliated university Semester II web syllabus circular (confirm at college office)."
+          ]
+        },
+        {
+          "id": "s2-m3",
+          "code": "S2-M3",
+          "name": "Computer Organization & Logic",
+          "full_title": "Computer Organization, OS & Discrete Digital Logic",
+          "category": "Indicative Foundation Module — Confirm Paper Code with Office",
+          "credits": "TBD",
+          "credits_detail": "Confirmed by Affiliated University",
+          "hours": "Theory",
+          "hours_detail": "As per Academic Calendar",
+          "marks": "Univ. Norms",
+          "marks_detail": "Confirm Weightage at Admission Desk",
+          "prerequisite": "12th Standard",
+          "focus": "Number Systems, Boolean Logic, CPU Architecture & OS Basics",
+          "pdf_path": "",
+          "download_filename": "",
+          "file_label": "Indicative Module • Pending Official PDF",
+          "objectives": "Indicative systems foundation exploring binary representation, logic gates, processor organization, and operating system concepts.",
+          "units": [
+            {
+              "tag": "MODULE 01",
+              "title": "Number Systems & Boolean Logic",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "Binary/octal/hexadecimal arithmetic, truth tables, logic gates, and discrete combinational foundations."
+            },
+            {
+              "tag": "MODULE 02",
+              "title": "Computer Architecture & Operating Systems",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "Memory hierarchy, I/O organization, process states, and OS resource scheduling fundamentals."
+            }
+          ],
+          "outcomes": [
+            "Explain how hardware architecture and operating system services support software execution."
+          ],
+          "teaching_methods": "Structured lectures, problem-solving tutorials, and architectural diagrams.",
+          "evaluation": [
+            { "component": "Theory Assessment", "credits": "Confirm with Office", "marks": "University Examination Structure", "duration": "Per Academic Circular" }
+          ],
+          "references": [
+            "Official affiliated university Semester II syllabus circular (confirm at college office)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sem-3",
+      "num": "03",
+      "label": "Semester III",
+      "sub": "Second Year • Indicative",
+      "badge": "Indicative",
+      "verified": false,
+      "subjects": [
+        {
+          "id": "s3-m1",
+          "code": "S3-M1",
+          "name": "Data Structures & Algorithms",
+          "full_title": "Data Structures & Algorithmic Foundations",
+          "category": "Indicative Core Systems — Confirm Paper Code with Office",
+          "credits": "TBD",
+          "credits_detail": "Confirmed by Affiliated University",
+          "hours": "Lab + Theory",
+          "hours_detail": "As per Academic Calendar",
+          "marks": "Univ. Norms",
+          "marks_detail": "Confirm Weightage at Admission Desk",
+          "prerequisite": "C-Programming-I",
+          "focus": "Stacks, Queues, Linked Lists, Trees & Complexity Analysis",
+          "pdf_path": "",
+          "download_filename": "",
+          "file_label": "Indicative Module • Pending Official PDF",
+          "objectives": "Indicative intermediate module building systematic familiarity with linear and non-linear data structures and algorithm efficiency.",
+          "units": [
+            {
+              "tag": "MODULE 01",
+              "title": "Linear Structures & Dynamic Memory",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "Stacks, queues, singly/doubly linked lists, pointer traversal, and expression evaluation."
+            },
+            {
+              "tag": "MODULE 02",
+              "title": "Trees, Graphs, Searching & Sorting",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "Binary search trees, traversal algorithms, comparison sorting techniques, and time/space tradeoffs."
+            }
+          ],
+          "outcomes": [
+            "Select and implement appropriate data structures to optimize computational efficiency."
+          ],
+          "teaching_methods": "Algorithmic whiteboard sessions and structured coding labs.",
+          "evaluation": [
+            { "component": "Theory & Practical Assessment", "credits": "Confirm with Office", "marks": "University Examination Structure", "duration": "Per Academic Circular" }
+          ],
+          "references": [
+            "Official affiliated university Semester III syllabus circular (confirm at college office)."
+          ]
+        },
+        {
+          "id": "s3-m2",
+          "code": "S3-M2",
+          "name": "Object-Oriented Programming",
+          "full_title": "Object-Oriented Programming & Modular Design",
+          "category": "Indicative Core Systems — Confirm Paper Code with Office",
+          "credits": "TBD",
+          "credits_detail": "Confirmed by Affiliated University",
+          "hours": "Lab + Theory",
+          "hours_detail": "As per Academic Calendar",
+          "marks": "Univ. Norms",
+          "marks_detail": "Confirm Weightage at Admission Desk",
+          "prerequisite": "Structured Programming",
+          "focus": "Classes, Encapsulation, Inheritance & Polymorphism",
+          "pdf_path": "",
+          "download_filename": "",
+          "file_label": "Indicative Module • Pending Official PDF",
+          "objectives": "Indicative object-oriented paradigm track covering class hierarchies, abstraction, exception handling, and reusable software components.",
+          "units": [
+            {
+              "tag": "MODULE 01",
+              "title": "Classes, Objects & Encapsulation",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "Constructors, access modifiers, static members, method overloading, and object lifecycle."
+            },
+            {
+              "tag": "MODULE 02",
+              "title": "Inheritance, Polymorphism & File Streams",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "Base/derived hierarchies, interfaces/virtual dispatch, exception safety, and stream I/O."
+            }
+          ],
+          "outcomes": [
+            "Architect modular object-oriented applications using encapsulation and inheritance."
+          ],
+          "teaching_methods": "Guided lab exercises and case-based object modeling.",
+          "evaluation": [
+            { "component": "Theory & Practical Assessment", "credits": "Confirm with Office", "marks": "University Examination Structure", "duration": "Per Academic Circular" }
+          ],
+          "references": [
+            "Official affiliated university Semester III syllabus circular (confirm at college office)."
+          ]
+        },
+        {
+          "id": "s3-m3",
+          "code": "S3-M3",
+          "name": "Database Management (RDBMS)",
+          "full_title": "Relational Database Modeling & SQL Fundamentals",
+          "category": "Indicative Core Systems — Confirm Paper Code with Office",
+          "credits": "TBD",
+          "credits_detail": "Confirmed by Affiliated University",
+          "hours": "Lab + Theory",
+          "hours_detail": "As per Academic Calendar",
+          "marks": "Univ. Norms",
+          "marks_detail": "Confirm Weightage at Admission Desk",
+          "prerequisite": "First Year Computing",
+          "focus": "ER Modeling, Normalization, SQL Queries & Data Integrity",
+          "pdf_path": "",
+          "download_filename": "",
+          "file_label": "Indicative Module • Pending Official PDF",
+          "objectives": "Indicative relational database module teaching entity-relationship design, normal forms, relational algebra, and structured SQL queries.",
+          "units": [
+            {
+              "tag": "MODULE 01",
+              "title": "ER Diagrams & Normalization",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "Conceptual schema design, primary/foreign keys, functional dependencies, 1NF–3NF/BCNF normalization."
+            },
+            {
+              "tag": "MODULE 02",
+              "title": "SQL Data Definition, Queries & Joins",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "DDL/DML statements, multi-table joins, aggregate grouping, subqueries, and integrity constraints."
+            }
+          ],
+          "outcomes": [
+            "Design normalized relational schemas and query data accurately using SQL."
+          ],
+          "teaching_methods": "Interactive schema workshops and SQL laboratory assignments.",
+          "evaluation": [
+            { "component": "Theory & RDBMS Lab Practical", "credits": "Confirm with Office", "marks": "University Examination Structure", "duration": "Per Academic Circular" }
+          ],
+          "references": [
+            "Official affiliated university Semester III syllabus circular (confirm at college office)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sem-4",
+      "num": "04",
+      "label": "Semester IV",
+      "sub": "Second Year • Indicative",
+      "badge": "Indicative",
+      "verified": false,
+      "subjects": [
+        {
+          "id": "s4-m1",
+          "code": "S4-M1",
+          "name": "Server-Side Web & PHP",
+          "full_title": "Server-Side Web Application Development & PHP",
+          "category": "Indicative Intermediate Track — Confirm Paper Code with Office",
+          "credits": "TBD",
+          "credits_detail": "Confirmed by Affiliated University",
+          "hours": "Lab + Theory",
+          "hours_detail": "As per Academic Calendar",
+          "marks": "Univ. Norms",
+          "marks_detail": "Confirm Weightage at Admission Desk",
+          "prerequisite": "HTML5 / CSS3 / JS",
+          "focus": "Server Requests, Form Validation, Templating & State",
+          "pdf_path": "",
+          "download_filename": "",
+          "file_label": "Indicative Module • Pending Official PDF",
+          "objectives": "Indicative server-side engineering track exploring PHP request/response cycles, input sanitization, modular templates, and web security hygiene.",
+          "units": [
+            {
+              "tag": "MODULE 01",
+              "title": "Server Scripting & Form Processing",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "PHP syntax, arrays, HTTP GET/POST handling, server validation, and safe output escaping."
+            },
+            {
+              "tag": "MODULE 02",
+              "title": "Modular Web Architecture",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "Reusable template includes, structured JSON configuration, file handling, and data-layer integration concepts."
+            }
+          ],
+          "outcomes": [
+            "Build clean, input-validated multi-page server-rendered web applications."
+          ],
+          "teaching_methods": "Full-stack laboratory builds and code review sessions.",
+          "evaluation": [
+            { "component": "Theory & Web Lab Practical", "credits": "Confirm with Office", "marks": "University Examination Structure", "duration": "Per Academic Circular" }
+          ],
+          "references": [
+            "Official affiliated university Semester IV syllabus circular (confirm at college office)."
+          ]
+        },
+        {
+          "id": "s4-m2",
+          "code": "S4-M2",
+          "name": "Computer Networks & Systems",
+          "full_title": "Computer Networks & Operating System Architecture",
+          "category": "Indicative Intermediate Track — Confirm Paper Code with Office",
+          "credits": "TBD",
+          "credits_detail": "Confirmed by Affiliated University",
+          "hours": "Theory",
+          "hours_detail": "As per Academic Calendar",
+          "marks": "Univ. Norms",
+          "marks_detail": "Confirm Weightage at Admission Desk",
+          "prerequisite": "Computer Organization",
+          "focus": "OSI / TCP-IP Layers, Routing, Protocols & Concurrency",
+          "pdf_path": "",
+          "download_filename": "",
+          "file_label": "Indicative Module • Pending Official PDF",
+          "objectives": "Indicative infrastructure track covering layered networking models, IP addressing, transport protocols, and operating system resource management.",
+          "units": [
+            {
+              "tag": "MODULE 01",
+              "title": "Network Models & Protocols",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "OSI reference layers, TCP/IP suite, IPv4/IPv6 addressing, DNS, HTTP/HTTPS, and switching concepts."
+            },
+            {
+              "tag": "MODULE 02",
+              "title": "Process & Storage Management",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "Scheduling algorithms, deadlocks, virtual memory paging, and filesystem hierarchy."
+            }
+          ],
+          "outcomes": [
+            "Diagnose network communication flows and core operating system mechanisms."
+          ],
+          "teaching_methods": "Conceptual lectures, packet-flow illustrations, and system case studies.",
+          "evaluation": [
+            { "component": "Theory Assessment", "credits": "Confirm with Office", "marks": "University Examination Structure", "duration": "Per Academic Circular" }
+          ],
+          "references": [
+            "Official affiliated university Semester IV syllabus circular (confirm at college office)."
+          ]
+        },
+        {
+          "id": "s4-m3",
+          "code": "S4-M3",
+          "name": "Software Engineering",
+          "full_title": "Software Engineering, SDLC & Quality Testing",
+          "category": "Indicative Intermediate Track — Confirm Paper Code with Office",
+          "credits": "TBD",
+          "credits_detail": "Confirmed by Affiliated University",
+          "hours": "Theory",
+          "hours_detail": "As per Academic Calendar",
+          "marks": "Univ. Norms",
+          "marks_detail": "Confirm Weightage at Admission Desk",
+          "prerequisite": "Core Programming",
+          "focus": "SDLC Models, Requirements Analysis, UML & Testing",
+          "pdf_path": "",
+          "download_filename": "",
+          "file_label": "Indicative Module • Pending Official PDF",
+          "objectives": "Indicative software engineering discipline covering requirements specification, system modeling, version control, and software QA workflows.",
+          "units": [
+            {
+              "tag": "MODULE 01",
+              "title": "Process Models & System Design",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "SDLC methodologies, SRS documentation, DFD/UML diagrams, and modular architecture guidelines."
+            },
+            {
+              "tag": "MODULE 02",
+              "title": "Software Verification & Maintenance",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "Black-box/white-box testing, integration checks, defect tracking, and maintainable documentation."
+            }
+          ],
+          "outcomes": [
+            "Document software requirements, design diagrams, and systematic test plans."
+          ],
+          "teaching_methods": "Project documentation workshops and team seminar exercises.",
+          "evaluation": [
+            { "component": "Theory & Project Design Evaluation", "credits": "Confirm with Office", "marks": "University Examination Structure", "duration": "Per Academic Circular" }
+          ],
+          "references": [
+            "Official affiliated university Semester IV syllabus circular (confirm at college office)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sem-5",
+      "num": "05",
+      "label": "Semester V",
+      "sub": "Third Year • Indicative",
+      "badge": "Indicative",
+      "verified": false,
+      "subjects": [
+        {
+          "id": "s5-m1",
+          "code": "S5-M1",
+          "name": "Enterprise Frameworks & Java",
+          "full_title": "Enterprise Application Frameworks (Java / .NET Exposure)",
+          "category": "Indicative Advanced Track — Confirm Paper Code with Office",
+          "credits": "TBD",
+          "credits_detail": "Confirmed by Affiliated University",
+          "hours": "Lab + Theory",
+          "hours_detail": "As per Academic Calendar",
+          "marks": "Univ. Norms",
+          "marks_detail": "Confirm Weightage at Admission Desk",
+          "prerequisite": "OOP & RDBMS",
+          "focus": "Layered Application Architecture, Collections & Connectivity",
+          "pdf_path": "",
+          "download_filename": "",
+          "file_label": "Indicative Module • Pending Official PDF",
+          "objectives": "Indicative advanced programming track focusing on multi-tier application patterns, database connectivity, and exception-safe engineering.",
+          "units": [
+            {
+              "tag": "MODULE 01",
+              "title": "Core Libraries & Concurrency",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "Packages, collections framework, generics, multithreading basics, and structured error handling."
+            },
+            {
+              "tag": "MODULE 02",
+              "title": "Enterprise Web & Data Connectivity",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "Database driver connectivity concepts, MVC architectural separation, and component deployment."
+            }
+          ],
+          "outcomes": [
+            "Build layered software modules connecting business logic to relational persistence."
+          ],
+          "teaching_methods": "Guided enterprise coding labs and architecture walkthroughs.",
+          "evaluation": [
+            { "component": "Theory & Practical Assessment", "credits": "Confirm with Office", "marks": "University Examination Structure", "duration": "Per Academic Circular" }
+          ],
+          "references": [
+            "Official affiliated university Semester V syllabus circular (confirm at college office)."
+          ]
+        },
+        {
+          "id": "s5-m2",
+          "code": "S5-M2",
+          "name": "Python & Data Analytics",
+          "full_title": "Python Scripting, Automation & Data Analytics Exposure",
+          "category": "Indicative Advanced Track — Confirm Paper Code with Office",
+          "credits": "TBD",
+          "credits_detail": "Confirmed by Affiliated University",
+          "hours": "Lab + Theory",
+          "hours_detail": "As per Academic Calendar",
+          "marks": "Univ. Norms",
+          "marks_detail": "Confirm Weightage at Admission Desk",
+          "prerequisite": "Core Programming & Math",
+          "focus": "Python Data Structures, Scripting & Analytical Workflows",
+          "pdf_path": "",
+          "download_filename": "",
+          "file_label": "Indicative Module • Pending Official PDF",
+          "objectives": "Indicative computing module introducing Python syntax, list/dictionary abstractions, file parsing, and foundational data analysis concepts.",
+          "units": [
+            {
+              "tag": "MODULE 01",
+              "title": "Python Foundations & Data Structures",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "Lists, tuples, sets, dictionaries, comprehensions, modules, and clean PEP-aligned coding habits."
+            },
+            {
+              "tag": "MODULE 02",
+              "title": "Structured Data Handling & Exposure",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "CSV/JSON processing, introductory visualization concepts, and AI/ML conceptual awareness via seminars."
+            }
+          ],
+          "outcomes": [
+            "Write readable Python scripts for structured data parsing and automation tasks."
+          ],
+          "teaching_methods": "Interactive scripting exercises and guided problem-solving sessions.",
+          "evaluation": [
+            { "component": "Theory & Lab Assessment", "credits": "Confirm with Office", "marks": "University Examination Structure", "duration": "Per Academic Circular" }
+          ],
+          "references": [
+            "Official affiliated university Semester V syllabus circular (confirm at college office)."
+          ]
+        },
+        {
+          "id": "s5-m3",
+          "code": "S5-M3",
+          "name": "Cloud & Information Security",
+          "full_title": "Information Security Hygiene & Cloud Fundamentals",
+          "category": "Indicative Advanced Track — Confirm Paper Code with Office",
+          "credits": "TBD",
+          "credits_detail": "Confirmed by Affiliated University",
+          "hours": "Theory / Seminar",
+          "hours_detail": "As per Academic Calendar",
+          "marks": "Univ. Norms",
+          "marks_detail": "Confirm Weightage at Admission Desk",
+          "prerequisite": "Computer Networks",
+          "focus": "Security Principles, Virtualization & Cloud Service Models",
+          "pdf_path": "",
+          "download_filename": "",
+          "file_label": "Indicative Module • Pending Official PDF",
+          "objectives": "Indicative exposure track covering foundational web security practices, authentication principles, and cloud infrastructure models.",
+          "units": [
+            {
+              "tag": "MODULE 01",
+              "title": "Information Security Fundamentals",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "Confidentiality/integrity/availability triad, OWASP awareness, hashing, and network defense basics."
+            },
+            {
+              "tag": "MODULE 02",
+              "title": "Virtualization & Cloud Computing Concepts",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "IaaS/PaaS/SaaS abstractions, containers overview, and static deployment practices."
+            }
+          ],
+          "outcomes": [
+            "Apply secure coding awareness and explain core cloud deployment concepts."
+          ],
+          "teaching_methods": "Technical seminars, security checklists, and conceptual discussions.",
+          "evaluation": [
+            { "component": "Theory / Seminar Evaluation", "credits": "Confirm with Office", "marks": "University Examination Structure", "duration": "Per Academic Circular" }
+          ],
+          "references": [
+            "Official affiliated university Semester V syllabus circular (confirm at college office)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sem-6",
+      "num": "06",
+      "label": "Semester VI",
+      "sub": "Third Year • Indicative",
+      "badge": "Indicative",
+      "verified": false,
+      "subjects": [
+        {
+          "id": "s6-m1",
+          "code": "S6-M1",
+          "name": "Major Software Project & Viva",
+          "full_title": "Guided Capstone Software Engineering Project & Viva",
+          "category": "Indicative Capstone Track — Confirm Paper Code with Office",
+          "credits": "TBD",
+          "credits_detail": "Confirmed by Affiliated University",
+          "hours": "Studio + Viva",
+          "hours_detail": "Faculty Mentored",
+          "marks": "Univ. Norms",
+          "marks_detail": "Confirm Weightage at Admission Desk",
+          "prerequisite": "Semesters I–V Coursework",
+          "focus": "End-to-End Design, Implementation, Testing & Project Defense",
+          "pdf_path": "",
+          "download_filename": "",
+          "file_label": "Indicative Module • Pending Official PDF",
+          "objectives": "Indicative final-semester capstone integrating database modeling, frontend/backend development, documentation, and faculty-mentored viva defense.",
+          "units": [
+            {
+              "tag": "PHASE 01",
+              "title": "Problem Definition, Architecture & Prototype",
+              "hours": "Mentored",
+              "marks": "Confirm w/ Office",
+              "topics": "Project synopsis approval, relational schema design, UI wireframes, and Git repository setup."
+            },
+            {
+              "tag": "PHASE 02",
+              "title": "Implementation, Testing & Viva Voce",
+              "hours": "Mentored",
+              "marks": "Confirm w/ Office",
+              "topics": "Full module integration, validation testing, formal project dissertation, and external/internal presentation."
+            }
+          ],
+          "outcomes": [
+            "Deliver, document, and defend a complete working software project under faculty guidance."
+          ],
+          "teaching_methods": "Weekly project studio check-ins, code reviews, and mock viva presentations.",
+          "evaluation": [
+            { "component": "Project Report, Demonstration & Viva", "credits": "Confirm with Office", "marks": "University Examination Structure", "duration": "Per Academic Circular" }
+          ],
+          "references": [
+            "Official university Semester VI project guidelines (confirm at college office)."
+          ]
+        },
+        {
+          "id": "s6-m2",
+          "code": "S6-M2",
+          "name": "Emerging Tech & Mobile Concepts",
+          "full_title": "Modern Application Frameworks & Technical Seminar",
+          "category": "Indicative Capstone Track — Confirm Paper Code with Office",
+          "credits": "TBD",
+          "credits_detail": "Confirmed by Affiliated University",
+          "hours": "Lab + Seminar",
+          "hours_detail": "As per Academic Calendar",
+          "marks": "Univ. Norms",
+          "marks_detail": "Confirm Weightage at Admission Desk",
+          "prerequisite": "Web & Enterprise Tracks",
+          "focus": "Mobile App Concepts, Modern Tooling & Industry Readiness",
+          "pdf_path": "",
+          "download_filename": "",
+          "file_label": "Indicative Module • Pending Official PDF",
+          "objectives": "Indicative final-year exposure module introducing mobile interface concepts, technical seminar presentation skills, and postgraduate (M.C.A.) readiness.",
+          "units": [
+            {
+              "tag": "MODULE 01",
+              "title": "Mobile & Cross-Platform UI Foundations",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "Responsive component patterns, activity lifecycle concepts, and offline-first usability hygiene."
+            },
+            {
+              "tag": "MODULE 02",
+              "title": "Technical Seminar & Career Preparation",
+              "hours": "Indicative",
+              "marks": "Confirm w/ Office",
+              "topics": "Literature review presentation, portfolio hygiene, and technical problem-solving interview prep."
+            }
+          ],
+          "outcomes": [
+            "Present technical architectures clearly and prepare for entry-level engineering or postgraduate study."
+          ],
+          "teaching_methods": "Seminar presentations, workshops, and academic career mentoring.",
+          "evaluation": [
+            { "component": "Seminar & Practical Evaluation", "credits": "Confirm with Office", "marks": "University Examination Structure", "duration": "Per Academic Circular" }
+          ],
+          "references": [
+            "Official affiliated university Semester VI syllabus circular (confirm at college office)."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+/* ==========================================================================
+   Nursing Dedicated Course Pages (GNM, P.B.B.Sc., B.Sc., M.Sc.)
+   ========================================================================== */
+
+.nursing-course-meta-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.nursing-meta-pill {
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: rgba(13, 148, 136, 0.18);
+  border: 1px solid rgba(94, 234, 212, 0.42);
+  color: #CCFBF1;
+  font-family: var(--font-accent);
+  font-size: 0.8rem;
+}
+
+/* Specification Boxes */
+.nursing-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.nursing-spec-box {
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--clr-medical-teal);
+  box-shadow: var(--shadow-sm);
+}
+
+.nursing-spec-box__label {
+  display: block;
+  font-family: var(--font-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.verification-callout {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  background: rgba(216, 181, 106, 0.12);
+  border-left: 3px solid var(--clr-gold);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* Course Comparison Matrix */
+.comparison-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.comparison-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.62rem 1.2rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-family: var(--font-accent);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.comparison-toggle-btn__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--clr-medical-teal);
+  transition: background-color 0.25s ease;
+}
+
+.comparison-toggle-btn.is-selected {
+  background: var(--clr-deep-navy);
+  color: #FFFFFF;
+  border-color: var(--clr-gold);
+}
+
+.comparison-toggle-btn.is-selected .comparison-toggle-btn__dot {
+  background: #5EEAD4;
+  border-color: #5EEAD4;
+}
+
+.comparison-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.comparison-table,
+.verification-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.comparison-table th,
+.comparison-table td,
+.verification-table th,
+.verification-table td {
+  padding: 1rem 1.15rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.comparison-table thead th,
+.verification-table thead th {
+  background: var(--clr-deep-navy);
+  color: var(--clr-gold-light);
+  font-family: var(--font-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.comparison-table tbody th {
+  font-family: var(--font-accent);
+  font-weight: 700;
+  color: var(--clr-deep-navy);
+  background: var(--bg-surface-subtle);
+  width: 190px;
+}
+
+[data-compare-col].is-hidden-col {
+  display: none;
+}
+
+.comparison-mobile-cards {
+  display: none;
+  gap: 1rem;
+}
+
+.comparison-dl {
+  display: grid;
+  gap: 0.65rem;
+  font-size: 0.88rem;
+}
+
+.comparison-dl dt {
+  font-family: var(--font-accent);
+  font-weight: 700;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+}
+
+/* FAQ Accordion */
+.faq-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.faq-item {
+  position: relative;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.faq-item.is-open {
+  border-color: var(--clr-medical-teal);
+  box-shadow: var(--shadow-sm);
+}
+
+.faq-item__head {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 1.4rem;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-family: var(--font-accent);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.faq-trigger__icon {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.faq-trigger__icon::before,
+.faq-trigger__icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: var(--clr-medical-teal);
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
+
+.faq-trigger__icon::before {
+  width: 14px;
+  height: 2px;
+}
+
+.faq-trigger__icon::after {
+  width: 2px;
+  height: 14px;
+}
+
+.faq-item.is-open .faq-trigger__icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  opacity: 0;
+}
+
+.faq-panel__inner {
+  padding: 0 1.4rem 1.25rem;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  line-height: 1.72;
+}

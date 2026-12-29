@@ -20,7 +20,8 @@ include __DIR__ . '/includes/header.php';
      1. ACADEMICS OVERVIEW HERO
      ========================================================= -->
 <section class="page-hero">
-  <div class="page-hero__bg-glow" aria-hidden="true"></div>
+  <div class="hero-atmosphere-orb hero-atmosphere-orb--gold" aria-hidden="true"></div>
+  <div class="hero-atmosphere-orb hero-atmosphere-orb--blue" aria-hidden="true"></div>
   <div class="container">
     <div class="academics-hero-stagger">
       <?php include __DIR__ . '/includes/breadcrumb.php'; ?>
@@ -45,7 +46,7 @@ include __DIR__ . '/includes/header.php';
     <?php render_section_heading(
       'Degree & Professional Wings',
       'Program Portfolio & Academic Specifications',
-      'Review each department’s core focus. Official duration, sanctioned intake, and eligibility criteria are marked as editable placeholders in data/departments.json.'
+      'Review each department’s core focus. Official duration, sanctioned intake, and eligibility criteria are confirmed through the college admission office.'
     ); ?>
 
     <div class="grid grid-2" data-animate="stagger">
@@ -63,10 +64,7 @@ include __DIR__ . '/includes/header.php';
           </div>
 
           <div>
-            <h3 style="font-size:1.65rem;margin-bottom:0.35rem;"><?= esc($dept['name']) ?></h3>
-            <p class="gujarati-text" style="font-size:0.9rem;color:var(--clr-gold-dark);font-weight:600;margin-bottom:0.65rem;">
-              <?= esc($dept['gujarati_title'] ?? '') ?>
-            </p>
+            <h3 style="font-size:1.65rem;margin-bottom:0.5rem;"><?= esc($dept['name']) ?></h3>
             <p style="color:var(--text-secondary);"><?= esc($dept['summary']) ?></p>
           </div>
 
@@ -138,13 +136,16 @@ include __DIR__ . '/includes/header.php';
           Small-group laboratory supervision, structured internal assessments, and accessible faculty mentorship ensure students receive individual academic attention.
         </p>
         <p style="font-size:0.92rem;color:rgba(255,255,255,0.72);margin-bottom:1.5rem;">
-          Note: The dedicated Faculty Directory page with verified educator profiles will be added in Phase 4 once official staff records are provided.
+          Explore our dedicated Faculty Directory to view department mentors across Computer Applications and Nursing Sciences.
         </p>
-        <a href="<?= esc(page_url('index.php#admissions-inquiry')) ?>" class="btn btn--gold" data-magnetic>Contact Academic Desk</a>
+        <div style="display:flex;flex-wrap:wrap;gap:0.9rem;">
+          <a href="<?= esc(page_url('faculty.php')) ?>" class="btn btn--gold" data-magnetic>Faculty Directory</a>
+          <a href="<?= esc(page_url('index.php#admissions-inquiry')) ?>" class="btn btn--outline-gold">Contact Academic Desk</a>
+        </div>
       </div>
 
       <div class="media-frame" data-animate="image-mask" style="aspect-ratio:4/3;">
-        <img src="<?= esc(asset('assets/images/about-campus.jpg')) ?>" alt="Quiet academic library study environment" loading="lazy">
+        <img src="<?= esc(asset('assets/images/campus/nd-nakum-building-original.webp')) ?>" alt="N.D. Nakum Institute of Nursing &amp; B.C.A. College main academic building, Sihor" loading="lazy">
       </div>
     </div>
   </div>

@@ -1,0 +1,185 @@
+/* ==========================================================================
+   Nursing Department Visual System & Healthcare Accent Tokens
+   ========================================================================== */
+
+:root {
+  --clr-medical-teal: #0D9488;
+  --clr-medical-teal-dark: #0F766E;
+  --clr-healthcare-mint: #CCFBF1;
+  --clr-nursing-card-tint: rgba(13, 148, 136, 0.07);
+}
+
+/* Nursing Program 3D Cards */
+.nursing-program-card {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-top: 3px solid var(--clr-medical-teal);
+}
+
+.nursing-program-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.nursing-program-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+.nursing-program-card:hover .nursing-program-card__media img {
+  transform: scale(1.06);
+}
+
+.nursing-program-card__level {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  z-index: 3;
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: rgba(16, 29, 53, 0.88);
+  border: 1px solid rgba(216, 181, 106, 0.5);
+  color: var(--clr-gold-light);
+  font-family: var(--font-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.nursing-program-card__duration {
+  position: absolute;
+  bottom: 0.9rem;
+  right: 0.9rem;
+  z-index: 3;
+  padding: 0.28rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background: rgba(13, 148, 136, 0.92);
+  color: #FFFFFF;
+  font-family: var(--font-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.nursing-program-card__body {
+  padding: clamp(1.35rem, 2.4vw, 1.85rem);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.nursing-program-card__code {
+  font-family: var(--font-accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--clr-medical-teal);
+  margin-bottom: 0.35rem;
+}
+
+.nursing-program-card__elig {
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background: var(--clr-nursing-card-tint);
+  border: 1px solid rgba(13, 148, 136, 0.22);
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.15rem;
+}
+
+.nursing-program-card__elig strong {
+  display: block;
+  color: var(--clr-deep-navy);
+  margin-bottom: 0.2rem;
+}
+
+.nursing-program-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+.nursing-program-card__footer {
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+}
+
+.nursing-program-card__footer a {
+  color: var(--clr-royal-blue);
+  font-weight: 600;
+}
+
+/* Badges */
+.source-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--clr-healthcare-mint);
+  color: var(--clr-medical-teal-dark);
+  border: 1px solid rgba(13, 148, 136, 0.35);
+  font-family: var(--font-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.pending-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.68rem;
+  border-radius: var(--radius-pill);
+  background: rgba(212, 175, 98, 0.14);
+  border: 1px solid rgba(176, 141, 66, 0.45);
+  color: #8A6920;
+  font-family: var(--font-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.section--navy .pending-badge,
+.card--navy .pending-badge {
+  color: var(--clr-gold-light);
+  border-color: rgba(212, 175, 98, 0.42);
+}
+
+/* Career Pathway Visual Flow */
+.pathway-track-card {
+  border-top: 3px solid var(--clr-medical-teal);
+}
+
+.pathway-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.pathway-step-node {
+  padding: 0.62rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-subtle);
+  border: 1px solid rgba(13, 148, 136, 0.28);
+  font-family: var(--font-accent);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.pathway-step-arrow {
+  color: var(--clr-medical-teal);
+  font-weight: 800;
+}

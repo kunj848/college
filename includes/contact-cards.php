@@ -26,7 +26,7 @@ $c = $contactInfo ?? [];
     <div>
       <h3 class="font-accent" style="font-size:0.95rem;margin-bottom:0.25rem;">Admissions &amp; Office Desk</h3>
       <p style="font-size:0.88rem;color:var(--text-secondary);">
-        <?= esc($c['phone_admissions'] ?? '[Phone Placeholder]') ?><br>
+        <a data-no-barba href="tel:+<?= esc(ADMISSION_WA_RECEIVER_INTL) ?>"><?= esc($c['phone_admissions'] ?? ADMISSION_WA_RECEIVER_DISPLAY) ?></a><br>
         <span style="font-size:0.8rem;color:var(--text-muted);"><?= esc($c['office_hours'] ?? '') ?></span>
       </p>
     </div>
@@ -37,10 +37,10 @@ $c = $contactInfo ?? [];
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
     </div>
     <div>
-      <h3 class="font-accent" style="font-size:0.95rem;margin-bottom:0.25rem;">Official Email</h3>
+      <h3 class="font-accent" style="font-size:0.95rem;margin-bottom:0.25rem;">WhatsApp &amp; Email</h3>
       <p style="font-size:0.88rem;color:var(--text-secondary);">
-        <?= esc($c['email_general'] ?? '[Email Placeholder]') ?><br>
-        <?= esc($c['email_admissions'] ?? '[Admissions Email Placeholder]') ?>
+        <a data-no-barba href="https://wa.me/<?= esc(ADMISSION_WA_RECEIVER_INTL) ?>" target="_blank" rel="noopener noreferrer">WhatsApp <?= esc(ADMISSION_WA_RECEIVER_DISPLAY) ?></a><br>
+        <?= esc($c['email_general'] ?? '[Email Placeholder]') ?>
       </p>
     </div>
   </div>

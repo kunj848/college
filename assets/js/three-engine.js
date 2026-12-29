@@ -261,6 +261,165 @@
     };
   }
 
+  function buildVisionMissionScene() {
+    const isMobile = window.innerWidth < 768;
+    const count = isMobile ? 45 : 95;
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      pos[i * 3] = (Math.random() - 0.5) * 16;
+      pos[i * 3 + 1] = (Math.random() - 0.5) * 10;
+      pos[i * 3 + 2] = (Math.random() - 0.5) * 6;
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const pMat = new THREE.PointsMaterial({ color: 0xEAD196, size: 0.06, transparent: true, opacity: 0.55 });
+    const stars = new THREE.Points(pGeo, pMat);
+    scene.add(stars);
+
+    // Orbital Compass / Astrolabe Rings
+    const group = new THREE.Group();
+    group.position.set(3.8, 0.3, -2.0);
+    const r1Geo = new THREE.TorusGeometry(2.1, 0.02, 12, 72);
+    const r1Mat = new THREE.MeshBasicMaterial({ color: 0xD8B56A, transparent: true, opacity: 0.36 });
+    const r1 = new THREE.Mesh(r1Geo, r1Mat);
+
+    const r2Geo = new THREE.TorusGeometry(1.55, 0.018, 12, 64);
+    const r2Mat = new THREE.MeshBasicMaterial({ color: 0x60A5FA, transparent: true, opacity: 0.28 });
+    const r2 = new THREE.Mesh(r2Geo, r2Mat);
+    r2.rotation.x = Math.PI / 3;
+
+    const coreGeo = new THREE.OctahedronGeometry(0.65, 0);
+    const coreMat = new THREE.MeshBasicMaterial({ color: 0xD8B56A, wireframe: true, transparent: true, opacity: 0.3 });
+    const core = new THREE.Mesh(coreGeo, coreMat);
+
+    group.add(r1, r2, core);
+    scene.add(group);
+    disposables.push(pGeo, pMat, r1Geo, r1Mat, r2Geo, r2Mat, coreGeo, coreMat);
+
+    updateCallback = function (t) {
+      r1.rotation.y = t * 0.22 + pointer.x * 0.25;
+      r1.rotation.x = Math.sin(t * 0.35) * 0.35 + pointer.y * 0.15;
+      r2.rotation.z = -t * 0.28;
+      r2.rotation.y = t * 0.16;
+      core.rotation.y = t * 0.35;
+      stars.rotation.y = t * 0.02;
+    };
+  }
+
+  function buildManagementScene() {
+    const isMobile = window.innerWidth < 768;
+    const count = isMobile ? 40 : 80;
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      pos[i * 3] = (Math.random() - 0.5) * 16;
+      pos[i * 3 + 1] = (Math.random() - 0.5) * 10;
+      pos[i * 3 + 2] = (Math.random() - 0.5) * 6;
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const pMat = new THREE.PointsMaterial({ color: 0xD8B56A, size: 0.058, transparent: true, opacity: 0.45 });
+    const dust = new THREE.Points(pGeo, pMat);
+    scene.add(dust);
+
+    const dodecaGeo = new THREE.DodecahedronGeometry(1.75, 0);
+    const dodecaMat = new THREE.MeshBasicMaterial({ color: 0xD8B56A, wireframe: true, transparent: true, opacity: 0.16 });
+    const dodeca = new THREE.Mesh(dodecaGeo, dodecaMat);
+    dodeca.position.set(4.1, 0.35, -2.2);
+    scene.add(dodeca);
+
+    const haloGeo = new THREE.TorusGeometry(2.3, 0.016, 10, 64);
+    const haloMat = new THREE.MeshBasicMaterial({ color: 0x2867A5, transparent: true, opacity: 0.28 });
+    const halo = new THREE.Mesh(haloGeo, haloMat);
+    halo.position.copy(dodeca.position);
+    halo.rotation.x = 1.1;
+    scene.add(halo);
+    disposables.push(pGeo, pMat, dodecaGeo, dodecaMat, haloGeo, haloMat);
+
+    updateCallback = function (t) {
+      dodeca.rotation.y = t * 0.14 + pointer.x * 0.22;
+      dodeca.rotation.x = t * 0.08 + pointer.y * 0.15;
+      halo.rotation.z = -t * 0.12;
+      dust.rotation.y = t * 0.025;
+    };
+  }
+
+  function buildPrincipalScene() {
+    const isMobile = window.innerWidth < 768;
+    const segsX = isMobile ? 16 : 26;
+    const segsY = isMobile ? 10 : 16;
+    const planeGeo = new THREE.PlaneGeometry(18, 9, segsX, segsY);
+    const planeMat = new THREE.MeshBasicMaterial({
+      color: 0xD8B56A,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.12
+    });
+    const wave = new THREE.Mesh(planeGeo, planeMat);
+    wave.rotation.x = -1.15;
+    wave.position.set(0, -2.6, -2.5);
+    scene.add(wave);
+
+    const count = isMobile ? 35 : 70;
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      pos[i * 3] = (Math.random() - 0.5) * 15;
+      pos[i * 3 + 1] = (Math.random() - 0.5) * 9;
+      pos[i * 3 + 2] = (Math.random() - 0.5) * 5;
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const pMat = new THREE.PointsMaterial({ color: 0xEAD196, size: 0.055, transparent: true, opacity: 0.45 });
+    const motes = new THREE.Points(pGeo, pMat);
+    scene.add(motes);
+    disposables.push(planeGeo, planeMat, pGeo, pMat);
+
+    const baseAttr = planeGeo.getAttribute('position');
+    const origZ = new Float32Array(baseAttr.count);
+    for (let i = 0; i < baseAttr.count; i++) origZ[i] = baseAttr.getZ(i);
+
+    updateCallback = function (t) {
+      for (let i = 0; i < baseAttr.count; i++) {
+        const x = baseAttr.getX(i);
+        const y = baseAttr.getY(i);
+        baseAttr.setZ(i, origZ[i] + Math.sin(x * 0.45 + t * 0.9) * 0.35 + Math.cos(y * 0.55 + t * 0.7) * 0.25);
+      }
+      baseAttr.needsUpdate = true;
+      motes.rotation.y = t * 0.02 + pointer.x * 0.06;
+    };
+  }
+
+  function buildFacultyScene() {
+    const isMobile = window.innerWidth < 768;
+    const count = isMobile ? 42 : 76;
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      const r = 3.2 + Math.random() * 4.5;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = (Math.random() - 0.5) * Math.PI;
+      pos[i * 3] = r * Math.cos(theta) * Math.cos(phi);
+      pos[i * 3 + 1] = r * Math.sin(phi) * 0.7;
+      pos[i * 3 + 2] = r * Math.sin(theta) * Math.cos(phi) - 2.0;
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const pMat = new THREE.PointsMaterial({ color: 0xD8B56A, size: 0.085, transparent: true, opacity: 0.65 });
+    const nodes = new THREE.Points(pGeo, pMat);
+    scene.add(nodes);
+
+    const sphereGeo = new THREE.IcosahedronGeometry(2.6, 1);
+    const sphereMat = new THREE.MeshBasicMaterial({ color: 0x3B82F6, wireframe: true, transparent: true, opacity: 0.11 });
+    const cage = new THREE.Mesh(sphereGeo, sphereMat);
+    cage.position.set(3.5, 0.2, -2.5);
+    scene.add(cage);
+    disposables.push(pGeo, pMat, sphereGeo, sphereMat);
+
+    updateCallback = function (t) {
+      nodes.rotation.y = t * 0.05 + pointer.x * 0.12;
+      cage.rotation.y = -t * 0.12 + pointer.x * 0.2;
+      cage.rotation.x = t * 0.07 + pointer.y * 0.15;
+    };
+  }
+
   function animate(now) {
     rafId = requestAnimationFrame(animate);
     if (!isVisible || document.hidden || !renderer || !scene || !camera) return;
@@ -277,7 +436,9 @@
 
   function init(mode) {
     const canvas = document.getElementById('three-bg-canvas');
-    if (!canvas || typeof THREE === 'undefined' || !supportsWebGL() || isReducedMotion()) {
+    if (mode === 'bca' || !canvas || typeof THREE === 'undefined' || !supportsWebGL() || isReducedMotion()) {
+      clearScene();
+      activeMode = null;
       if (canvas) canvas.style.display = 'none';
       return;
     }
@@ -305,9 +466,17 @@
     const builders = {
       home: buildHomeScene,
       about: buildAboutScene,
+      'vision-mission': buildVisionMissionScene,
+      management: buildManagementScene,
+      principal: buildPrincipalScene,
       academics: buildAcademicsScene,
       bca: buildBcaScene,
-      nursing: buildNursingScene
+      nursing: buildNursingScene,
+      gnm: buildNursingScene,
+      'pb-bsc-nursing': buildNursingScene,
+      'bsc-nursing': buildNursingScene,
+      'msc-nursing': buildNursingScene,
+      faculty: buildFacultyScene
     };
     const fn = builders[mode] || buildAboutScene;
     fn();

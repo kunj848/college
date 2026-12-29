@@ -1,0 +1,56 @@
+# ==============================================================================
+# N.D. Nakum College — Production-Ready Git Ignore Rules
+# Excludes secrets, logs, runtime uploads, private JSON stores, backups & OS files
+# ==============================================================================
+
+# Environment & Secret Files
+.env
+.env.local
+.env.production
+.env.*
+!.env.example
+
+# Backups, Archives, Keys & Logs
+*.log
+*.sql
+*.sql.gz
+*.bak
+*.zip
+*.key
+*.pem
+backups/
+
+# Runtime Private JSON Storage & Session/Lock Artifacts (Preserve .htaccess & index.php)
+storage/*.json
+storage/*.lock
+storage/*.bak
+storage/logs/*.log
+
+# Runtime Uploaded Syllabus PDFs & Activity Photos (Preserve directory guards & .gitkeep)
+uploads/syllabus/bca/*
+!uploads/syllabus/bca/.gitkeep
+uploads/syllabus/nursing/*
+!uploads/syllabus/nursing/.gitkeep
+uploads/activities/*
+!uploads/activities/.gitkeep
+
+# Local Tooling, Dependencies, IDE & OS Artifacts
+node_modules/
+vendor/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Optional Desktop & AI Microservice Build Artifacts
+desktop-app/src-tauri/target/
+desktop-app/**/bin/
+desktop-app/**/obj/
+desktop-app/dist/
+desktop-app/Installer/Output/
+Release/
+ai-service/.venv/
+
+# Unreferenced oversized/duplicate local raw assets (exceeds InfinityFree 10 MB limit)
+assets/images/campus/Collage Building Elivation Photo_page-0001.jpg.jpeg
+assets/BCA    Major1   Office automation    sem - 1     2023-24.pdf

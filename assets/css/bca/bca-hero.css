@@ -1,0 +1,248 @@
+/* ==========================================================================
+   B.C.A. Department — Cinematic 3D Hero Section (.bca-page)
+   ========================================================================== */
+
+.bca-page .bca-hero-section {
+  position: relative;
+  min-height: clamp(560px, 84vh, 820px);
+  padding-top: calc(var(--nav-height) + 4.75rem);
+  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+  display: flex;
+  align-items: center;
+  background: radial-gradient(circle at 76% 24%, rgba(212, 175, 98, 0.12), transparent 46%),
+              radial-gradient(circle at 22% 78%, rgba(37, 94, 153, 0.28), transparent 54%),
+              linear-gradient(155deg, var(--bca-midnight) 0%, var(--bca-deep-navy) 56%, #142D57 100%);
+  color: var(--bca-white);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.bca-page .bca-ambient-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.bca-page .bca-hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+.bca-page .bca-hero-copy {
+  position: relative;
+  z-index: 3;
+}
+
+.bca-page .bca-hero-title {
+  font-family: var(--bca-serif, 'Times New Roman', Times, Georgia, serif);
+  font-size: clamp(2.35rem, 3.9vw, 3.65rem); /* 48px–58px desktop */
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--bca-white);
+  margin-bottom: 1.15rem;
+}
+
+.bca-page .bca-hero-lead {
+  font-family: var(--bca-serif, 'Times New Roman', Times, Georgia, serif);
+  font-size: clamp(1.0625rem, 1.15vw, 1.15rem);
+  line-height: 1.72;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 56ch;
+}
+
+.bca-page .bca-hero-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.62rem;
+  margin-top: 1.35rem;
+}
+
+.bca-page .bca-hero-chip {
+  padding: 0.44rem 0.92rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(24, 59, 107, 0.38);
+  border: 1px solid rgba(212, 175, 98, 0.34);
+  color: #F1F5F9;
+  backdrop-filter: blur(8px);
+}
+
+.bca-page .bca-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.95rem;
+  margin-top: 1.85rem;
+}
+
+/* Right Hero 3D Stage + Guaranteed Fallback Image */
+.bca-page .bca-hero-stage {
+  position: relative;
+  z-index: 2;
+  border-radius: var(--radius-xl);
+  padding: 0.95rem;
+  background: linear-gradient(155deg, rgba(16, 29, 53, 0.85), rgba(8, 15, 30, 0.94));
+  border: 1px solid rgba(216, 181, 106, 0.42);
+  box-shadow: 0 28px 72px rgba(3, 8, 18, 0.62);
+  overflow: hidden;
+}
+
+.bca-page .bca-hero-stage__hud {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.bca-page .bca-hero-stage__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.78rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--bca-mono);
+  font-size: 0.72rem;
+  color: #F1F5F9;
+  background: rgba(24, 59, 107, 0.48);
+  border: 1px solid rgba(212, 175, 98, 0.36);
+}
+
+.bca-page .bca-hero-stage__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bca-gold);
+  box-shadow: 0 0 8px var(--bca-gold);
+}
+
+.bca-page .bca-hero-stage__controls {
+  display: inline-flex;
+  gap: 0.45rem;
+}
+
+.bca-page .bca-stage-btn {
+  min-height: 36px;
+  padding: 0.34rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(216, 181, 106, 0.48);
+  background: rgba(16, 29, 53, 0.84);
+  color: var(--clr-gold-light);
+  font-family: var(--font-accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.bca-page .bca-stage-btn:hover {
+  background: var(--bca-gold);
+  color: var(--bca-midnight);
+}
+
+.bca-page .bca-hero-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #152C52 0%, #0A152A 60%, #050B16 100%);
+  border: 1px solid rgba(212, 175, 98, 0.28);
+}
+
+.bca-page .bca-hero-fallback {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.bca-page .bca-hero-fallback img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.94;
+  transition: opacity 0.55s ease;
+}
+
+.bca-page .bca-hero-stage.is-webgl-active .bca-hero-fallback {
+  pointer-events: none;
+}
+
+.bca-page .bca-hero-stage.is-webgl-active .bca-hero-fallback img {
+  opacity: 0;
+}
+
+.bca-page .bca-hero-3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  touch-action: pan-y;
+  transition: opacity 0.55s ease;
+}
+
+.bca-page .bca-hero-stage.is-webgl-active .bca-hero-3d-canvas {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.bca-page .bca-hero-stage__footer {
+  position: relative;
+  z-index: 4;
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-family: var(--bca-mono);
+  font-size: 0.74rem;
+  color: var(--bca-muted);
+}
+
+.bca-page .bca-hotspot-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.bca-page .bca-hotspot-btn {
+  min-height: 36px;
+  padding: 0.34rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(212, 175, 98, 0.3);
+  background: rgba(15, 29, 53, 0.8);
+  color: #E2E8F0;
+  font-family: var(--font-accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.bca-page .bca-hotspot-btn.is-active,
+.bca-page .bca-hotspot-btn:hover {
+  background: linear-gradient(135deg, #ECD399, #D4AF62);
+  border-color: #FFF2CC;
+  color: var(--bca-midnight);
+}
+
+.bca-page .bca-hotspot-caption {
+  margin: 0;
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.8);
+}

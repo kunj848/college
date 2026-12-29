@@ -1,0 +1,190 @@
+{
+  "vision_mission": {
+    "vision": {
+      "eyebrow": "Institutional Vision",
+      "title": "Empowering Regional Talent for Global Healthcare & Technology",
+      "statement": "To establish N.D. Nakum Institute of Nursing & B.C.A. College as a respected center of ethical learning where students from Sihor, Bhavnagar, and surrounding communities grow into confident healthcare caregivers and innovative computing professionals.",
+      "pillars": [
+        {
+          "code": "01",
+          "title": "Academic Integrity",
+          "desc": "Upholding transparent teaching standards, university-aligned syllabi, and continuous scholarly evaluation."
+        },
+        {
+          "code": "02",
+          "title": "Applied Competence",
+          "desc": "Bridging textbook knowledge with hands-on software engineering workstations and nursing skills practice."
+        },
+        {
+          "code": "03",
+          "title": "Compassionate Service",
+          "desc": "Instilling empathy, bedside ethics, and civic responsibility across every healthcare and technology graduate."
+        }
+      ]
+    },
+    "mission": {
+      "eyebrow": "Institutional Mission",
+      "title": "Practice-Led Mentorship, Discipline & Character Formation",
+      "points": [
+        {
+          "title": "Accessible Quality Education",
+          "detail": "Delivering structured undergraduate and professional education in a supportive, disciplined campus atmosphere."
+        },
+        {
+          "title": "Modern Laboratories & Library",
+          "detail": "Maintaining dedicated computing workstations, clinical skills demonstration suites, and a quiet study library."
+        },
+        {
+          "title": "Faculty-Guided Growth",
+          "detail": "Ensuring attentive mentoring, regular assessments, and personal academic counseling for every learner."
+        },
+        {
+          "title": "Holistic Community Impact",
+          "detail": "Encouraging digital literacy, preventive health awareness, and lifelong ethical curiosity."
+        }
+      ]
+    },
+    "core_values": [
+      { "symbol": "Satyam", "english": "Truth & Integrity", "note": "Honesty in scholarship, clinical care, and institutional governance." },
+      { "symbol": "Seva", "english": "Compassionate Service", "note": "Human-centred dedication in nursing practice and community outreach." },
+      { "symbol": "Kushalata", "english": "Technical Precision", "note": "Analytical mastery in computing logic, software craft, and patient safety." },
+      { "symbol": "Sanskar", "english": "Character & Discipline", "note": "Respectful conduct, teamwork, and lifelong responsibility." }
+    ]
+  },
+  "management": {
+    "trust_overview": {
+      "name": "N.D. Nakum Educational Trust",
+      "tagline": "Visionary Educational Stewardship & Transparent Institutional Governance",
+      "summary": "Our Board of Management steers strategic academic planning, disciplined institutional governance, ongoing modernization of Nursing clinical skill labs and B.C.A. computing suites, and comprehensive student welfare initiatives across both wings.",
+      "pillars": [
+        "Transparent Governance",
+        "Academic & Lab Modernization",
+        "Student Welfare & Scholarships"
+      ],
+      "hero_image": "assets/images/leadership/management-trustee-portrait.webp",
+      "hero_image_alt": "Institutional Management & Trust Leadership Portrait — N.D. Nakum College"
+    },
+    "trustees": [
+      {
+        "role": "President / Managing Trustee",
+        "name": "Trust Office Record (Confirm with College)",
+        "focus": "Institutional Vision & Infrastructure Stewardship",
+        "bio": "Overseeing institutional planning, academic standards, and campus infrastructure growth; contact the administrative office for the official trustee roster.",
+        "image": "assets/images/campus/nd-nakum-campus-original.webp"
+      },
+      {
+        "role": "Secretary / Trustee",
+        "name": "Academic Governance Desk (Confirm with College)",
+        "focus": "Academic Administration & Campus Development",
+        "bio": "Coordinating institutional administration, student support programs, and regional educational outreach initiatives.",
+        "image": "assets/images/campus/nd-nakum-building-original.webp"
+      },
+      {
+        "role": "Treasurer / Governing Member",
+        "name": "Administration & Finance Desk (Confirm with College)",
+        "focus": "Resource Planning & Student Welfare",
+        "bio": "Guiding scholarship coordination, laboratory upgrades, library expansion, and campus facility stewardship.",
+        "image": "assets/images/campus/nd-nakum-campus-original.webp"
+      }
+    ],
+    "governance_principles": [
+      {
+        "title": "Transparent Administration",
+        "detail": "Clear academic policies, accountable campus stewardship, and student-first administrative support."
+      },
+      {
+        "title": "Infrastructure Reinvestment",
+        "detail": "Continuous attention to computing hardware, clinical demonstration equipment, and library holdings."
+      },
+      {
+        "title": "Statutory Compliance",
+        "detail": "Operating in alignment with verified university and regulatory guidelines confirmed through the college office."
+      }
+    ]
+  },
+  "principal": {
+    "name": "Office of the Principal (Confirm Name with College)",
+    "designation": "Principal, N.D. Nakum Institute of Nursing & B.C.A. College",
+    "qualification_placeholder": "Academic Leadership — Official Prospectus Record",
+    "portrait": "assets/images/campus/nd-nakum-building-original.webp",
+    "highlight_quote": "True education unites disciplined knowledge with human empathy—preparing minds to build tomorrow's software and hands to care for tomorrow's lives.",
+    "salutation": "Dear Students, Parents, and Academic Partners,",
+    "paragraphs": [
+      "Welcome to N.D. Nakum Institute of Nursing & B.C.A. College. It is a privilege to guide an institution where two vital pillars of modern society—Healthcare Sciences and Computer Applications—grow side by side under shared values of discipline, curiosity, and service.",
+      "In the Department of Computer Applications (B.C.A.), our focus extends beyond syntax to structured problem-solving, software architecture, and practical laboratory fluency. In the Department of Nursing, every student learns that clinical competence is inseparable from patience, hygiene, ethical responsibility, and human warmth.",
+      "Official details regarding academic schedules, faculty mentorship, and statutory recognitions can always be confirmed directly with the college administrative desk."
+    ],
+    "signature_note": "With warm regards, Office of the Principal"
+  },
+  "faculty": {
+    "intro": "Dedicated mentors guiding classroom theory, laboratory practice, and personal academic growth. Contact the college academic office for the current semester faculty roster and office hours.",
+    "members": [
+      {
+        "id": "fac-01",
+        "name": "B.C.A. Faculty Member 01 (Confirm with college)",
+        "department": "bca",
+        "dept_label": "B.C.A. Department",
+        "designation": "Department Head / Assistant Professor",
+        "qualification": "Qualification to be confirmed",
+        "specialization": "Software Engineering & Web Technologies",
+        "experience": "Confirm with college",
+        "image": "assets/images/campus/nd-nakum-campus-original.webp"
+      },
+      {
+        "id": "fac-02",
+        "name": "B.C.A. Faculty Member 02 (Confirm with college)",
+        "department": "bca",
+        "dept_label": "B.C.A. Department",
+        "designation": "Assistant Professor",
+        "qualification": "Qualification to be confirmed",
+        "specialization": "Database Systems & Data Structures",
+        "experience": "Confirm with college",
+        "image": "assets/images/campus/nd-nakum-building-original.webp"
+      },
+      {
+        "id": "fac-03",
+        "name": "B.C.A. Faculty Member 03 (Confirm with college)",
+        "department": "bca",
+        "dept_label": "B.C.A. Department",
+        "designation": "Lecturer / Lab Instructor",
+        "qualification": "Qualification to be confirmed",
+        "specialization": "Programming Labs & Project Guidance",
+        "experience": "Confirm with college",
+        "image": "assets/images/campus/nd-nakum-campus-original.webp"
+      },
+      {
+        "id": "fac-04",
+        "name": "Nursing Faculty Member 01 (Confirm with college)",
+        "department": "nursing",
+        "dept_label": "Nursing Department",
+        "designation": "Senior Nursing Faculty",
+        "qualification": "Qualification to be confirmed",
+        "specialization": "Nursing Foundations & Clinical Ethics",
+        "experience": "Confirm with college",
+        "image": "assets/images/campus/nd-nakum-building-original.webp"
+      },
+      {
+        "id": "fac-05",
+        "name": "Nursing Faculty Member 02 (Confirm with college)",
+        "department": "nursing",
+        "dept_label": "Nursing Department",
+        "designation": "Associate Faculty / Tutor",
+        "qualification": "Qualification to be confirmed",
+        "specialization": "Medical-Surgical & Community Health",
+        "experience": "Confirm with college",
+        "image": "assets/images/campus/nd-nakum-campus-original.webp"
+      },
+      {
+        "id": "fac-06",
+        "name": "Nursing Faculty Member 03 (Confirm with college)",
+        "department": "nursing",
+        "dept_label": "Nursing Department",
+        "designation": "Clinical Instructor / Tutor",
+        "qualification": "Qualification to be confirmed",
+        "specialization": "Skills Demonstration & Patient Care",
+        "experience": "Confirm with college",
+        "image": "assets/images/campus/nd-nakum-building-original.webp"
+      }
+    ]
+  }
+}

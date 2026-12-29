@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101D35">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Offline | Nakum Admin Pro</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 1.25rem;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      color: #F8FAFC;
+      background: radial-gradient(circle at 20% 20%, #1d3c6e 0%, #101D35 55%, #091222 100%);
+    }
+    .card {
+      max-width: 440px;
+      width: 100%;
+      padding: 2rem 1.75rem;
+      border-radius: 20px;
+      background: rgba(16, 29, 53, 0.82);
+      border: 1px solid rgba(216, 181, 106, 0.36);
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FDE68A;
+      background: rgba(217, 119, 6, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      margin-bottom: 1rem;
+    }
+    h1 {
+      margin: 0 0 0.65rem;
+      font-family: Georgia, serif;
+      font-size: 1.5rem;
+    }
+    p {
+      margin: 0 0 1.4rem;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #CBD5E1;
+    }
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      height: 44px;
+      padding: 0 1.4rem;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #0B1528;
+      background: linear-gradient(135deg, #EDCF8E, #C9A04B);
+    }
+    button:hover { filter: brightness(1.06); }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <span class="badge">Connection Interrupted</span>
+    <h1>You Are Currently Offline</h1>
+    <p>
+      Nakum Admin Pro requires an active network connection to load live college records,
+      sync syllabus PDFs, and verify administrative sessions securely.
+    </p>
+    <button type="button" onclick="window.location.reload()">Retry Connection</button>
+  </main>
+</body>
+</html>

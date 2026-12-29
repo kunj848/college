@@ -6,6 +6,7 @@
 
   let ctx = null;
   let swiperInstance = null;
+  let pillarsSwiperInstance = null;
   let lightboxInstance = null;
   let tiltElements = [];
   let mouseHandler = null;
@@ -26,6 +27,11 @@
       hero.addEventListener('mousemove', mouseHandler, { passive: true });
     }
 
+    // Progressive 3D Department Card Stages (Image -> GLB check -> Show 3D or Keep Image)
+    if (global.NDDept3DStage) {
+      global.NDDept3DStage.init(root);
+    }
+
     // 3D Tilt on Department Cards (desktop pointer only)
     const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
     if (typeof VanillaTilt !== 'undefined' && !coarse && !reduced) {
@@ -38,6 +44,29 @@
           'max-glare': 0.14
         });
       }
+    }
+
+    // Swiper Campus Learning Pillars Carousel (replaces scroll-locking pin)
+    const pillarsEl = root.querySelector('.home-pillars-swiper');
+    if (pillarsEl && typeof Swiper !== 'undefined') {
+      pillarsSwiperInstance = new Swiper(pillarsEl, {
+        slidesPerView: 1,
+        spaceBetween: 22,
+        grabCursor: true,
+        keyboard: { enabled: true },
+        navigation: {
+          prevEl: root.querySelector('.pillars-prev'),
+          nextEl: root.querySelector('.pillars-next')
+        },
+        pagination: {
+          el: pillarsEl.querySelector('.swiper-pagination'),
+          clickable: true
+        },
+        breakpoints: {
+          640: { slidesPerView: 2 },
+          1024: { slidesPerView: 3 }
+        }
+      });
     }
 
     // Swiper Events Carousel
@@ -63,39 +92,9 @@
       lightboxInstance = GLightbox({ selector: '.glightbox', touchNavigation: true });
     }
 
-    // Inquiry Mailto Builder (100% static, zero fake success message)
-    const form = root.querySelector('#home-inquiry-form');
-    if (form) {
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const name = (form.querySelector('[name="student_name"]')?.value || '').trim();
-        const phone = (form.querySelector('[name="student_phone"]')?.value || '').trim();
-        const program = (form.querySelector('[name="program"]')?.value || '').trim();
-        const message = (form.querySelector('[name="message"]')?.value || '').trim();
-        const statusEl = form.querySelector('#inquiry-status');
-
-        if (!name || !phone || !program) {
-          if (statusEl) {
-            statusEl.textContent = 'Please complete your full name, contact number, and preferred academic program.';
-            statusEl.style.color = '#F87171';
-          }
-          return;
-        }
-
-        const emailTo = form.getAttribute('data-mailto') || 'admissions@ndnakumcollege.example';
-        const subject = encodeURIComponent('Admissions Inquiry: ' + program + ' — ' + name);
-        const body = encodeURIComponent(
-          'Applicant Name: ' + name + '\n' +
-          'Phone: ' + phone + '\n' +
-          'Program Interest: ' + program + '\n' +
-          'Message: ' + (message || 'Requesting admission prospectus and counseling details.')
-        );
-        if (statusEl) {
-          statusEl.textContent = 'Opening your default email client to send this inquiry directly to ' + emailTo + '.';
-          statusEl.style.color = '#EAD196';
-        }
-        window.location.href = 'mailto:' + emailTo + '?subject=' + subject + '&body=' + body;
-      });
+    // College Admission Inquiry & WhatsApp Dual-Mode Controller
+    if (global.NDAdmissionInquiry) {
+      global.NDAdmissionInquiry.init(root);
     }
 
     if (typeof gsap === 'undefined' || reduced) return;
@@ -130,37 +129,39 @@
         stagger: 0.14
       }, '-=0.55');
 
-      // Horizontal Academic Showcase on Desktop (>960px)
-      const mm = gsap.matchMedia();
-      mm.add('(min-width: 961px)', function () {
-        const section = root.querySelector('.horizontal-showcase');
-        const track = root.querySelector('.horizontal-track');
-        if (!section || !track) return;
-
-        const containerWidth = track.parentElement ? track.parentElement.clientWidth : section.clientWidth;
-        const scrollDist = Math.max(0, track.scrollWidth - containerWidth);
-        if (scrollDist > 40) {
-          gsap.to(track, {
-            x: -scrollDist,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: section,
-              start: 'top 22%',
-              end: '+=' + Math.round(scrollDist * 1.15),
-              pin: true,
-              scrub: 0.8,
-              invalidateOnRefresh: true
-            }
-          });
-        }
-      });
+      const pillarCards = root.querySelectorAll('.home-pillars-swiper .showcase-slide');
+      if (pillarCards.length) {
+        gsap.from(pillarCards, {
+          y: 26,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.horizontal-showcase',
+            start: 'top 84%',
+            once: true
+          }
+        });
+      }
     }, root);
   }
 
   function cleanup() {
+    if (global.NDDept3DStage) {
+      global.NDDept3DStage.destroy();
+    }
+    if (global.NDAdmissionInquiry) {
+      global.NDAdmissionInquiry.destroy();
+    }
     if (ctx) {
       ctx.revert();
       ctx = null;
+    }
+    if (pillarsSwiperInstance && typeof pillarsSwiperInstance.destroy === 'function') {
+      pillarsSwiperInstance.destroy(true, true);
+      pillarsSwiperInstance = null;
     }
     if (swiperInstance && typeof swiperInstance.destroy === 'function') {
       swiperInstance.destroy(true, true);

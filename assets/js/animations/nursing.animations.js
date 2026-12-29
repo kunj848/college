@@ -6,6 +6,7 @@
 
   let ctx = null;
   let tiltElements = [];
+  let lightboxInstance = null;
 
   function init(container) {
     cleanup();
@@ -18,6 +19,10 @@
       if (tiltElements.length) {
         VanillaTilt.init(tiltElements, { max: 4, speed: 500, glare: true, 'max-glare': 0.08 });
       }
+    }
+
+    if (typeof GLightbox !== 'undefined' && root.querySelector('.glightbox')) {
+      lightboxInstance = GLightbox({ selector: '.glightbox', touchNavigation: true });
     }
 
     if (typeof gsap === 'undefined' || reduced) return;
@@ -52,6 +57,10 @@
     if (ctx) {
       ctx.revert();
       ctx = null;
+    }
+    if (lightboxInstance && typeof lightboxInstance.destroy === 'function') {
+      lightboxInstance.destroy();
+      lightboxInstance = null;
     }
     tiltElements.forEach(function (el) {
       if (el && el.vanillaTilt) el.vanillaTilt.destroy();

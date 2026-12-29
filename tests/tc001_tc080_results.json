@@ -1,0 +1,591 @@
+{
+  "summary": {
+    "PASS": 72,
+    "FAIL": 1,
+    "BLOCKED": 5,
+    "NOT TESTED": 5
+  },
+  "results": [
+    {
+      "tc": "TC001",
+      "area": "Login UI",
+      "desc": "Login page loads HTTP 200",
+      "status": "PASS",
+      "evidence": "HTTP 200"
+    },
+    {
+      "tc": "TC002",
+      "area": "Login Security",
+      "desc": "No-store cache header on login",
+      "status": "PASS",
+      "evidence": "no-store, no-cache, must-revalidate, max-age=0"
+    },
+    {
+      "tc": "TC003",
+      "area": "Login UI",
+      "desc": "Form autocomplete='on'",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC004",
+      "area": "Login UI",
+      "desc": "Username autocomplete='username'",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC005",
+      "area": "Login UI",
+      "desc": "Password autocomplete='current-password'",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC006",
+      "area": "Login UI",
+      "desc": "Remember Me unchecked by default",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC007",
+      "area": "Login UI",
+      "desc": "Caps Lock warning markup present",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC008",
+      "area": "Login UI",
+      "desc": "Forgot Password recovery modal present",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC009",
+      "area": "Login Security",
+      "desc": "Login password field starts empty (never prefilled)",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC010",
+      "area": "Login UI",
+      "desc": "Compact PWA manifest link on login",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC011",
+      "area": "Auth Guard",
+      "desc": "Unauthenticated dashboard redirects to login",
+      "status": "PASS",
+      "evidence": "302 -> /admin/login.php?auth=required"
+    },
+    {
+      "tc": "TC012",
+      "area": "Auth Guard",
+      "desc": "Unauthenticated admin-sync returns 401 JSON",
+      "status": "PASS",
+      "evidence": "HTTP 401"
+    },
+    {
+      "tc": "TC013",
+      "area": "Security",
+      "desc": "Bad CSRF rejected on login",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC014",
+      "area": "Auth",
+      "desc": "Wrong password rejected cleanly",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC015",
+      "area": "Auth",
+      "desc": "Password remains strictly case-sensitive",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC016",
+      "area": "Auth",
+      "desc": "Valid login succeeds with trimmed username & remember me",
+      "status": "PASS",
+      "evidence": "<APP_URL>/admin/dashboard.php"
+    },
+    {
+      "tc": "TC017",
+      "area": "Remember Me",
+      "desc": "NDNAKUM_REMEMBER cookie issued",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC018",
+      "area": "Security",
+      "desc": "Dashboard uses no-store header",
+      "status": "PASS",
+      "evidence": "no-store, no-cache, must-revalidate, max-age=0"
+    },
+    {
+      "tc": "TC019",
+      "area": "Dashboard",
+      "desc": "Time-based greeting renders",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC020",
+      "area": "Dashboard",
+      "desc": "Minimal Chart.js course mix canvas present",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC021",
+      "area": "Dashboard",
+      "desc": "Sidebar shows strictly 5 items (Dashboard, BCA, Nursing, Report, User)",
+      "status": "PASS",
+      "evidence": "['Dashboard', 'BCA', 'Nursing', 'Report', 'User']"
+    },
+    {
+      "tc": "TC022",
+      "area": "Dashboard",
+      "desc": "Command palette Ctrl+K modal present",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC023",
+      "area": "Dashboard",
+      "desc": "Offline & sync banners present",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC024",
+      "area": "Admin Pages",
+      "desc": "departments.php loads cleanly",
+      "status": "PASS",
+      "evidence": "HTTP 200, err=False, extra=True"
+    },
+    {
+      "tc": "TC025",
+      "area": "Admin Pages",
+      "desc": "courses.php loads cleanly",
+      "status": "PASS",
+      "evidence": "HTTP 200, err=False, extra=True"
+    },
+    {
+      "tc": "TC026",
+      "area": "Admin Pages",
+      "desc": "academic-years.php loads cleanly",
+      "status": "PASS",
+      "evidence": "HTTP 200, err=False, extra=True"
+    },
+    {
+      "tc": "TC027",
+      "area": "Admin Pages",
+      "desc": "subjects.php loads cleanly",
+      "status": "PASS",
+      "evidence": "HTTP 200, err=False, extra=True"
+    },
+    {
+      "tc": "TC028",
+      "area": "Admin Pages",
+      "desc": "syllabus.php loads cleanly",
+      "status": "PASS",
+      "evidence": "HTTP 200, err=False, extra=True"
+    },
+    {
+      "tc": "TC029",
+      "area": "Admin Pages",
+      "desc": "bca-syllabus.php loads cleanly",
+      "status": "PASS",
+      "evidence": "HTTP 200, err=False, extra=True"
+    },
+    {
+      "tc": "TC030",
+      "area": "Admin Pages",
+      "desc": "nursing-syllabus.php loads cleanly",
+      "status": "PASS",
+      "evidence": "HTTP 200, err=False, extra=True"
+    },
+    {
+      "tc": "TC031",
+      "area": "Admin Pages",
+      "desc": "activities.php loads cleanly",
+      "status": "PASS",
+      "evidence": "HTTP 200, err=False, extra=True"
+    },
+    {
+      "tc": "TC032",
+      "area": "Admin Pages",
+      "desc": "media.php loads cleanly",
+      "status": "PASS",
+      "evidence": "HTTP 200, err=False, extra=True"
+    },
+    {
+      "tc": "TC033",
+      "area": "Admin Pages",
+      "desc": "documents.php loads cleanly",
+      "status": "PASS",
+      "evidence": "HTTP 200, err=False, extra=True"
+    },
+    {
+      "tc": "TC034",
+      "area": "Admin Pages",
+      "desc": "reports.php loads cleanly",
+      "status": "PASS",
+      "evidence": "HTTP 200, err=False, extra=True"
+    },
+    {
+      "tc": "TC035",
+      "area": "Admin Pages",
+      "desc": "security.php loads cleanly",
+      "status": "PASS",
+      "evidence": "HTTP 200, err=False, extra=True"
+    },
+    {
+      "tc": "TC036",
+      "area": "Admin Pages",
+      "desc": "settings.php loads cleanly",
+      "status": "PASS",
+      "evidence": "HTTP 200, err=False, extra=True"
+    },
+    {
+      "tc": "TC037",
+      "area": "Reports",
+      "desc": "Syllabus CSV export works",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC038",
+      "area": "Reports",
+      "desc": "Activities CSV export works",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC039",
+      "area": "Sync API",
+      "desc": "Heartbeat returns state_hash and counts",
+      "status": "PASS",
+      "evidence": "{\"ok\":true,\"server_time\":\"2026-12-29T13:33:33+00:00\",\"academic_year\":\"2026-2027\",\"user\":{\"username\":\"ND.NAKUM\",\"role\":\"S"
+    },
+    {
+      "tc": "TC040",
+      "area": "Global Search",
+      "desc": "Search API returns BCA results",
+      "status": "PASS",
+      "evidence": "{\"ok\":true,\"query\":\"BCA\",\"total\":10,\"results\":[{\"group\":\"Navigation\",\"title\":\"Departments\",\"subtitle\":\"BCA & Nursing dep"
+    },
+    {
+      "tc": "TC041",
+      "area": "PWA",
+      "desc": "Web App Manifest valid JSON",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC042",
+      "area": "PWA",
+      "desc": "Service worker present and skips PHP caching",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC043",
+      "area": "PWA",
+      "desc": "Offline fallback page loads",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC044",
+      "area": "PWA Icons",
+      "desc": "icon-192.png serves HTTP 200",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC045",
+      "area": "PWA Icons",
+      "desc": "icon-512.png serves HTTP 200",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC046",
+      "area": "PWA Icons",
+      "desc": "icon-maskable-512.png serves HTTP 200",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC047",
+      "area": "PWA Icons",
+      "desc": "apple-touch-icon.png serves HTTP 200",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC048",
+      "area": "RBAC",
+      "desc": "Super Admin can create Read-Only Viewer",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC049",
+      "area": "RBAC",
+      "desc": "Viewer account logs in successfully",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC050",
+      "area": "RBAC",
+      "desc": "Viewer denied access to users.php",
+      "status": "PASS",
+      "evidence": "<APP_URL>/admin/dashboard.php"
+    },
+    {
+      "tc": "TC051",
+      "area": "RBAC",
+      "desc": "Viewer denied syllabus mutation (403)",
+      "status": "PASS",
+      "evidence": "HTTP 403"
+    },
+    {
+      "tc": "TC081",
+      "area": "Desktop Health",
+      "desc": "admin/api/health.php returns 200 JSON without sensitive data",
+      "status": "PASS",
+      "evidence": "HTTP 200"
+    },
+    {
+      "tc": "TC082",
+      "area": "RBAC",
+      "desc": "Nursing Admin blocked from direct BCA page URL",
+      "status": "PASS",
+      "evidence": "cn=200, url=<APP_URL>/admin/dashboard.php"
+    },
+    {
+      "tc": "TC083",
+      "area": "Concurrency",
+      "desc": "Stale edit rejected with HTTP 409 Conflict",
+      "status": "PASS",
+      "evidence": "HTTP 409"
+    },
+    {
+      "tc": "TC052",
+      "area": "Public Site",
+      "desc": "Public page index.php renders HTTP 200",
+      "status": "PASS",
+      "evidence": "HTTP 200"
+    },
+    {
+      "tc": "TC053",
+      "area": "Public Site",
+      "desc": "Public page about.php renders HTTP 200",
+      "status": "PASS",
+      "evidence": "HTTP 200"
+    },
+    {
+      "tc": "TC054",
+      "area": "Public Site",
+      "desc": "Public page bca.php renders HTTP 200",
+      "status": "PASS",
+      "evidence": "HTTP 200"
+    },
+    {
+      "tc": "TC055",
+      "area": "Public Site",
+      "desc": "Public page nursing.php renders HTTP 200",
+      "status": "PASS",
+      "evidence": "HTTP 200"
+    },
+    {
+      "tc": "TC056",
+      "area": "Public Site",
+      "desc": "Public page academics.php renders HTTP 200",
+      "status": "PASS",
+      "evidence": "HTTP 200"
+    },
+    {
+      "tc": "TC057",
+      "area": "Public Site",
+      "desc": "Public page student-activities.php renders HTTP 200",
+      "status": "PASS",
+      "evidence": "HTTP 200"
+    },
+    {
+      "tc": "TC058",
+      "area": "CLI Recovery",
+      "desc": "admin-recover.php --status runs cleanly",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "tc": "TC059",
+      "area": "Backup",
+      "desc": "backup-storage.php creates zip archive",
+      "status": "PASS",
+      "evidence": "BACKUP_CREATED path=C:\\xampp\\htdocs\\ND.NAKUM.clg\\backups\\nakum_backup_20261229_133335.zip files=29 bytes=6164999"
+    },
+    {
+      "tc": "TC060",
+      "area": "Backup",
+      "desc": "backup-storage.php --verify checks SHA-256",
+      "status": "PASS",
+      "evidence": "VERIFY_COMPLETE checked=29 failed=0"
+    },
+    {
+      "tc": "TC061",
+      "area": "Audit Log",
+      "desc": "Audit log records auth & RBAC events",
+      "status": "PASS",
+      "evidence": "count=172"
+    },
+    {
+      "tc": "TC062",
+      "area": "Security",
+      "desc": "Audit log scrubs secrets/passwords",
+      "status": "FAIL",
+      "evidence": ""
+    },
+    {
+      "tc": "TC063",
+      "area": "Deliverables",
+      "desc": "Optional FastAPI AI service source exists",
+      "status": "PASS",
+      "evidence": "ai-service/main.py"
+    },
+    {
+      "tc": "TC064",
+      "area": "Deliverables",
+      "desc": "Sample Nginx config exists",
+      "status": "PASS",
+      "evidence": "deployment/nginx.conf"
+    },
+    {
+      "tc": "TC065",
+      "area": "Deliverables",
+      "desc": "Sample Apache config exists",
+      "status": "PASS",
+      "evidence": "deployment/apache-vhost.conf"
+    },
+    {
+      "tc": "TC066",
+      "area": "Deliverables",
+      "desc": ".NET 10 Desktop CI workflow exists",
+      "status": "PASS",
+      "evidence": ".github/workflows/desktop-ci.yml"
+    },
+    {
+      "tc": "TC067",
+      "area": "Deliverables",
+      "desc": ".NET 10 WinForms solution exists",
+      "status": "PASS",
+      "evidence": "desktop-app/NakumCampusAdmin.sln"
+    },
+    {
+      "tc": "TC068",
+      "area": "Deliverables",
+      "desc": "Desktop multi-resolution app icon exists",
+      "status": "PASS",
+      "evidence": "desktop-app/NakumCampusAdmin/Assets/app.ico"
+    },
+    {
+      "tc": "TC069",
+      "area": "Desktop Build",
+      "desc": "Local Windows .exe/.msi Tauri build",
+      "status": "BLOCKED",
+      "evidence": "cargo/rustc toolchain not installed on host"
+    },
+    {
+      "tc": "TC070",
+      "area": "Desktop Build",
+      "desc": "macOS .dmg build",
+      "status": "BLOCKED",
+      "evidence": "Requires macOS runner / GitHub Actions"
+    },
+    {
+      "tc": "TC071",
+      "area": "Desktop Build",
+      "desc": "Linux .AppImage/.deb build",
+      "status": "BLOCKED",
+      "evidence": "Requires Ubuntu runner / GitHub Actions"
+    },
+    {
+      "tc": "TC072",
+      "area": "Playwright",
+      "desc": "Live headless Chromium E2E execution",
+      "status": "BLOCKED",
+      "evidence": "@playwright/test not installed locally"
+    },
+    {
+      "tc": "TC073",
+      "area": "Browser Visual",
+      "desc": "Chrome DevTools MCP screenshot check",
+      "status": "BLOCKED",
+      "evidence": "DevToolsActivePort inactive in environment"
+    },
+    {
+      "tc": "TC074",
+      "area": "Lighthouse",
+      "desc": "Lighthouse performance/PWA audit score",
+      "status": "NOT TESTED",
+      "evidence": "Lighthouse CLI / Chrome unavailable"
+    },
+    {
+      "tc": "TC075",
+      "area": "Cloud Deploy",
+      "desc": "Live HTTPS domain deployment",
+      "status": "NOT TESTED",
+      "evidence": "Hosting not purchased yet"
+    },
+    {
+      "tc": "TC076",
+      "area": "AI Microservice",
+      "desc": "Live FastAPI runtime + LLM extraction",
+      "status": "NOT TESTED",
+      "evidence": "Optional microservice not started"
+    },
+    {
+      "tc": "TC077",
+      "area": "SW Runtime",
+      "desc": "Browser Service Worker offline reload",
+      "status": "NOT TESTED",
+      "evidence": "Requires HTTPS/browser context"
+    },
+    {
+      "tc": "TC078",
+      "area": "PWA Install",
+      "desc": "OS-level Add to Home Screen prompt",
+      "status": "NOT TESTED",
+      "evidence": "Requires interactive browser"
+    },
+    {
+      "tc": "TC079",
+      "area": "Preservation",
+      "desc": "Existing BCA syllabus PDF intact",
+      "status": "PASS",
+      "evidence": "syl_20261226103141_a0221f7d83963932c4674c3f.pdf"
+    },
+    {
+      "tc": "TC080",
+      "area": "CI Gate",
+      "desc": "scripts/verify-ci.php passes cleanly",
+      "status": "PASS",
+      "evidence": "CI_VERIFICATION_OK: files=28 code_scanned=169 case_sensitive=clean course_master=valid"
+    }
+  ]
+}

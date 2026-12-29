@@ -2,30 +2,157 @@
   "events": [
     {
       "id": "evt-01",
-      "date": "[Date Placeholder]",
+      "date": "Academic Calendar",
       "category": "Technical",
+      "filter": "technical",
       "department": "B.C.A.",
-      "title": "Annual Tech Symposium & Project Showcase [Placeholder]",
-      "description": "Placeholder event: Update with verified coding workshops, project exhibitions, and guest lectures held by the B.C.A. department.",
-      "image": "assets/images/bca-lab.jpg"
+      "venue": "Computing Lab & Seminar Hall",
+      "title": "Annual Tech Symposium & Software Project Showcase",
+      "description": "Live semester project demonstrations in C programming, web architecture, database systems, and problem-solving workshops led by B.C.A. students and faculty mentors.",
+      "image": "assets/images/departments/bca-department.webp"
     },
     {
       "id": "evt-02",
-      "date": "[Date Placeholder]",
+      "date": "Academic Calendar",
       "category": "Healthcare",
+      "filter": "healthcare",
       "department": "Nursing",
-      "title": "Lamp Lighting & Health Awareness Camp [Placeholder]",
-      "description": "Placeholder event: Update with verified nursing orientation ceremonies, community health drives, and clinical workshops.",
-      "image": "assets/images/nursing-stethoscope.jpg"
+      "venue": "Campus Auditorium & Clinical Suite",
+      "title": "Oath Taking, Lamp Lighting & Community Health Drive",
+      "description": "Foundational nursing dedication ceremonies paired with public hygiene awareness, preventive healthcare talks, and guided bedside care demonstrations.",
+      "image": "assets/images/departments/nursing-department.webp"
     },
     {
       "id": "evt-03",
-      "date": "[Date Placeholder]",
+      "date": "Semester Induction",
       "category": "Campus Life",
+      "filter": "campus",
       "department": "All Wings",
-      "title": "Cultural & Academic Orientation Week [Placeholder]",
-      "description": "Placeholder event: Update with verified annual day programs, library orientations, and student seminar dates.",
-      "image": "assets/images/campus-life.jpg"
+      "venue": "Main Academic Block, Sihor",
+      "title": "Freshers Orientation & Library Induction Week",
+      "description": "Comprehensive welcome sessions introducing syllabus tracks, academic integrity guidelines, lab safety protocols, and peer mentorship groups.",
+      "image": "assets/images/campus/nd-nakum-building-original.webp"
+    },
+    {
+      "id": "evt-04",
+      "date": "Skill Workshop",
+      "category": "Technical",
+      "filter": "technical",
+      "department": "B.C.A.",
+      "venue": "Software Laboratory Wing",
+      "title": "Hands-On Full-Stack Web & Database Bootcamp",
+      "description": "Intensive practical sessions bridging classroom logic with relational SQL design, responsive front-end interfaces, and clean code structure.",
+      "image": "assets/images/departments/bca-department.webp"
+    },
+    {
+      "id": "evt-05",
+      "date": "Clinical Focus",
+      "category": "Healthcare",
+      "filter": "healthcare",
+      "department": "Nursing",
+      "venue": "Sihor & Surrounding Communities",
+      "title": "World Health Day & Vital Signs Screening Camp",
+      "description": "Student-led community engagement emphasizing maternal wellness, infection prevention awareness, blood pressure monitoring, and health counseling.",
+      "image": "assets/images/departments/nursing-department.webp"
+    },
+    {
+      "id": "evt-06",
+      "date": "Annual Celebration",
+      "category": "Campus Life",
+      "filter": "campus",
+      "department": "All Wings",
+      "venue": "N.D. Nakum Campus Courtyard",
+      "title": "Cultural Confluence, Literary Forum & Annual Sports Meet",
+      "description": "Inter-wing debates, elocution, traditional cultural performances, and track events promoting teamwork and holistic student growth.",
+      "image": "assets/images/campus/nd-nakum-campus-original.webp"
+    }
+  ],
+  "clubs": [
+    {
+      "id": "club-01",
+      "wing": "B.C.A. Wing",
+      "tag": "Computing & Logic",
+      "title": "Algorithm & Coding Circle",
+      "description": "Weekly peer problem-solving sessions covering C fundamentals, data structures, debugging sprints, and algorithmic thinking.",
+      "focus": "Code Craft & Logic Building"
+    },
+    {
+      "id": "club-02",
+      "wing": "B.C.A. Wing",
+      "tag": "Web & Systems",
+      "title": "Digital Design & Web Guild",
+      "description": "Student teams building responsive static portals, database schemas, and structured capstone software prototypes.",
+      "focus": "Full-Stack Foundations"
+    },
+    {
+      "id": "club-03",
+      "wing": "Nursing Wing",
+      "tag": "Public Health",
+      "title": "Community Health & Outreach Cell",
+      "description": "Coordinating rural health literacy talks, nutrition awareness camps, and preventive hygiene campaigns across nearby villages.",
+      "focus": "Preventive Community Care"
+    },
+    {
+      "id": "club-04",
+      "wing": "Nursing Wing",
+      "tag": "Clinical Readiness",
+      "title": "First-Aid & Emergency Readiness Squad",
+      "description": "Practical simulation drills focusing on patient triage etiquette, basic life-support awareness, and sterile safety habits.",
+      "focus": "Patient Safety Protocols"
+    },
+    {
+      "id": "club-05",
+      "wing": "All Students",
+      "tag": "Communication",
+      "title": "Seminar, Literary & Debate Forum",
+      "description": "Cultivating confident presentation skills, scientific poster communication, essay writing, and bilingual academic expression.",
+      "focus": "Leadership & Expression"
+    },
+    {
+      "id": "club-06",
+      "wing": "All Students",
+      "tag": "Campus Spirit",
+      "title": "Sports, Yoga & Cultural Committee",
+      "description": "Promoting physical stamina, mindful wellness, and festive cultural celebrations throughout the academic year.",
+      "focus": "Teamwork & Wellbeing"
+    }
+  ],
+  "gallery": [
+    {
+      "id": "gal-01",
+      "category": "campus",
+      "badge": "Campus Architecture",
+      "title": "N.D. Nakum Educational Campus — Academic Complex",
+      "caption": "Modern institutional building featuring classrooms, landscaped lawn, and academic wings on Nesda Road, Sihor.",
+      "thumb": "assets/images/campus/nd-nakum-campus-original.webp",
+      "full": "assets/images/campus/nd-nakum-campus-original.jpg"
+    },
+    {
+      "id": "gal-02",
+      "category": "campus",
+      "badge": "Academic Wing",
+      "title": "Main Institutional Building Exterior",
+      "caption": "Academic block housing lecture classrooms, faculty offices, and student common areas.",
+      "thumb": "assets/images/campus/nd-nakum-building-original.webp",
+      "full": "assets/images/campus/nd-nakum-building-original.jpg"
+    },
+    {
+      "id": "gal-03",
+      "category": "bca",
+      "badge": "B.C.A. Computing",
+      "title": "Computer Applications Laboratory Environment",
+      "caption": "Dedicated workstation environment supporting C programming, Office Automation, web development, and database practicals.",
+      "thumb": "assets/images/departments/bca-department.webp",
+      "full": "assets/images/departments/bca-department.jpg"
+    },
+    {
+      "id": "gal-04",
+      "category": "nursing",
+      "badge": "Nursing & Clinical",
+      "title": "Nursing Foundations & Healthcare Demonstration",
+      "caption": "Representative healthcare training environment focused on patient care ethics, hygiene, and clinical procedure readiness.",
+      "thumb": "assets/images/departments/nursing-department.webp",
+      "full": "assets/images/departments/nursing-department.jpg"
     }
   ]
 }

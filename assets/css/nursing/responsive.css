@@ -1,0 +1,49 @@
+/* ==========================================================================
+   Nursing Responsive Breakpoints (320px to 1920px)
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .nursing-spec-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .comparison-table-wrap {
+    display: none;
+  }
+  .comparison-mobile-cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pathway-steps {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pathway-step-arrow {
+    transform: rotate(90deg);
+    align-self: center;
+  }
+}
+
+@media (max-width: 430px) {
+  .nursing-3d-canvas {
+    height: 230px;
+  }
+  .nursing-program-card__actions {
+    flex-direction: column;
+  }
+  .nursing-program-card__actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 340px) {
+  .nursing-3d-stage {
+    padding: 0.85rem;
+  }
+  .nursing-hotspot-btn {
+    font-size: 0.7rem;
+    padding: 0.34rem 0.62rem;
+  }
+}

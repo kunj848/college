@@ -6,6 +6,7 @@
   'use strict';
 
   let sharedCtx = null;
+  let tabCleanups = [];
 
   function isReducedMotion() {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -41,14 +42,73 @@
     return chars;
   }
 
+  function initSyllabusTabs(root) {
+    tabCleanups.forEach(function (fn) { fn(); });
+    tabCleanups = [];
+
+    const tabs = Array.from((root || document).querySelectorAll('[data-nd-syl-tab]'));
+    if (!tabs.length) return;
+
+    tabs.forEach(function (tab) {
+      const handler = function () {
+        const group = tab.getAttribute('data-nd-syl-tab');
+        const target = tab.getAttribute('data-nd-syl-target');
+        const siblingTabs = Array.from((root || document).querySelectorAll('[data-nd-syl-tab="' + group + '"]'));
+        siblingTabs.forEach(function (other) {
+          const active = other === tab;
+          other.classList.toggle('is-active', active);
+          other.setAttribute('aria-selected', String(active));
+        });
+
+        // Case 1: BCA panel switching
+        if (group === 'bca') {
+          Array.from((root || document).querySelectorAll('[data-nd-syl-panel="bca"]')).forEach(function (panel) {
+            panel.hidden = (panel.id !== target);
+          });
+          return;
+        }
+
+        // Case 2: Nursing year/semester section & card filter inside course page
+        if (group && group.indexOf('nursing-') === 0) {
+          const courseSlug = group.slice('nursing-'.length);
+          const grid = (root || document).querySelector('[data-nd-nursing-grid="' + courseSlug + '"]');
+          if (!grid) return;
+          const sections = Array.from(grid.querySelectorAll('[data-nd-period-section]'));
+          if (sections.length) {
+            sections.forEach(function (sec) {
+              const p = sec.getAttribute('data-nd-period-section') || '';
+              sec.hidden = !(target === 'all' || p === target);
+            });
+            return;
+          }
+          const emptyBox = (root || document).getElementById('nd-nursing-period-empty-' + courseSlug);
+          const items = Array.from(grid.querySelectorAll('[data-nd-period-item]'));
+          let visibleCount = 0;
+          items.forEach(function (card) {
+            const p = card.getAttribute('data-nd-period-item') || '';
+            const show = (target === 'all' || p === target);
+            card.hidden = !show;
+            if (show) visibleCount++;
+          });
+          if (emptyBox) emptyBox.hidden = visibleCount > 0;
+        }
+      };
+
+      tab.addEventListener('click', handler);
+      tabCleanups.push(function () {
+        tab.removeEventListener('click', handler);
+      });
+    });
+  }
+
   function initSharedAnimations(scope) {
     cleanup();
+    const root = scope || document;
+    initSyllabusTabs(root);
     if (typeof gsap === 'undefined' || isReducedMotion()) return;
     if (typeof ScrollTrigger !== 'undefined') {
       gsap.registerPlugin(ScrollTrigger);
     }
-
-    const root = scope || document;
 
     sharedCtx = gsap.context(function () {
       // Fade Up
@@ -179,6 +239,8 @@
   }
 
   function cleanup() {
+    tabCleanups.forEach(function (fn) { fn(); });
+    tabCleanups = [];
     if (sharedCtx) {
       sharedCtx.revert();
       sharedCtx = null;

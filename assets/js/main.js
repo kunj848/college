@@ -13,7 +13,7 @@
     if (reduced || typeof Lenis === 'undefined') return null;
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 0.85,
       easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
       smoothWheel: true,
       touchMultiplier: 1.5
@@ -45,7 +45,7 @@
       const target = document.querySelector(hash);
       if (target) {
         e.preventDefault();
-        lenis.scrollTo(target, { offset: -90 });
+        lenis.scrollTo(target, { offset: -88 });
       }
     });
 

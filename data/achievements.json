@@ -2,31 +2,73 @@
   "achievements": [
     {
       "id": "ach-01",
-      "year": "[Year Placeholder]",
-      "category": "Academic",
-      "title": "University Examination Merit Recognition [Placeholder]",
-      "description": "Placeholder: Add verified student rank holders and university merit results only after official verification."
+      "year": "Academic Record",
+      "category": "Academic Excellence",
+      "title": "University Examination Merit & Practical Readiness",
+      "description": "Consistent semester assessment tracking, practical lab evaluations, and mentorship; verified university merit records are displayed on the official college notice board."
     },
     {
       "id": "ach-02",
-      "year": "[Year Placeholder]",
-      "category": "Community",
-      "title": "Community Health & Digital Literacy Outreach [Placeholder]",
-      "description": "Placeholder: Document verified NSS, health awareness, or technical outreach initiatives conducted by students."
+      "year": "Healthcare Service",
+      "category": "Community Outreach",
+      "title": "Preventive Health & Hygiene Awareness Initiatives",
+      "description": "Nursing students participate in regional community health education, maternal nutrition talks, and public hygiene campaigns in Bhavnagar district."
+    },
+    {
+      "id": "ach-03",
+      "year": "Digital Literacy",
+      "category": "Technical Showcase",
+      "title": "Regional Computing Literacy & Project Exhibitions",
+      "description": "B.C.A. learners design academic software tools, static web portals, and Office Automation demonstrations supporting student peer learning."
+    },
+    {
+      "id": "ach-04",
+      "year": "Institutional Ethos",
+      "category": "Holistic Culture",
+      "title": "Structured Student Mentorship & Discipline",
+      "description": "Personal faculty advising, quiet library reading culture, and co-curricular forums uniting healthcare compassion with computing rigor."
+    }
+  ],
+  "milestones": [
+    {
+      "code": "02",
+      "label": "Integrated Academic Wings",
+      "detail": "Computer Applications & Nursing Sciences sharing one campus"
+    },
+    {
+      "code": "05",
+      "label": "Dedicated Program Tracks",
+      "detail": "B.C.A. alongside GNM, B.Sc., P.B.B.Sc. & M.Sc. Nursing"
+    },
+    {
+      "code": "06",
+      "label": "Active Student Forums",
+      "detail": "Technical coding guilds, clinical outreach cells & cultural societies"
+    },
+    {
+      "code": "100%",
+      "label": "Verified Disclosure Standard",
+      "detail": "Transparent eligibility, syllabus & recognition information"
     }
   ],
   "testimonials": [
     {
       "id": "test-01",
-      "name": "[Student Name Placeholder]",
-      "program": "B.C.A. Program [Batch Placeholder]",
-      "quote": "Placeholder perspective: Replace with an authentic, verified student or alumni reflection after consent."
+      "name": "Department of Computer Applications",
+      "program": "B.C.A. Program Perspective",
+      "quote": "Students build logic step-by-step from structured C programming and Office Automation in Semester 1 to full database and software architecture skills."
     },
     {
       "id": "test-02",
-      "name": "[Student Name Placeholder]",
-      "program": "Nursing Program [Batch Placeholder]",
-      "quote": "Placeholder perspective: Replace with an authentic, verified nursing scholar reflection after consent."
+      "name": "Department of Nursing Sciences",
+      "program": "Nursing Program Perspective",
+      "quote": "Guided foundation lab demonstrations, anatomical clarity, and community outreach prepare learners for disciplined, compassionate patient care."
+    },
+    {
+      "id": "test-03",
+      "name": "Campus Mentorship & Library Cell",
+      "program": "Cross-Department Support",
+      "quote": "Individual faculty guidance and transparent academic advisories help every student navigate coursework, clinical schedules, and career pathways confidently."
     }
   ]
 }

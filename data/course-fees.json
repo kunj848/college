@@ -1,0 +1,6 @@
+{
+  "bca": { "period": "first_term", "amounts": [12500, 12500, 11000] },
+  "gnm": { "period": "year_group", "amounts": [53250, 50750, 48250] },
+  "bsc": { "period": "year_group", "amounts": [59750, 57750, 56250, 44750] },
+  "pb":  { "period": "year_group", "amounts": [38250, 38250] }
+}

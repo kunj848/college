@@ -1,0 +1,958 @@
+/* ==========================================================================
+   B.C.A. Department — Section Components (.bca-page)
+   Includes: Lab Swiper, Career Grid, Neural Panel, Spacious 6-Semester Academic
+   Syllabus Table, Live Search, Expandable Details, Integrated PDF Reader & Print.
+   ========================================================================== */
+
+/* Lab Gallery Cards */
+.bca-page .bca-lab-card {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.bca-page .bca-lab-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.bca-page .bca-lab-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease-out-expo);
+}
+
+.bca-page .bca-lab-card:hover .bca-lab-card__media img {
+  transform: scale(1.05);
+}
+
+.bca-page .bca-lab-card__caption {
+  padding: 1rem 1.2rem;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.bca-page .bca-lab-card__body {
+  padding: 1.2rem 1.35rem 1.4rem;
+}
+
+.bca-page .bca-lab-tag {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  z-index: 3;
+  padding: 0.26rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: rgba(8, 15, 30, 0.88);
+  border: 1px solid var(--bca-gold);
+  color: var(--clr-gold-light);
+  font-family: var(--font-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bca-page .bca-swiper-shell {
+  position: relative;
+  padding-block: 0.5rem;
+}
+
+.bca-page .bca-swiper-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.bca-page .bca-swiper-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-gold);
+  background: var(--bg-surface);
+  color: var(--bca-deep-navy);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.bca-page .bca-swiper-nav-btn:hover {
+  background: var(--bca-deep-navy);
+  color: var(--bca-gold);
+  transform: translateY(-2px);
+}
+
+.bca-page .bca-swiper-pagination {
+  position: static;
+  width: auto !important;
+}
+
+.bca-page .bca-swiper-pagination .swiper-pagination-bullet-active {
+  background: var(--bca-gold);
+}
+
+/* Career Horizon Cards */
+.bca-page .bca-career-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+@media (max-width: 1200px) {
+  .bca-page .bca-career-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .bca-page .bca-career-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .bca-page .bca-career-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Emerging AI Neural Showcase */
+.bca-page .bca-neural-panel {
+  border-radius: var(--radius-xl);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: linear-gradient(145deg, rgba(15, 29, 53, 0.92), rgba(8, 16, 31, 0.96));
+  border: 1px solid rgba(212, 175, 98, 0.32);
+}
+
+/* ==========================================================================
+   Six-Semester Academic Curriculum & Syllabus Redesign (#curriculum)
+   ========================================================================== */
+.bca-page .bca-cur-section {
+  overflow-x: clip;
+}
+
+.bca-page .bca-cur-breadcrumb {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--bca-muted);
+}
+
+.bca-page .bca-cur-breadcrumb a {
+  color: var(--bca-royal-blue);
+}
+
+.bca-page .bca-cur-breadcrumb [aria-current="page"] {
+  color: var(--bca-deep-navy);
+  font-weight: 700;
+}
+
+.bca-page .bca-cur-toprow {
+  margin-bottom: 1.75rem;
+}
+
+.bca-page .bca-cur-heading {
+  max-width: 760px;
+}
+
+.bca-page .bca-cur-heading .section-head__title {
+  margin-bottom: 0.65rem;
+}
+
+/* Spacious 6-Semester Tab Rail (Desktop 6 cols -> Tablet 3 cols -> Mobile scroll) */
+.bca-page .bca-sem-nav {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1.35rem;
+}
+
+.bca-page .bca-sem-tab {
+  position: relative;
+  min-height: 78px;
+  padding: 0.78rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bca-white);
+  color: var(--bca-dark-text);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.22rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.bca-page .bca-sem-tab:hover {
+  border-color: var(--bca-gold);
+  transform: translateY(-2px);
+}
+
+.bca-page .bca-sem-tab.is-active {
+  background: var(--bca-deep-navy);
+  border-color: var(--bca-gold);
+  color: var(--bca-white);
+  box-shadow: 0 10px 24px -8px rgba(16, 29, 53, 0.35);
+}
+
+.bca-page .bca-sem-tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--bca-gold), transparent);
+}
+
+.bca-page .bca-sem-tab__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.bca-page .bca-sem-tab__num {
+  font-family: var(--bca-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--bca-royal-blue);
+}
+
+.bca-page .bca-sem-tab.is-active .bca-sem-tab__num {
+  color: var(--clr-gold-light);
+}
+
+.bca-page .bca-sem-tab__badge {
+  font-family: var(--bca-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 0.12rem 0.42rem;
+  border-radius: 5px;
+  background: var(--bca-ivory);
+  color: var(--bca-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+.bca-page .bca-sem-tab__badge.is-verified {
+  background: rgba(216, 181, 106, 0.2);
+  border-color: rgba(216, 181, 106, 0.55);
+  color: var(--clr-gold-dark);
+}
+
+.bca-page .bca-sem-tab.is-active .bca-sem-tab__badge.is-verified {
+  background: rgba(216, 181, 106, 0.25);
+  color: var(--clr-gold-light);
+}
+
+.bca-page .bca-sem-tab.is-active .bca-sem-tab__badge:not(.is-verified) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.bca-page .bca-sem-tab__title {
+  font-family: var(--bca-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.bca-page .bca-sem-tab__sub {
+  font-family: var(--font-accent);
+  font-size: 0.7rem;
+  color: var(--bca-muted);
+}
+
+.bca-page .bca-sem-tab.is-active .bca-sem-tab__sub {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+/* Main Syllabus Sheet */
+.bca-page .bca-syl-sheet {
+  border-radius: 16px;
+  background: var(--bca-white);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.bca-page .bca-syl-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  padding: 1rem 1.35rem;
+  background: var(--bca-ivory);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.bca-page .bca-syl-search-wrap {
+  position: relative;
+  flex: 1 1 300px;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+}
+
+.bca-page .bca-syl-search-icon {
+  position: absolute;
+  left: 0.9rem;
+  color: var(--bca-muted);
+  pointer-events: none;
+}
+
+.bca-page .bca-syl-search-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.5rem 4.2rem 0.5rem 2.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bca-white);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--bca-dark-text);
+}
+
+.bca-page .bca-syl-clear-btn {
+  position: absolute;
+  right: 0.5rem;
+  padding: 0.24rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bca-ivory);
+  font-family: var(--font-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--bca-royal-blue);
+  cursor: pointer;
+}
+
+.bca-page .bca-syl-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.bca-page .bca-syl-count {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--bca-muted);
+  margin-right: 0.35rem;
+}
+
+/* Semester Banner */
+.bca-page .bca-syl-sem-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 1rem 1.35rem;
+  background: #FCFBF8;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.bca-page .bca-syl-sem-banner strong {
+  display: block;
+  font-family: var(--bca-serif);
+  font-size: 1.25rem;
+  color: var(--bca-deep-navy);
+  margin-bottom: 0.15rem;
+}
+
+.bca-page .bca-syl-sem-banner p {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+}
+
+.bca-page .bca-syl-sem-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.28rem 0.72rem;
+  border-radius: 6px;
+  background: rgba(216, 181, 106, 0.16);
+  border: 1px solid rgba(216, 181, 106, 0.48);
+  color: var(--clr-gold-dark);
+}
+
+/* Academic Syllabus Table (16–17px Times New Roman) */
+.bca-page .bca-syl-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.bca-page .bca-syl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--bca-serif);
+  font-size: 1.03rem; /* ~16.5px */
+  text-align: left;
+}
+
+.bca-page .bca-syl-table thead th {
+  padding: 0.85rem 1.1rem;
+  background: var(--bca-deep-navy);
+  color: var(--clr-gold-light);
+  font-family: var(--font-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.bca-page .bca-syl-row td {
+  padding: 1.05rem 1.1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+  color: var(--bca-dark-text);
+  transition: background-color 0.2s ease;
+}
+
+.bca-page .bca-syl-row:hover td,
+.bca-page .bca-syl-row.is-expanded td {
+  background: #FAF9F4;
+}
+
+.bca-page .bca-syl-code {
+  display: inline-block;
+  font-family: var(--bca-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.24rem 0.62rem;
+  border-radius: 6px;
+  background: rgba(24, 63, 114, 0.08);
+  color: var(--bca-royal-blue);
+}
+
+.bca-page .bca-syl-name {
+  display: block;
+  font-size: 1.08rem;
+  color: var(--bca-deep-navy);
+  line-height: 1.3;
+}
+
+.bca-page .bca-syl-cat {
+  display: block;
+  font-family: var(--font-accent);
+  font-size: 0.74rem;
+  color: var(--bca-muted);
+  margin-top: 0.18rem;
+}
+
+.bca-page .bca-syl-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.bca-page .bca-act-btn {
+  min-height: 36px;
+  padding: 0.34rem 0.72rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bca-white);
+  color: var(--bca-deep-navy);
+  font-family: var(--font-accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.bca-page .bca-act-btn:hover {
+  border-color: var(--bca-gold);
+}
+
+.bca-page .bca-act-btn--primary {
+  background: var(--bca-deep-navy);
+  border-color: var(--bca-deep-navy);
+  color: #FFFFFF;
+}
+
+.bca-page .bca-act-btn--gold {
+  background: linear-gradient(135deg, #EFE0B9, #D8B56A);
+  border-color: #D8B56A;
+  color: #08101F;
+}
+
+/* Expandable Detail Row */
+.bca-page .bca-syl-detail-row[hidden] {
+  display: none;
+}
+
+.bca-page .bca-syl-detail-row td {
+  padding: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  background: #FAF9F4;
+}
+
+.bca-page .bca-syl-detail-box {
+  padding: 1.35rem 1.45rem 1.5rem;
+  border-top: 2px solid rgba(216, 181, 106, 0.42);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.bca-page .bca-syl-detail-top {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.bca-page .bca-syl-detail-label {
+  display: block;
+  font-family: var(--font-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--clr-gold-dark);
+  margin-bottom: 0.3rem;
+}
+
+.bca-page .bca-syl-detail-meta {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: var(--bca-white);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  align-content: start;
+}
+
+.bca-page .bca-syl-units-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.bca-page .bca-syl-unit-card {
+  padding: 1.05rem 1.15rem;
+  border-radius: 12px;
+  background: var(--bca-white);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--bca-royal-blue);
+}
+
+.bca-page .bca-syl-unit-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.bca-page .bca-syl-unit-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.14rem 0.5rem;
+  border-radius: 5px;
+  background: rgba(24, 63, 114, 0.08);
+  color: var(--bca-royal-blue);
+}
+
+.bca-page .bca-syl-unit-meta {
+  font-size: 0.7rem;
+  color: var(--bca-muted);
+}
+
+.bca-page .bca-syl-unit-card h4 {
+  font-size: 1.12rem;
+  color: var(--bca-deep-navy);
+  margin-bottom: 0.35rem;
+}
+
+.bca-page .bca-syl-unit-card p {
+  font-size: 1rem; /* 16px syllabus text */
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+.bca-page .bca-syl-subcols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.bca-page .bca-syl-subcols h4 {
+  font-size: 1.1rem;
+  color: var(--bca-deep-navy);
+  margin-bottom: 0.5rem;
+}
+
+.bca-page .bca-lo-list,
+.bca-page .bca-ref-list {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.bca-page .bca-ref-list {
+  list-style: decimal inside;
+}
+
+.bca-page .bca-teaching-note {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* Empty State */
+.bca-page .bca-syl-empty[hidden] {
+  display: none;
+}
+
+.bca-page .bca-syl-empty {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 0.65rem;
+}
+
+/* Integrated PDF Preview Panel */
+.bca-page .bca-pdf-dock[hidden] {
+  display: none;
+}
+
+.bca-page .bca-pdf-studio {
+  border-radius: 14px;
+  background: var(--bca-deep-navy);
+  border: 1px solid rgba(216, 181, 106, 0.45);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.bca-page .bca-pdf-studio[hidden] {
+  display: none;
+}
+
+.bca-page .bca-pdf-studio__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.15rem;
+  background: linear-gradient(135deg, #101D35, #15294A);
+  border-bottom: 1px solid rgba(216, 181, 106, 0.28);
+}
+
+.bca-page .bca-pdf-studio__title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.bca-page .bca-pdf-doc-icon {
+  color: var(--clr-gold-light);
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.bca-page .bca-pdf-studio__filename {
+  font-family: var(--bca-mono);
+  font-size: 0.75rem;
+  color: #F1F5F9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bca-page .bca-pdf-studio__switcher,
+.bca-page .bca-pdf-studio__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.bca-page .bca-stage-btn--gold {
+  background: linear-gradient(135deg, #EFE0B9, #D8B56A);
+  color: var(--bca-midnight);
+  border-color: #FFF2CC;
+}
+
+.bca-page .bca-pdf-iframe {
+  width: 100%;
+  height: 540px;
+  border: 0;
+  display: block;
+  background: #FFFFFF;
+}
+
+/* Pending Notice for Semesters 2–6 */
+.bca-page .bca-pdf-pending[hidden] {
+  display: none;
+}
+
+.bca-page .bca-pdf-pending {
+  border-radius: 14px;
+  padding: 1.5rem 1.6rem;
+  background: var(--bca-white);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--bca-royal-blue);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.bca-page .bca-pdf-pending__copy {
+  max-width: 68ch;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.bca-page .bca-pdf-pending__kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--clr-gold-dark);
+}
+
+.bca-page .bca-pdf-pending__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* Full-Screen PDF Modal */
+.bca-page .bca-pdf-modal[hidden] {
+  display: none;
+}
+
+.bca-page .bca-pdf-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.65rem, 2vw, 1.5rem);
+}
+
+.bca-page .bca-pdf-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 16, 31, 0.86);
+  backdrop-filter: blur(8px);
+}
+
+.bca-page .bca-pdf-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: min(1200px, 95vw);
+  height: 90vh;
+  border-radius: 16px;
+  background: var(--bca-midnight);
+  border: 1px solid rgba(216, 181, 106, 0.52);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.bca-page .bca-pdf-modal__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.85rem 1.2rem;
+  background: linear-gradient(135deg, #101D35, #183F72);
+  border-bottom: 1px solid rgba(216, 181, 106, 0.34);
+}
+
+.bca-page .bca-pdf-modal__tools,
+.bca-page .bca-pdf-modal__switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bca-page .bca-modal-paper-btn {
+  min-height: 36px;
+  padding: 0.3rem 0.72rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.88);
+  font-family: var(--font-accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bca-page .bca-modal-paper-btn.is-active,
+.bca-page .bca-modal-paper-btn:hover {
+  background: var(--bca-gold);
+  border-color: #FFF2CC;
+  color: var(--bca-midnight);
+}
+
+.bca-page .bca-pdf-modal__close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 181, 106, 0.52);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.bca-page .bca-pdf-modal__body {
+  flex: 1;
+  min-height: 0;
+  background: #FFFFFF;
+}
+
+.bca-page .bca-pdf-modal__iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* ==========================================================================
+   Responsive Syllabus Layout (320px to 1920px+)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .bca-page .bca-sem-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .bca-page .bca-syl-table thead {
+    display: none;
+  }
+  .bca-page .bca-syl-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+    gap: 0.45rem;
+  }
+  .bca-page .bca-syl-row td {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.25rem 0;
+    border-bottom: 0;
+  }
+  .bca-page .bca-syl-row td::before {
+    content: attr(data-label);
+    font-family: var(--font-accent);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bca-muted);
+  }
+  .bca-page .bca-syl-detail-row,
+  .bca-page .bca-syl-detail-row td {
+    display: block;
+  }
+  .bca-page .bca-syl-detail-top,
+  .bca-page .bca-syl-units-grid,
+  .bca-page .bca-syl-subcols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .bca-page .bca-sem-nav {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.35rem;
+  }
+  .bca-page .bca-sem-tab {
+    flex: 0 0 auto;
+    min-width: 158px;
+    scroll-snap-align: start;
+  }
+  .bca-page .bca-pdf-iframe {
+    height: 410px;
+  }
+}
+
+/* ==========================================================================
+   Print-Friendly Academic Syllabus Styles
+   ========================================================================== */
+@media print {
+  .announcement-bar,
+  .site-header,
+  .site-footer,
+  .bca-hero-section,
+  #about-bca,
+  #technologies,
+  #laboratory,
+  #careers,
+  #bca-admission,
+  .bca-sem-nav,
+  .bca-syl-toolbar,
+  .bca-syl-row-actions,
+  .bca-pdf-dock,
+  .bca-pdf-modal {
+    display: none !important;
+  }
+  .bca-page,
+  .bca-page .bca-syl-sheet {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: 1px solid #999999 !important;
+  }
+  .bca-page .bca-syl-detail-row {
+    display: table-row !important;
+  }
+  .bca-page .bca-syl-table th {
+    background: #F1F1F1 !important;
+    color: #000000 !important;
+    border-bottom: 2px solid #000000 !important;
+  }
+}

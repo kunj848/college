@@ -1,0 +1,38 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35527.113
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NakumCampusAdmin", "NakumCampusAdmin\NakumCampusAdmin.csproj", "{B4C1D9E2-5F7A-4E8B-9C3D-1A2B3C4D5E6F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NakumCampusAdmin.Tests", "NakumCampusAdmin.Tests\NakumCampusAdmin.Tests.csproj", "{C5D2E0F3-6A8B-4F9C-AD4E-2B3C4D5E6F70}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B4C1D9E2-5F7A-4E8B-9C3D-1A2B3C4D5E6F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B4C1D9E2-5F7A-4E8B-9C3D-1A2B3C4D5E6F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B4C1D9E2-5F7A-4E8B-9C3D-1A2B3C4D5E6F}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{B4C1D9E2-5F7A-4E8B-9C3D-1A2B3C4D5E6F}.Debug|x64.Build.0 = Debug|Any CPU
+		{B4C1D9E2-5F7A-4E8B-9C3D-1A2B3C4D5E6F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B4C1D9E2-5F7A-4E8B-9C3D-1A2B3C4D5E6F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B4C1D9E2-5F7A-4E8B-9C3D-1A2B3C4D5E6F}.Release|x64.ActiveCfg = Release|Any CPU
+		{B4C1D9E2-5F7A-4E8B-9C3D-1A2B3C4D5E6F}.Release|x64.Build.0 = Release|Any CPU
+		{C5D2E0F3-6A8B-4F9C-AD4E-2B3C4D5E6F70}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C5D2E0F3-6A8B-4F9C-AD4E-2B3C4D5E6F70}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C5D2E0F3-6A8B-4F9C-AD4E-2B3C4D5E6F70}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{C5D2E0F3-6A8B-4F9C-AD4E-2B3C4D5E6F70}.Debug|x64.Build.0 = Debug|Any CPU
+		{C5D2E0F3-6A8B-4F9C-AD4E-2B3C4D5E6F70}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C5D2E0F3-6A8B-4F9C-AD4E-2B3C4D5E6F70}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C5D2E0F3-6A8B-4F9C-AD4E-2B3C4D5E6F70}.Release|x64.ActiveCfg = Release|Any CPU
+		{C5D2E0F3-6A8B-4F9C-AD4E-2B3C4D5E6F70}.Release|x64.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

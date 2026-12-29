@@ -1,0 +1,118 @@
+name: Website Rollback (Preserve Runtime Data)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_ref:
+        description: "Git commit SHA or tag to roll back source code to"
+        required: true
+      confirm_rollback:
+        description: "Type ROLLBACK to confirm restoring source code without touching runtime data"
+        required: true
+        default: "HOLD"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: infinityfree-deploy
+  cancel-in-progress: false
+
+jobs:
+  rollback-source:
+    name: Restore Approved Source Commit via Explicit FTPS
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    if: inputs.confirm_rollback == 'ROLLBACK'
+
+    steps:
+      - name: Checkout Target Rollback Ref
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ inputs.target_ref }}
+
+      - name: Setup PHP 8.2 For Pre-Rollback Gate
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: '8.2'
+          extensions: curl, fileinfo, gd, json, mbstring, openssl, session, zlib
+          coverage: none
+
+      - name: Verify Rollback Source Syntax
+        run: bash scripts/check-php.sh
+
+      - name: Check InfinityFree FTPS Secrets
+        id: creds
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          if [ -z "${FTP_SERVER:-}" ] || [ -z "${FTP_USERNAME:-}" ] || [ -z "${FTP_PASSWORD:-}" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::error::InfinityFree FTPS secrets are not configured. Cannot run rollback."
+            exit 1
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Stage Source-Only Files (Never Touches storage/*.json or uploads/)
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, shutil
+          root = pathlib.Path('.').resolve()
+          stage = root / '_rollback_stage'
+          if stage.exists():
+              shutil.rmtree(stage)
+          stage.mkdir()
+          exclude_top = {'.git', '.github', 'backups', 'desktop-app', 'ai-service', 'tests', 'Release', 'node_modules', 'uploads', 'storage', 'docs', 'scripts', 'tools', 'deployment', '_rollback_stage'}
+          exclude_rel = {
+              '.env',
+              'assets/images/campus/Collage Building Elivation Photo_page-0001.jpg.jpeg',
+              'assets/BCA    Major1   Office automation    sem - 1     2023-24.pdf',
+          }
+          for item in root.iterdir():
+              if item.name in exclude_top:
+                  continue
+              if item.is_file():
+                  rel = item.relative_to(root).as_posix()
+                  if rel not in exclude_rel:
+                      shutil.copy2(item, stage / item.name)
+              elif item.is_dir():
+                  for dp, _, fns in os.walk(item):
+                      for fn in fns:
+                          fp = pathlib.Path(dp) / fn
+                          rel = fp.relative_to(root).as_posix()
+                          if rel in exclude_rel:
+                              continue
+                          dest = stage / rel
+                          dest.parent.mkdir(parents=True, exist_ok=True)
+                          shutil.copy2(fp, dest)
+          PY
+
+      - name: Install lftp & Upload Rollback Source (Preserve Data)
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_PORT: ${{ vars.FTP_PORT || '21' }}
+          FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR || '/htdocs/' }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          lftp -e "
+            set cmd:fail-exit yes;
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ftp:passive-mode true;
+            set ssl:verify-certificate yes;
+            set net:timeout 30;
+            open -u \"${FTP_USERNAME}\",\"${FTP_PASSWORD}\" -p ${FTP_PORT} ftp://${FTP_SERVER};
+            mirror --reverse --verbose --parallel=2 \
+              --exclude-glob .env \
+              --exclude-glob .env.* \
+              --exclude-glob storage/*.json \
+              --exclude-glob uploads/* \
+              _rollback_stage ${FTP_SERVER_DIR};
+            bye
+          "

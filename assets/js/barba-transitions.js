@@ -21,13 +21,16 @@
         prevent: function (data) {
           const href = data.href || '';
           if (!href) return false;
-          if (href.startsWith('mailto:') || href.startsWith('tel:')) return true;
-          return data.el && data.el.hasAttribute('data-no-barba');
+          if (href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('whatsapp:') || href.indexOf('wa.me/') !== -1 || /\.pdf(\?|#|$)/i.test(href)) return true;
+          return !!(data.el && (data.el.hasAttribute('data-no-barba') || data.el.hasAttribute('download') || data.el.getAttribute('target') === '_blank'));
         },
         transitions: [
           {
             name: 'institutional-curtain',
             leave: function (data) {
+              if (global.NDNavbar && typeof global.NDNavbar.closeDropdowns === 'function') {
+                global.NDNavbar.closeDropdowns(true);
+              }
               if (typeof global.NDNavbarCloseDrawer === 'function') {
                 global.NDNavbarCloseDrawer();
               }
@@ -43,6 +46,9 @@
               return tl;
             },
             beforeEnter: function (data) {
+              if (global.NDNavbar && typeof global.NDNavbar.closeDropdowns === 'function') {
+                global.NDNavbar.closeDropdowns(true);
+              }
               if (typeof global.NDDestroyPage === 'function') {
                 global.NDDestroyPage();
               }
@@ -87,7 +93,8 @@
               }
               const hash = data.next.url && data.next.url.hash;
               if (hash) {
-                const target = document.querySelector(hash);
+                const cleanHash = String(hash).replace(/^#/, '');
+                const target = cleanHash ? document.getElementById(cleanHash) : null;
                 if (target) {
                   setTimeout(function () {
                     if (global.NDLenis) {

@@ -5,77 +5,90 @@
 
 :root {
   /* Core Institutional Palette */
+  --clr-midnight-navy: #08101F;
   --clr-deep-navy: #101D35;
   --clr-royal-blue: #183F72;
   --clr-academic-blue: #2867A5;
   --clr-gold: #D8B56A;
-  --clr-gold-light: #EAD196;
-  --clr-gold-dark: #B08D42;
+  --clr-gold-light: #EFE0B9;
+  --clr-gold-dark: #96732C;
   --clr-ivory: #F8F7F2;
   --clr-white: #FFFFFF;
   --clr-dark-text: #172337;
-  --clr-muted-text: #718096;
+  --clr-muted-text: #64748B;
+  --clr-soft-border: #E2E8F0;
 
   /* Department Accents */
-  --clr-bca-accent: #3B82F6;
-  --clr-bca-glow: rgba(40, 103, 165, 0.25);
+  --clr-bca-accent: #67B7F7;
+  --clr-bca-glow: rgba(40, 103, 165, 0.22);
   --clr-nursing-accent: #14968A;
-  --clr-nursing-glow: rgba(20, 150, 138, 0.2);
+  --clr-nursing-glow: rgba(20, 150, 138, 0.18);
 
   /* Light Theme Semantic Surface Tokens */
   --bg-page: var(--clr-ivory);
   --bg-surface: var(--clr-white);
-  --bg-surface-elevated: #FFFFFF;
-  --bg-surface-subtle: #F0EFE8;
+  --bg-surface-elevated: var(--clr-white);
+  --bg-surface-subtle: #F2F0E8;
   --bg-hero: var(--clr-deep-navy);
-  --bg-glass: rgba(255, 255, 255, 0.78);
-  --bg-glass-nav: rgba(16, 29, 53, 0.86);
-  --bg-footer: var(--clr-deep-navy);
+  --bg-glass: rgba(255, 255, 255, 0.85);
+  --bg-glass-nav: rgba(16, 29, 53, 0.94);
+  --bg-footer: var(--clr-midnight-navy);
 
   --text-primary: var(--clr-dark-text);
-  --text-secondary: #435066;
+  --text-secondary: #475569;
   --text-muted: var(--clr-muted-text);
   --text-inverse: var(--clr-white);
 
-  --border-subtle: rgba(16, 29, 53, 0.09);
+  --border-subtle: var(--clr-soft-border);
   --border-gold: rgba(216, 181, 106, 0.38);
-  --border-gold-strong: rgba(216, 181, 106, 0.78);
+  --border-gold-strong: rgba(216, 181, 106, 0.72);
 
-  --shadow-sm: 0 4px 16px rgba(16, 29, 53, 0.06);
-  --shadow-md: 0 12px 36px rgba(16, 29, 53, 0.09);
-  --shadow-lg: 0 24px 60px rgba(16, 29, 53, 0.14);
-  --shadow-gold: 0 10px 32px rgba(216, 181, 106, 0.18);
+  --shadow-sm: 0 1px 3px rgba(16, 29, 53, 0.04), 0 8px 24px -6px rgba(16, 29, 53, 0.06);
+  --shadow-md: 0 4px 12px rgba(16, 29, 53, 0.05), 0 18px 40px -10px rgba(16, 29, 53, 0.09);
+  --shadow-lg: 0 12px 28px -6px rgba(8, 16, 31, 0.1), 0 28px 64px -14px rgba(8, 16, 31, 0.16);
+  --shadow-gold: 0 12px 32px -4px rgba(216, 181, 106, 0.2);
 
   /* Typography */
   --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-accent: 'Manrope', 'Inter', sans-serif;
-  --font-gujarati: 'Noto Sans Gujarati', 'Inter', sans-serif;
 
   /* Fluid Type Scale */
-  --fs-hero: clamp(2.5rem, 5.4vw, 4.75rem);
-  --fs-h1: clamp(2.15rem, 4.2vw, 3.65rem);
-  --fs-h2: clamp(1.75rem, 3.1vw, 2.75rem);
-  --fs-h3: clamp(1.25rem, 1.9vw, 1.65rem);
-  --fs-h4: clamp(1.0625rem, 1.3vw, 1.25rem);
-  --fs-lead: clamp(1.05rem, 1.35vw, 1.22rem);
-  --fs-body: 1rem;
-  --fs-small: 0.875rem;
+  --fs-hero: clamp(2.45rem, 5vw, 4.85rem);
+  --fs-h1: clamp(2.15rem, 3.9vw, 3.65rem);
+  --fs-h2: clamp(1.85rem, 2.9vw, 2.75rem);
+  --fs-h3: clamp(1.35rem, 2vw, 1.85rem);
+  --fs-h4: clamp(1.15rem, 1.45vw, 1.375rem);
+  --fs-lead: clamp(1.02rem, 1.25vw, 1.18rem);
+  --fs-body: clamp(0.95rem, 1.02vw, 1.04rem);
+  --fs-nav: 0.9125rem;
+  --fs-small: 0.8125rem;
   --fs-xs: 0.75rem;
 
-  /* Spacing & Layout */
-  --container-max: 1320px;
-  --container-narrow: 980px;
-  --gutter: clamp(1.125rem, 3vw, 2.5rem);
-  --section-py: clamp(4.25rem, 8vw, 7.5rem);
-  --nav-height: 84px;
-  --nav-height-scrolled: 68px;
+  /* Spacing & Layout (Modular 4px–128px System) */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+  --sp-24: 6rem;
+  --sp-32: 8rem;
+
+  --container-max: 1400px;
+  --container-narrow: 1020px;
+  --gutter: clamp(1.25rem, 3vw, 2.75rem);
+  --section-py: clamp(4rem, 7.5vw, 6.75rem);
+  --nav-height: 82px;
+  --nav-height-scrolled: 64px;
 
   /* Radius */
   --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
-  --radius-xl: 32px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
   --radius-pill: 9999px;
 
   /* Z-Index Scale */

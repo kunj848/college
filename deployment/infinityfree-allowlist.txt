@@ -1,0 +1,52 @@
+# InfinityFree Production Deployment Allowlist (uploaded to /htdocs/)
+# Server-managed runtime files (storage/*.json, uploads/, .env) are strictly excluded.
+
+# Root entry pages & web config
+.htaccess
+.env.example
+403.php
+404.php
+500.php
+index.php
+about.php
+academics.php
+achievements.php
+anm.php
+bca.php
+bsc-nursing.php
+events.php
+faculty.php
+gallery.php
+gnm.php
+management.php
+msc-nursing.php
+notices.php
+pb-bsc-nursing.php
+principal.php
+student-activities.php
+vision-mission.php
+robots.txt
+sitemap.xml
+
+# Application directories
+admin/
+api/
+assets/
+data/
+includes/
+
+# Protected runtime directory guards ONLY (never overwrite live JSON or uploads)
+storage/.htaccess
+storage/index.php
+storage/logs/.htaccess
+storage/logs/index.php
+uploads/.htaccess
+uploads/index.php
+
+# Explicitly excluded from InfinityFree uploads:
+# - .git/, .github/, backups/, desktop-app/, ai-service/, tests/, Release/, docs/, scripts/, tools/, deployment/
+# - .env, .env.*
+# - storage/*.json, storage/*.lock, storage/logs/*.log
+# - uploads/syllabus/*, uploads/activities/*
+# - assets/images/campus/Collage Building Elivation Photo_page-0001.jpg.jpeg (>10 MB unused)
+# - assets/BCA    Major1   Office automation    sem - 1     2023-24.pdf (unused duplicate)

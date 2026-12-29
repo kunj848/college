@@ -1,0 +1,39 @@
+/* ==========================================================================
+   B.C.A. Department — Reusable Animations & Reduced Motion (.bca-page)
+   Note: Content remains visible (opacity: 1) if JS/GSAP fails.
+   ========================================================================== */
+
+.bca-page .bca-float-item {
+  animation: bcaGentleFloat 4.8s ease-in-out infinite;
+}
+
+.bca-page .bca-float-item:nth-child(even) {
+  animation-delay: -2.2s;
+}
+
+@keyframes bcaGentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.bca-page .bca-neural-node {
+  animation: bcaNeuralPulse 3.2s ease-in-out infinite;
+}
+
+@keyframes bcaNeuralPulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bca-page .bca-float-item,
+  .bca-page .bca-orbit-nodes,
+  .bca-page .bca-orbit-node-label,
+  .bca-page .bca-neural-node {
+    animation: none !important;
+  }
+  .bca-page .bca-card-3d {
+    transform: none !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+  }
+}

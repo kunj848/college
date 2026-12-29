@@ -6,13 +6,14 @@
       "code": "B.C.A.",
       "name": "Department of Computer Applications",
       "short_title": "Bachelor of Computer Applications",
-      "gujarati_title": "કમ્પ્યુટર એપ્લિકેશન વિભાગ",
       "theme_accent": "technology",
-      "duration_placeholder": "[3 / 4 Years — Verify NEP Structure]",
-      "intake_placeholder": "[Sanctioned Intake Placeholder]",
-      "affiliation_placeholder": "[Affiliated University Placeholder]",
-      "eligibility_placeholder": "[Official 10+2 Eligibility Criteria Placeholder — Update via Admission Prospectus]",
-      "image": "assets/images/bca-coding.jpg",
+      "duration_placeholder": "Duration: Confirm with college office",
+      "intake_placeholder": "Sanctioned intake: Confirm with college",
+      "affiliation_placeholder": "Affiliated university: Confirm with college",
+      "eligibility_placeholder": "Eligibility criteria: Confirm with college admission office",
+      "image": "assets/images/departments/bca-department.webp",
+      "model_glb": "assets/models/bca-workstation.glb",
+      "model_badge": "Interactive 3D GLB",
       "summary": "Building strong foundations in software engineering, database architecture, web technologies, cloud fundamentals, and analytical problem-solving through project-led laboratory learning.",
       "pillars": [
         {
@@ -34,7 +35,20 @@
       ],
       "curriculum_tracks": [
         {
-          "stage": "Foundation Year (Semesters I – II)",
+          "stage": "Semester I",
+          "badge": "2 Official PDFs",
+          "is_sem1_detailed": true,
+          "focus": "Official CBCS Major Courses — Paper 105 & Paper 106",
+          "topics": [
+            "Paper 105: Office Automation (MS Office 2007)",
+            "Paper 106: C-Programming-I (Core)",
+            "Theory (70+30 Marks) & Practical (25 Marks)",
+            "4 Credits Each • 5 Contact Hours / Week"
+          ],
+          "note": "CBCS Major Courses • 04 Credits Each"
+        },
+        {
+          "stage": "Semester II (Foundation)",
           "focus": "Computational Thinking & Core Programming",
           "topics": [
             "Programming Fundamentals & Problem Solving",
@@ -42,7 +56,7 @@
             "Web Markup, Styling & Client Scripting",
             "Discrete Mathematics & Digital Logic"
           ],
-          "note": "[Placeholder syllabus outline — replace with official university syllabus]"
+          "note": "Indicative track — official university syllabus to be confirmed with college"
         },
         {
           "stage": "Intermediate Year (Semesters III – IV)",
@@ -53,7 +67,7 @@
             "Server-Side Web Development & PHP",
             "Computer Networks & Software Engineering"
           ],
-          "note": "[Placeholder syllabus outline — replace with official university syllabus]"
+          "note": "Indicative track — official university syllabus to be confirmed with college"
         },
         {
           "stage": "Advanced Year (Semesters V – VI)",
@@ -64,7 +78,7 @@
             "Data Analytics & Emerging Technologies",
             "Guided Major Software Project & Viva"
           ],
-          "note": "[Placeholder syllabus outline — replace with official university syllabus]"
+          "note": "Indicative track — official university syllabus to be confirmed with college"
         }
       ],
       "careers": [
@@ -82,13 +96,14 @@
       "code": "NURSING",
       "name": "Department of Nursing Sciences",
       "short_title": "Nursing Education Wing",
-      "gujarati_title": "નર્સિંગ વિભાગ",
       "theme_accent": "healthcare",
-      "duration_placeholder": "[Program Duration Placeholder — Verify Official Curriculum]",
-      "intake_placeholder": "[Sanctioned Intake Placeholder]",
-      "affiliation_placeholder": "[University & Council Recognition Placeholder — Verify Before Publishing]",
-      "eligibility_placeholder": "[Official Academic & Age Eligibility Criteria Placeholder — Update via Prospectus]",
-      "image": "assets/images/nursing-lab.jpg",
+      "duration_placeholder": "3 / 4 / 2-Year Tracks (See Program Pages)",
+      "intake_placeholder": "Sanctioned intake: Confirm with admission office",
+      "affiliation_placeholder": "INC / GNC framework — confirm college record with office",
+      "eligibility_placeholder": "Refer to program eligibility & official prospectus",
+      "image": "assets/images/departments/nursing-department.webp",
+      "model_glb": "assets/models/nursing-clinical.glb",
+      "model_badge": "Interactive 3D GLB",
       "summary": "Cultivating skilled, ethical, and compassionate healthcare caregivers through structured anatomy foundations, supervised skills-lab demonstrations, and community health awareness.",
       "pillars": [
         {
@@ -118,7 +133,7 @@
             "Nutrition & Applied Microbiology",
             "Healthcare Communication & Ethics"
           ],
-          "note": "[Placeholder curriculum overview — verify against official council syllabus]"
+          "note": "Indicative learning areas — verify against official council syllabus"
         },
         {
           "stage": "Phase II — Core Care Disciplines",
@@ -129,7 +144,7 @@
             "Child Health & Obstetric Care Principles",
             "Skills Demonstration & Case Documentation"
           ],
-          "note": "[Placeholder curriculum overview — verify against official council syllabus]"
+          "note": "Indicative learning areas — verify against official council syllabus"
         },
         {
           "stage": "Phase III — Community & Professional Practice",
@@ -138,9 +153,9 @@
             "Community Health Nursing Principles",
             "Mental Health & Behavioral Sciences",
             "Nursing Administration & Ward Management",
-            "Supervised Field & Practical Training [Verify Tie-ups]"
+            "Supervised Field & Practical Training"
           ],
-          "note": "[Placeholder curriculum overview — verify against official council syllabus]"
+          "note": "Indicative learning areas — verify against official council syllabus"
         }
       ],
       "labs_showcase": [

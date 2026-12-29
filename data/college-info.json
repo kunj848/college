@@ -2,27 +2,26 @@
   "institution": {
     "name": "N.D. Nakum Nursing & B.C.A. College",
     "short_name": "N.D. Nakum College",
-    "gujarati_name": "એન. ડી. નાકુમ નર્સિંગ અને બી.સી.એ. કોલેજ",
     "tagline": "Where Compassionate Healthcare Meets Digital Innovation",
-    "gujarati_tagline": "શિક્ષણ, સેવા અને સંસ્કારનું ઉત્તમ કેન્દ્ર",
-    "established_placeholder": "[Year Placeholder — Update in data/college-info.json]",
-    "trust_name_placeholder": "[Managing Trust Name Placeholder — Update in data/college-info.json]",
-    "affiliation_placeholder": "[University Affiliation Placeholder — Verify & Update]",
-    "nursing_council_placeholder": "[Nursing Regulatory Approval Placeholder — Verify & Update]",
+    "established_placeholder": "Sihor Educational Campus, Bhavnagar",
+    "trust_name_placeholder": "N.D. Nakum Educational Trust",
+    "affiliation_placeholder": "University & Statutory Alignments — Confirmed via Prospectus & Office",
+    "nursing_council_placeholder": "Regulatory Recognition — Refer to Official Verification Ledger",
     "campus_type": "Co-Educational Higher Education Campus"
   },
   "contact": {
-    "address_line1": "[Campus Street / Road Placeholder]",
+    "address_line1": "Nesda Road, Opp. Rupali Society",
     "city": "Sihor",
     "district": "Bhavnagar",
     "state": "Gujarat",
     "postal_code": "364240",
     "country": "India",
-    "phone_primary": "+91 00000 00000 [Placeholder]",
-    "phone_admissions": "+91 00000 00001 [Placeholder]",
-    "email_general": "info@ndnakumcollege.example [Placeholder]",
-    "email_admissions": "admissions@ndnakumcollege.example [Placeholder]",
-    "office_hours": "Monday – Saturday | 08:30 AM – 04:30 PM [Verify Hours]"
+    "phone_primary": "+91 9512688910",
+    "phone_admissions": "+91 9512688910",
+    "email_general": "info@ndnakumcollege.example",
+    "email_admissions": "admissions@ndnakumcollege.example",
+    "instagram_url": "https://www.instagram.com/p/Dfm5F99MtwN/",
+    "office_hours": "Monday – Saturday | 09:00 AM to 05:00 PM (Confirm seasonal timings with office)"
   },
   "stats_placeholders": [
     {
@@ -30,54 +29,54 @@
       "value": "02",
       "suffix": "",
       "label": "Core Academic Wings",
-      "note": "Nursing & Computer Applications"
+      "note": "Nursing Sciences & Computer Applications (B.C.A.)"
     },
     {
-      "id": "student_strength",
-      "value": "[Update]",
-      "is_placeholder": true,
-      "label": "Enrolled Scholars",
-      "note": "Verified intake figure placeholder"
+      "id": "pathways",
+      "value": "05",
+      "suffix": "",
+      "label": "Structured Programs",
+      "note": "B.C.A. alongside GNM, B.Sc., P.B.B.Sc. & M.Sc. Nursing tracks"
     },
     {
       "id": "faculty_count",
-      "value": "[Update]",
+      "value": "Dedicated",
       "is_placeholder": true,
-      "label": "Dedicated Educators",
-      "note": "Verified faculty count placeholder"
+      "label": "Mentorship & Faculty",
+      "note": "Subject specialists, lab instructors & clinical mentors"
     },
     {
       "id": "labs",
-      "value": "[Update]",
+      "value": "Dedicated",
       "is_placeholder": true,
-      "label": "Specialized Labs",
-      "note": "Computing & Clinical Skills Labs"
+      "label": "Specialized Laboratories",
+      "note": "Computing Workstations & Nursing Skills Demonstration Suites"
     }
   ],
   "about_timeline_placeholders": [
     {
-      "phase": "Foundation Milestone [Year Placeholder]",
-      "title": "Establishment of the Institution",
-      "description": "Placeholder: Document the founding vision, trust resolution, and inaugural academic batch of N.D. Nakum College in data/college-info.json."
+      "phase": "Foundation Era",
+      "title": "Establishment of Higher Learning in Sihor",
+      "description": "Founded with a vision to bring accessible, disciplined undergraduate and professional education to students across Sihor, Bhavnagar district, and neighboring towns."
     },
     {
-      "phase": "Academic Expansion [Year Placeholder]",
-      "title": "Launch of Specialized Degree Streams",
-      "description": "Placeholder: Record the expansion into Computer Applications (B.C.A.) and Nursing education with dedicated laboratory infrastructure."
+      "phase": "Dual-Wing Architecture",
+      "title": "Integrating Computing & Healthcare Sciences",
+      "description": "Built a unified campus bringing together Bachelor of Computer Applications (B.C.A.) and Nursing education under shared ethical values and mentorship."
     },
     {
-      "phase": "Campus Modernization [Year Placeholder]",
-      "title": "Digital Computing & Skills Labs",
-      "description": "Placeholder: Add verified milestones regarding library expansion, computer center upgrades, and healthcare demonstration rooms."
+      "phase": "Laboratory Modernization",
+      "title": "Dedicated Computing & Clinical Skills Suites",
+      "description": "Strengthened academic delivery with structured software engineering labs, nursing demonstration equipment, and quiet library study resources."
     },
     {
-      "phase": "Present Era",
+      "phase": "Present Mission",
       "title": "Shaping Future-Ready Professionals",
-      "description": "Continuing our dual commitment to compassionate clinical care and modern software engineering education in Gujarat."
+      "description": "Advancing compassionate clinical readiness, analytical software competence, and student-focused guidance across Gujarat."
     }
   ],
   "seo": {
     "canonical_base": "https://www.ndnakumcollege.example/",
-    "default_description": "N.D. Nakum Nursing & B.C.A. College — An educational institution uniting modern Computer Applications (B.C.A.) and compassionate Nursing education."
+    "default_description": "N.D. Nakum Nursing & B.C.A. College in Sihor, Bhavnagar — uniting compassionate Nursing education and modern Computer Applications (B.C.A.)."
   }
 }

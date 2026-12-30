@@ -1,0 +1,105 @@
+{
+    "version": 9,
+    "updated_at": "2026-12-30T09:57:38+01:00",
+    "department": "BCA",
+    "total_documents": 2,
+    "content_hash": "8473f3a87ed2a110",
+    "semesters": [
+        {
+            "key": "sem-1",
+            "name": "Semester 1",
+            "count": 1,
+            "documents": [
+                {
+                    "id": "syl_20261230140855_c7e0f49786",
+                    "semester": "sem-1",
+                    "period_label": "Semester 1",
+                    "academic_year": "2026-2027",
+                    "authority_short": "MKBU",
+                    "syllabus_title": "BCA - Semester 1 Syllabus",
+                    "subject_name": "",
+                    "subject_code": "",
+                    "subject_category": "",
+                    "delivery_mode": "",
+                    "credits": "",
+                    "total_marks": "",
+                    "teaching_hours": "",
+                    "description": "",
+                    "units": [],
+                    "learning_outcomes": [],
+                    "original_filename": "BCA    Major1   Office automation    sem - 1     2023-24.pdf",
+                    "stored_filename": "syl_20261230140855_4505ff5951a88072302cc3b4.pdf",
+                    "relative_path": "uploads/syllabus/bca/syl_20261230140855_4505ff5951a88072302cc3b4.pdf",
+                    "file_size": 702121,
+                    "file_size_label": "685.7 KB",
+                    "file_hash": "2625cc89",
+                    "page_start": null,
+                    "page_end": null,
+                    "updated_at": "2026-12-30T08:38:55+00:00"
+                }
+            ]
+        },
+        {
+            "key": "sem-2",
+            "name": "Semester 2",
+            "count": 0,
+            "documents": []
+        },
+        {
+            "key": "sem-3",
+            "name": "Semester 3",
+            "count": 0,
+            "documents": []
+        },
+        {
+            "key": "sem-4",
+            "name": "Semester 4",
+            "count": 0,
+            "documents": []
+        },
+        {
+            "key": "sem-5",
+            "name": "Semester 5",
+            "count": 0,
+            "documents": []
+        },
+        {
+            "key": "sem-6",
+            "name": "Semester 6",
+            "count": 1,
+            "documents": [
+                {
+                    "id": "syl_20261230141818_17d711b35b",
+                    "semester": "sem-6",
+                    "period_label": "Semester 6",
+                    "academic_year": "2026-2027",
+                    "authority_short": "MKBU",
+                    "syllabus_title": "Microsoft Word - BCA-SEM-6-ADVANCE JAVA-MAJOR-16",
+                    "subject_name": "Microsoft Word - BCA-SEM-6-ADVANCE JAVA-MAJOR-16",
+                    "subject_code": "",
+                    "subject_category": "Major Core",
+                    "delivery_mode": "Theory & Practical",
+                    "credits": "4",
+                    "total_marks": "",
+                    "teaching_hours": "0 3 Hours in a week + 2hrs practical",
+                    "description": "The course has been designed keeping in view the core course nature of the programme. It is a core course for the BCA programme in Science and is also open to students of the university under Choice Based Credit System (CBCS). The course is design to develop Advance JAVA programming skill based on object oriented programming concepts and develop problem solving skill with OOPs concepts by providing theory and practical knowledge.",
+                    "units": [],
+                    "learning_outcomes": [
+                        "LO 1 – Write a OOP based Advance program using JAVA",
+                        "LO 2 –Database programming using java",
+                        "LO 3 –Application development"
+                    ],
+                    "original_filename": "BCA Sem-6 - Major16 -  27197 - Advance JAVA   2025-26.pdf",
+                    "stored_filename": "syl_20261230141818_ae53ed5a352a55f216d8347a.pdf",
+                    "relative_path": "uploads/syllabus/bca/syl_20261230141818_ae53ed5a352a55f216d8347a.pdf",
+                    "file_size": 803988,
+                    "file_size_label": "785.1 KB",
+                    "file_hash": "77b67bb2",
+                    "page_start": 1,
+                    "page_end": 3,
+                    "updated_at": "2026-12-30T08:48:18+00:00"
+                }
+            ]
+        }
+    ]
+}

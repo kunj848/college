@@ -1,0 +1,11 @@
+# Deny script execution and directory listing in uploaded faculty portraits
+Options -Indexes
+<FilesMatch "\.(php\d*|phtml|phar|cgi|pl|py|sh|exe|bat|cmd|js|mjs|html?|svg)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>

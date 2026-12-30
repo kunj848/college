@@ -79,6 +79,9 @@
       if (global.BCAInteractions) {
         global.BCAInteractions.init(root, profile);
       }
+      if (global.NDBcaRepoRefresh) {
+        global.NDBcaRepoRefresh.init(root);
+      }
     },
 
     handleResize: function () {
@@ -110,6 +113,7 @@
       if (global.BCAGsap) global.BCAGsap.cleanup();
       if (global.BCAScroll) global.BCAScroll.cleanup();
       if (global.BCAInteractions) global.BCAInteractions.destroy();
+      if (global.NDBcaRepoRefresh) global.NDBcaRepoRefresh.destroy();
       currentRoot = null;
     }
   };

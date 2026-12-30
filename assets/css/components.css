@@ -95,78 +95,11 @@
 }
 
 /* --------------------------------------------------------------------------
-   2. Announcement Top Strip
-   -------------------------------------------------------------------------- */
-.announcement-bar {
-  position: relative;
-  z-index: calc(var(--z-navbar) + 1);
-  background: linear-gradient(90deg, #0B1528 0%, #132544 50%, #0B1528 100%);
-  color: rgba(255, 255, 255, 0.9);
-  border-bottom: 1px solid rgba(216, 181, 106, 0.25);
-  font-family: var(--font-accent);
-  font-size: 0.8rem;
-  transition: max-height 0.35s ease, opacity 0.3s ease;
-}
-
-.announcement-bar.is-dismissed {
-  display: none;
-}
-
-.announcement-bar__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-block: 0.45rem;
-}
-
-.announcement-bar__badge {
-  flex-shrink: 0;
-  padding: 0.14rem 0.55rem;
-  border-radius: var(--radius-pill);
-  background: rgba(216, 181, 106, 0.16);
-  border: 1px solid rgba(216, 181, 106, 0.48);
-  color: var(--clr-gold-light);
-  font-weight: 700;
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.announcement-bar__text {
-  flex: 1;
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.announcement-bar__close {
-  flex-shrink: 0;
-  width: 24px;
-  height: 24px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 50%;
-  color: rgba(255, 255, 255, 0.75);
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.announcement-bar__close:hover {
-  background: rgba(216, 181, 106, 0.2);
-  color: var(--clr-white);
-}
-
-/* --------------------------------------------------------------------------
-   3. Signature Sticky Navbar + Moving Golden Light-Beam Border
+   2. Signature Sticky Navbar + Moving Golden Light-Beam Border
    -------------------------------------------------------------------------- */
 .site-header {
   position: fixed;
-  top: var(--announcement-offset, 35px);
+  top: 0;
   left: 0;
   right: 0;
   z-index: var(--z-navbar);
@@ -175,7 +108,6 @@
   pointer-events: none;
 }
 
-body.announcement-closed .site-header,
 .site-header.is-scrolled {
   top: 0;
 }
@@ -630,8 +562,8 @@ body.nav-light-hero .site-header:not(.is-scrolled) .site-nav-shell {
 /* Nursing Responsive Mega Menu */
 .nav-item.has-megamenu > .nav-megamenu {
   left: auto;
-  right: -130px;
-  width: min(700px, calc(100vw - 2.5rem));
+  right: -40px;
+  width: min(390px, calc(100vw - 2.5rem));
   padding: 1.15rem 1.2rem;
 }
 
@@ -639,7 +571,7 @@ body.nav-light-hero .site-header:not(.is-scrolled) .site-nav-shell {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1.15fr 0.95fr;
+  grid-template-columns: 1fr;
   gap: 1.15rem;
 }
 
@@ -691,7 +623,7 @@ body.nav-light-hero .site-header:not(.is-scrolled) .site-nav-shell {
 
 @media (max-width: 1220px) {
   .nav-item.has-megamenu > .nav-megamenu {
-    right: -60px;
+    right: -20px;
   }
 }
 

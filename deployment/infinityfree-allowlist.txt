@@ -1,9 +1,9 @@
-# InfinityFree Production Deployment Allowlist (uploaded to /htdocs/)
-# Server-managed runtime files (storage/*.json, uploads/, .env) are strictly excluded.
+# InfinityFree Production Deployment Allowlist (/ndnakuminstitute.ct.ws/htdocs/)
+# Private/local-only files (admin/, sync/, realtime/, database/, storage/*.json, .env*)
+# are STRICTLY EXCLUDED. Old domain (ndnakumcollege.rf.gd) is NEVER targeted.
 
 # Root entry pages & web config
 .htaccess
-.env.example
 403.php
 404.php
 500.php
@@ -16,6 +16,7 @@ bca.php
 bsc-nursing.php
 events.php
 faculty.php
+faculty-details.php
 gallery.php
 gnm.php
 management.php
@@ -28,14 +29,14 @@ vision-mission.php
 robots.txt
 sitemap.xml
 
-# Application directories
-admin/
+# Public application directories (deployed via GitHub Actions CI/CD)
 api/
 assets/
-data/
+data/          # includes data/manifest.json, data/releases/, data/bca/
 includes/
+uploads/       # published syllabus PDFs & approved faculty/principal media (< 10 MB)
 
-# Protected runtime directory guards ONLY (never overwrite live JSON or uploads)
+# Protected runtime directory guards ONLY (never overwrite live private JSON)
 storage/.htaccess
 storage/index.php
 storage/logs/.htaccess
@@ -44,9 +45,9 @@ uploads/.htaccess
 uploads/index.php
 
 # Explicitly excluded from InfinityFree uploads:
-# - .git/, .github/, backups/, desktop-app/, ai-service/, tests/, Release/, docs/, scripts/, tools/, deployment/
+# - .git/, .github/, admin/, sync/, realtime/, database/, backups/, desktop-app/
+# - ai-service/, tests/, Release/, node_modules/, docs/, scripts/, tools/, deployment/
 # - .env, .env.*
 # - storage/*.json, storage/*.lock, storage/logs/*.log
-# - uploads/syllabus/*, uploads/activities/*
 # - assets/images/campus/Collage Building Elivation Photo_page-0001.jpg.jpeg (>10 MB unused)
 # - assets/BCA    Major1   Office automation    sem - 1     2023-24.pdf (unused duplicate)

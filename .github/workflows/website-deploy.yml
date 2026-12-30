@@ -61,7 +61,7 @@ jobs:
             echo "configured=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Prepare Allowlisted Staging Directory (Never Includes Runtime Data)
+      - name: Prepare Allowlisted Public Staging Directory (Excludes admin/sync/secrets)
         if: steps.creds.outputs.configured == 'true'
         run: |
           python3 - <<'PY'
@@ -71,9 +71,17 @@ jobs:
           if stage.exists():
               shutil.rmtree(stage)
           stage.mkdir()
-          exclude_top = {'.git', '.github', 'backups', 'desktop-app', 'ai-service', 'tests', 'Release', 'node_modules', 'uploads', 'storage', 'docs', 'scripts', 'tools', 'deployment', '_deploy_stage'}
+          exclude_top = {
+              '.git', '.github', 'admin', 'sync', 'realtime', 'database',
+              'backups', 'desktop-app', 'ai-service', 'tests', 'Release',
+              'node_modules', 'storage', 'docs', 'scripts', 'tools',
+              'deployment', '_deploy_stage'
+          }
           exclude_rel = {
               '.env',
+              '.env.sync',
+              '.env.example',
+              '.env.sync.example',
               'assets/images/campus/Collage Building Elivation Photo_page-0001.jpg.jpeg',
               'assets/BCA    Major1   Office automation    sem - 1     2023-24.pdf',
           }
@@ -82,7 +90,7 @@ jobs:
                   continue
               if item.is_file():
                   rel = item.relative_to(root).as_posix()
-                  if rel in exclude_rel:
+                  if rel in exclude_rel or item.name.startswith('.env'):
                       continue
                   shutil.copy2(item, stage / item.name)
               elif item.is_dir():
@@ -90,7 +98,7 @@ jobs:
                       for fn in fns:
                           fp = pathlib.Path(dp) / fn
                           rel = fp.relative_to(root).as_posix()
-                          if rel in exclude_rel:
+                          if rel in exclude_rel or fn.startswith('.env'):
                               continue
                           dest = stage / rel
                           dest.parent.mkdir(parents=True, exist_ok=True)
@@ -107,17 +115,21 @@ jobs:
         if: steps.creds.outputs.configured == 'true'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
-      - name: Upload Allowlisted Files via Explicit FTPS (Preserve Remote Data)
+      - name: Upload Allowlisted Public Site via Explicit FTPS (ndnakuminstitute.ct.ws)
         if: steps.creds.outputs.configured == 'true'
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_PORT: ${{ vars.FTP_PORT || '21' }}
-          FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR || '/htdocs/' }}
-          SITE_URL: ${{ vars.SITE_URL || 'https://ndnakumcollege.rf.gd/' }}
+          FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR || '/ndnakuminstitute.ct.ws/htdocs/' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://ndnakuminstitute.ct.ws/' }}
           APP_ENV: ${{ vars.APP_ENV || 'production' }}
         run: |
+          if echo "${FTP_SERVER_DIR}${SITE_URL}" | grep -qi 'ndnakumcollege\.rf\.gd'; then
+            echo "ERROR: Refusing to deploy to old domain ndnakumcollege.rf.gd!" >&2
+            exit 1
+          fi
           echo "Deploying (${APP_ENV}) to ${SITE_URL} -> ${FTP_SERVER_DIR} (Explicit FTPS, no --delete)..."
           lftp -e "
             set cmd:fail-exit yes;
@@ -128,13 +140,36 @@ jobs:
             set net:timeout 30;
             set net:max-retries 3;
             open -u \"${FTP_USERNAME}\",\"${FTP_PASSWORD}\" -p ${FTP_PORT} ftp://${FTP_SERVER};
-            mirror --reverse --only-newer --verbose --parallel=2 \
+            mirror --reverse --verbose --parallel=2 --overwrite \
               --exclude-glob .env \
               --exclude-glob .env.* \
               --exclude-glob *.log \
               --exclude-glob storage/*.json \
-              --exclude-glob uploads/syllabus/* \
-              --exclude-glob uploads/activities/* \
+              --exclude-glob storage/*.lock \
               _deploy_stage ${FTP_SERVER_DIR};
+            bye
+          "
+
+      - name: Verify Key Production Files Over Explicit FTPS
+        if: steps.creds.outputs.configured == 'true'
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_PORT: ${{ vars.FTP_PORT || '21' }}
+          FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR || '/ndnakuminstitute.ct.ws/htdocs/' }}
+        run: |
+          lftp -e "
+            set cmd:fail-exit yes;
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ftp:passive-mode true;
+            set ssl:verify-certificate yes;
+            set net:timeout 30;
+            open -u \"${FTP_USERNAME}\",\"${FTP_PASSWORD}\" -p ${FTP_PORT} ftp://${FTP_SERVER};
+            ls ${FTP_SERVER_DIR}bca.php;
+            ls ${FTP_SERVER_DIR}includes/page-loader.php;
+            ls ${FTP_SERVER_DIR}data/manifest.json;
+            ls ${FTP_SERVER_DIR}data/bca/manifest.json;
             bye
           "

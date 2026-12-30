@@ -9,6 +9,7 @@ declare(strict_types=1);
  *   php scripts/admin-recover.php --status
  *   php scripts/admin-recover.php --unlock-rate-limits
  *   php scripts/admin-recover.php --reset-password <username> <new_password>
+ *   php scripts/admin-recover.php --gen-recovery-keys <username>
  */
 
 if (PHP_SAPI !== 'cli') {
@@ -70,5 +71,23 @@ if ($cmd === '--reset-password') {
     exit(0);
 }
 
-fwrite(STDERR, "Unknown command: {$cmd}\nUse --status, --unlock-rate-limits, or --reset-password\n");
+if ($cmd === '--gen-recovery-keys') {
+    $targetUser = trim((string) ($args[1] ?? ''));
+    if ($targetUser === '') {
+        fwrite(STDERR, "Usage: php scripts/admin-recover.php --gen-recovery-keys <username>\n");
+        exit(1);
+    }
+    $res = nd_admin_generate_recovery_keys($targetUser, 6);
+    if (empty($res['ok']) || empty($res['keys'])) {
+        fwrite(STDERR, "ERROR: " . ($res['error'] ?? 'Unable to generate recovery keys') . "\n");
+        exit(1);
+    }
+    echo "RECOVERY_KEYS_GENERATED for {$targetUser} (save these now; shown once only):\n";
+    foreach ($res['keys'] as $k) {
+        echo "  {$k}\n";
+    }
+    exit(0);
+}
+
+fwrite(STDERR, "Unknown command: {$cmd}\nUse --status, --unlock-rate-limits, --reset-password, or --gen-recovery-keys\n");
 exit(1);

@@ -66,9 +66,15 @@ jobs:
           if stage.exists():
               shutil.rmtree(stage)
           stage.mkdir()
-          exclude_top = {'.git', '.github', 'backups', 'desktop-app', 'ai-service', 'tests', 'Release', 'node_modules', 'uploads', 'storage', 'docs', 'scripts', 'tools', 'deployment', '_rollback_stage'}
+          exclude_top = {
+              '.git', '.github', 'admin', 'sync', 'realtime', 'database',
+              'backups', 'desktop-app', 'ai-service', 'tests', 'Release',
+              'node_modules', 'uploads', 'storage', 'docs', 'scripts', 'tools',
+              'deployment', '_rollback_stage'
+          }
           exclude_rel = {
               '.env',
+              '.env.sync',
               'assets/images/campus/Collage Building Elivation Photo_page-0001.jpg.jpeg',
               'assets/BCA    Major1   Office automation    sem - 1     2023-24.pdf',
           }
@@ -97,8 +103,12 @@ jobs:
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_PORT: ${{ vars.FTP_PORT || '21' }}
-          FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR || '/htdocs/' }}
+          FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR || '/ndnakuminstitute.ct.ws/htdocs/' }}
         run: |
+          if echo "${FTP_SERVER_DIR}" | grep -qi 'ndnakumcollege\.rf\.gd'; then
+            echo "ERROR: Refusing rollback against old domain ndnakumcollege.rf.gd!" >&2
+            exit 1
+          fi
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp
           lftp -e "
             set cmd:fail-exit yes;

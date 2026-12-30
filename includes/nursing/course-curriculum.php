@@ -37,7 +37,7 @@ foreach ($legacyPeriods as $lk => $llbl) {
     }
 }
 ?>
-<section class="section" id="course-curriculum">
+<section class="section" id="course-curriculum" <?= nd_live_section_attrs('nursing') ?>>
   <div class="container">
     <?php render_section_heading(
       'Curriculum & Clinical Training',

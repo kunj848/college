@@ -11,8 +11,13 @@ if (!defined('BASE_DIR')) {
 }
 
 require_once __DIR__ . '/env.php';
+require_once __DIR__ . '/environment.php';
+require_once __DIR__ . '/url-helper.php';
 require_once __DIR__ . '/admission-config.php';
+require_once __DIR__ . '/content-reader.php';
+require_once __DIR__ . '/content-renderer.php';
 require_once __DIR__ . '/dynamic-content.php';
+require_once __DIR__ . '/faculty-functions.php';
 nd_admission_ensure_session();
 if (!headers_sent() && PHP_SAPI !== 'cli') {
     header('Cache-Control: no-cache, must-revalidate');
@@ -215,16 +220,10 @@ $primaryNav = [
         ]
     ],
     [
-        'id' => 'activities',
+        'id' => 'gallery',
         'label' => 'Activities',
-        'href' => 'events.php',
-        'match_ids' => ['events', 'student-activities', 'achievements', 'gallery', 'notices'],
-        'children' => [
-            ['id' => 'events', 'label' => 'Events & Calendar', 'meta' => 'Workshops, seminars & annual campus events', 'href' => 'events.php', 'live' => true],
-            ['id' => 'student-activities', 'label' => 'Student Activities', 'meta' => 'Coding clubs, outreach cells & societies', 'href' => 'student-activities.php', 'live' => true],
-            ['id' => 'achievements', 'label' => 'Achievements', 'meta' => 'Institutional honors & outreach milestones', 'href' => 'achievements.php', 'live' => true],
-            ['id' => 'gallery', 'label' => 'Campus Gallery', 'meta' => 'Campus views, labs & learning spaces', 'href' => 'gallery.php', 'live' => true],
-            ['id' => 'notices', 'label' => 'Notices & Circulars', 'meta' => 'Admissions schedules & academic bulletins', 'href' => 'notices.php', 'live' => true],
-        ]
+        'href' => 'gallery.php',
+        'match_ids' => ['gallery', 'events', 'student-activities', 'achievements', 'notices'],
+        'children' => []
     ],
 ];

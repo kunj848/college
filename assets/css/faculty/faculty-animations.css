@@ -1,0 +1,72 @@
+/* ==========================================================================
+   N. D. NAKUM INSTITUTE OF NURSING & B.C.A. COLLEGE
+   Public Faculty Animations & Reduced-Motion Fallbacks
+   ========================================================================== */
+
+@keyframes facKenBurns {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.05) translate3d(-1%, -0.5%, 0); }
+}
+
+.fac-hero__bg-img {
+  animation: facKenBurns 18s ease-in-out infinite alternate;
+}
+
+/* Modal opening animation (scale 0.95->1, y 24->0, 0.4s) */
+@keyframes facModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes facBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fac-modal:not([hidden]) .fac-modal__backdrop {
+  animation: facBackdropIn 0.28s ease both;
+}
+
+.fac-modal:not([hidden]) .fac-modal__dialog {
+  animation: facModalIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle SVG ECG / Circuit Pulse */
+@keyframes facBgFloat {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(14px, -8px, 0); }
+}
+
+.fac-bg-pattern {
+  animation: facBgFloat 22s ease-in-out infinite alternate;
+}
+
+/* Reduced-Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .fac-hero__bg-img,
+  .fac-bg-pattern {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .fac-card,
+  .fac-card__img,
+  .fac-card__name-text,
+  .fac-card__primary-btn,
+  .fac-card__primary-btn svg,
+  .fac-ext-link,
+  .fac-modal__close {
+    transition: none !important;
+  }
+
+  .fac-modal:not([hidden]) .fac-modal__backdrop,
+  .fac-modal:not([hidden]) .fac-modal__dialog {
+    animation: none !important;
+  }
+}

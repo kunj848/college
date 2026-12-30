@@ -1,0 +1,1052 @@
+/* ==========================================================================
+   N.D. NAKUM NURSING & B.C.A. COLLEGE
+   Principal's Desk — Premium Scoped Stylesheet (.prin-page)
+   Palette: Deep Navy #101D35, Royal Blue #183F72, Academic Blue #2867A5,
+            Champagne Gold #D8B56A, Light Gold #F2D99C, Ivory #F8F7F2,
+            White #FFFFFF, Primary Text #172337, Secondary Text #52647A
+   ========================================================================== */
+
+.prin-page {
+  --p-navy: #101D35;
+  --p-royal: #183F72;
+  --p-blue: #2867A5;
+  --p-gold: #D8B56A;
+  --p-gold-light: #F2D99C;
+  --p-gold-deep: #96732C;
+  --p-ivory: #F8F7F2;
+  --p-white: #FFFFFF;
+  --p-ink: #172337;
+  --p-muted: #52647A;
+  --p-border-gold: rgba(216, 181, 106, 0.45);
+  --p-border-gold-hi: rgba(242, 217, 156, 0.82);
+
+  overflow-x: clip;
+  background: var(--p-ivory);
+  color: var(--p-ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* One-time subtle gold light sweep keyframes */
+@keyframes prinGoldSweepOnce {
+  0% { background-position: 120% 0; }
+  100% { background-position: -35% 0; }
+}
+
+@keyframes prinSunlightDrift {
+  0% { opacity: 0.45; transform: translate3d(0, 0, 0) scale(1); }
+  100% { opacity: 0.72; transform: translate3d(-18px, 10px, 0) scale(1.04); }
+}
+
+/* ==========================================================================
+   1. CINEMATIC HERO SECTION
+   ========================================================================== */
+.prin-hero {
+  position: relative;
+  min-height: clamp(560px, 82vh, 720px);
+  padding-top: calc(var(--nav-height) + 2.5rem);
+  padding-bottom: clamp(3.75rem, 6vw, 5.25rem);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--p-navy);
+  color: var(--p-white);
+}
+
+.prin-hero__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.prin-hero__bg-pic {
+  position: absolute;
+  inset: -6% 0;
+  width: 100%;
+  height: 112%;
+  display: block;
+}
+
+.prin-hero__bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% 42%;
+  transform-origin: 65% 45%;
+  will-change: transform, opacity;
+  filter: contrast(1.03) saturate(1.04);
+}
+
+/* Navy gradient scrim: dark left for crisp text, airy translucent right so campus shines */
+.prin-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      98deg,
+      rgba(16, 29, 53, 0.92) 0%,
+      rgba(16, 29, 53, 0.80) 36%,
+      rgba(16, 29, 53, 0.48) 64%,
+      rgba(16, 29, 53, 0.28) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(16, 29, 53, 0.62) 0%,
+      rgba(16, 29, 53, 0.08) 28%,
+      rgba(16, 29, 53, 0.14) 76%,
+      rgba(16, 29, 53, 0.82) 100%
+    );
+}
+
+.prin-hero__sunlight {
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  top: -160px;
+  right: 4%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 217, 156, 0.22) 0%, rgba(216, 181, 106, 0.06) 45%, transparent 72%);
+  pointer-events: none;
+  animation: prinSunlightDrift 7.5s ease-in-out alternate infinite;
+}
+
+.prin-hero__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.prin-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 380px);
+  gap: clamp(28px, 4.5vw, 56px);
+  align-items: center;
+  /* Keeps hero right card clear of the floating Ask Nakum guide pill on desktop */
+  padding-right: clamp(0px, 1.5vw, 24px);
+}
+
+.prin-hero__content {
+  min-width: 0;
+}
+
+.prin-hero .breadcrumb {
+  margin-bottom: 1.1rem;
+}
+
+.prin-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--p-gold-light);
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 181, 106, 0.46);
+  background: rgba(16, 29, 53, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  margin-bottom: 1.15rem;
+}
+
+.prin-kicker__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--p-gold);
+  box-shadow: 0 0 0 4px rgba(216, 181, 106, 0.22);
+}
+
+.prin-hero__title {
+  font-family: 'Playfair Display', 'Times New Roman', Georgia, serif;
+  font-size: clamp(2.35rem, 4.6vw, 4.05rem);
+  font-weight: 700;
+  line-height: 1.09;
+  letter-spacing: -0.018em;
+  color: var(--p-white);
+  margin: 0 0 1rem;
+  text-shadow: 0 10px 30px rgba(8, 16, 31, 0.42);
+}
+
+.prin-mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.prin-mask-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Champagne gold highlight with subtle one-time light sweep */
+.prin-gold-sweep {
+  background: linear-gradient(
+    110deg,
+    var(--p-gold) 0%,
+    var(--p-gold-light) 38%,
+    #FFFFFF 50%,
+    var(--p-gold-light) 62%,
+    var(--p-gold) 100%
+  );
+  background-size: 240% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.prin-gold-sweep.is-swept {
+  animation: prinGoldSweepOnce 1.4s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
+.prin-hero__rule {
+  width: 92px;
+  height: 2.5px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--p-gold) 0%, var(--p-gold-light) 70%, transparent 100%);
+  transform-origin: left center;
+  margin-bottom: 1.1rem;
+}
+
+.prin-hero__identity {
+  margin-bottom: 0.9rem;
+}
+
+.prin-hero__name {
+  font-family: 'Playfair Display', 'Times New Roman', serif;
+  font-size: clamp(1.22rem, 1.9vw, 1.56rem);
+  font-weight: 700;
+  color: var(--p-white);
+  margin: 0 0 0.25rem;
+  letter-spacing: 0.01em;
+}
+
+.prin-hero__meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.7rem;
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--p-gold-light);
+  margin: 0;
+}
+
+.prin-hero__meta-sep {
+  opacity: 0.55;
+  color: var(--p-gold);
+}
+
+.prin-hero__desc {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(0.95rem, 1.08vw, 1.06rem);
+  line-height: 1.72;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 56ch;
+  margin: 0 0 1.65rem;
+}
+
+.prin-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+/* Primary & Secondary Buttons */
+.prin-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.78rem 1.55rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #F2D99C 0%, #D8B56A 52%, #BD9442 100%);
+  border: 1px solid rgba(255, 246, 220, 0.72);
+  color: #0D1930;
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow: 0 10px 26px -6px rgba(216, 181, 106, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+}
+
+.prin-cta-btn svg {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.prin-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -6px rgba(216, 181, 106, 0.62), 0 0 0 4px rgba(216, 181, 106, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  color: #08101F;
+}
+
+.prin-cta-btn:hover svg {
+  transform: translateX(4px);
+}
+
+.prin-cta-btn--down:hover svg {
+  transform: translateY(3px);
+}
+
+.prin-cta-btn--navy {
+  background: linear-gradient(135deg, #183F72 0%, #101D35 100%);
+  border-color: rgba(216, 181, 106, 0.48);
+  color: var(--p-gold-light);
+  box-shadow: 0 10px 24px -8px rgba(16, 29, 53, 0.38);
+}
+
+.prin-cta-btn--navy:hover {
+  color: #FFFFFF;
+  border-color: var(--p-gold);
+  box-shadow: 0 14px 30px -6px rgba(16, 29, 53, 0.48), 0 0 0 4px rgba(216, 181, 106, 0.18);
+}
+
+.prin-cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.78rem 1.45rem;
+  border-radius: 999px;
+  background: rgba(16, 29, 53, 0.48);
+  border: 1px solid rgba(216, 181, 106, 0.55);
+  color: var(--p-gold-light);
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.prin-cta-ghost:hover {
+  transform: translateY(-2px);
+  background: rgba(216, 181, 106, 0.22);
+  border-color: var(--p-gold-light);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   2. PERFECTLY PROPORTIONED GLASSMORPHISM CARDS (320px–380px, max 400px)
+   ========================================================================== */
+.prin-hero__card-col {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.prin-glass-card {
+  width: 100%;
+  max-width: 380px;
+  padding: 28px;
+  border-radius: 22px;
+  border: 1px solid var(--p-border-gold);
+  box-shadow: 0 22px 54px -16px rgba(8, 16, 31, 0.36), 0 4px 14px rgba(8, 16, 31, 0.08);
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s ease;
+  transform-style: preserve-3d;
+}
+
+.prin-glass-card:hover {
+  transform: translateY(-5px) scale(1.015);
+  border-color: var(--p-border-gold-hi);
+  box-shadow: 0 28px 64px -14px rgba(8, 16, 31, 0.44), 0 0 0 1px rgba(242, 217, 156, 0.3);
+}
+
+/* Dark translucent hero card */
+.prin-hero-card {
+  background: linear-gradient(155deg, rgba(16, 29, 53, 0.80) 0%, rgba(24, 63, 114, 0.68) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--p-white);
+}
+
+.prin-card-quote-icon {
+  width: 38px;
+  height: 38px;
+  color: var(--p-gold);
+  margin-bottom: 0.9rem;
+  opacity: 0.95;
+  display: block;
+}
+
+.prin-card-quote-text {
+  font-family: 'Playfair Display', 'Times New Roman', serif;
+  font-size: clamp(1.06rem, 1.3vw, 1.22rem);
+  font-style: italic;
+  line-height: 1.56;
+  color: var(--p-white);
+  margin: 0 0 1.25rem;
+}
+
+.prin-card-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(216, 181, 106, 0.55) 0%, rgba(216, 181, 106, 0.14) 100%);
+  margin: 0 0 1.15rem;
+}
+
+.prin-card-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.prin-card-crest {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: #FFFFFF;
+  border: 1px solid rgba(216, 181, 106, 0.45);
+  padding: 4px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.prin-card-crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.prin-card-heading {
+  font-family: 'Playfair Display', 'Times New Roman', serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--p-white);
+  margin: 0 0 0.15rem;
+  line-height: 1.25;
+}
+
+.prin-card-role {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--p-gold-light);
+  margin: 0;
+}
+
+.prin-card-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.prin-card-pill {
+  padding: 0.3rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(216, 181, 106, 0.36);
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Portrait 4:5 frame inside cards */
+.prin-portrait-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(216, 181, 106, 0.62);
+  background: #0E1B33;
+  margin-bottom: 1.15rem;
+  box-shadow: 0 12px 28px -10px rgba(8, 16, 31, 0.4);
+}
+
+.prin-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* ==========================================================================
+   3. EDITORIAL MESSAGE SECTION (~32% Left Card / ~68% Right Message)
+   ========================================================================== */
+.prin-editorial-section {
+  position: relative;
+  padding: clamp(4rem, 7vw, 6.25rem) 0;
+  background-color: var(--p-ivory);
+  background-image:
+    radial-gradient(rgba(16, 29, 53, 0.055) 1px, transparent 1px),
+    radial-gradient(ellipse 60% 45% at 88% 15%, rgba(216, 181, 106, 0.11), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 10% 88%, rgba(40, 103, 165, 0.07), transparent 65%);
+  background-size: 26px 26px, auto, auto;
+}
+
+.prin-editorial-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 380px) minmax(0, 1fr);
+  gap: clamp(24px, 3.2vw, 36px);
+  align-items: start;
+}
+
+/* Left Profile Card (Ivory Glass Light Variant) */
+.prin-profile-card {
+  position: sticky;
+  top: calc(var(--nav-height-scrolled) + 1.5rem);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 247, 242, 0.9) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--p-ink);
+  box-shadow: 0 18px 44px -16px rgba(16, 29, 53, 0.14), 0 2px 6px rgba(16, 29, 53, 0.04);
+}
+
+.prin-profile-card:hover {
+  box-shadow: 0 24px 54px -14px rgba(16, 29, 53, 0.2), 0 0 0 1px rgba(216, 181, 106, 0.35);
+}
+
+.prin-profile-card .prin-card-heading {
+  color: var(--p-navy);
+  font-size: 1.3rem;
+}
+
+.prin-profile-card .prin-card-role {
+  color: var(--p-royal);
+  font-size: 0.86rem;
+}
+
+.prin-profile-card__banner {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-bottom: 1.15rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(216, 181, 106, 0.34);
+}
+
+.prin-profile-card__crest {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  background: var(--p-ivory);
+  border: 1px solid rgba(216, 181, 106, 0.45);
+  padding: 5px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.prin-profile-card__crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.prin-dossier-list {
+  margin: 0;
+  display: grid;
+  gap: 0.72rem;
+}
+
+.prin-dossier-list > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  padding-bottom: 0.68rem;
+  border-bottom: 1px solid rgba(16, 29, 53, 0.08);
+}
+
+.prin-dossier-list > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.prin-dossier-list dt {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--p-gold-deep);
+}
+
+.prin-dossier-list dd {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--p-ink);
+  line-height: 1.4;
+}
+
+.prin-profile-quote {
+  margin: 1.15rem 0 0;
+  padding: 0.95rem 1.05rem;
+  border-left: 3px solid var(--p-gold);
+  border-radius: 0 12px 12px 0;
+  background: rgba(216, 181, 106, 0.1);
+  font-family: 'Playfair Display', 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--p-navy);
+}
+
+/* Right Detailed Message Sheet */
+.prin-message-card {
+  position: relative;
+  padding: clamp(2rem, 4vw, 3.35rem) clamp(1.75rem, 3.8vw, 3.25rem) clamp(2rem, 3.8vw, 3rem) clamp(2.15rem, 4.2vw, 3.7rem);
+  border-radius: 24px;
+  background: var(--p-white);
+  border: 1px solid rgba(216, 181, 106, 0.34);
+  box-shadow: 0 20px 52px -18px rgba(16, 29, 53, 0.14), 0 2px 6px rgba(16, 29, 53, 0.04);
+  overflow: hidden;
+}
+
+.prin-reading-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 5px;
+  background: rgba(16, 29, 53, 0.06);
+}
+
+.prin-reading-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--p-royal) 0%, var(--p-gold-deep) 52%, var(--p-gold) 100%);
+  transform-origin: top center;
+  transform: scaleY(1);
+}
+
+.prin-letterhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-bottom: 1.35rem;
+  margin-bottom: 1.85rem;
+  border-bottom: 1px solid rgba(216, 181, 106, 0.35);
+}
+
+.prin-letterhead__label {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--p-gold-deep);
+}
+
+.prin-letterhead__campus {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--p-muted);
+}
+
+.prin-salutation {
+  font-family: 'Playfair Display', 'Times New Roman', serif;
+  font-size: clamp(1.24rem, 1.75vw, 1.48rem);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--p-royal);
+  margin: 0 0 1.35rem;
+}
+
+.prin-message-body {
+  display: grid;
+  gap: 20px;
+  max-width: 70ch;
+  font-family: 'Inter', 'Noto Sans Gujarati', sans-serif;
+  font-size: clamp(1rem, 1.06vw, 1.125rem);
+  line-height: 1.84;
+  color: var(--p-muted);
+}
+
+.prin-message-body p {
+  margin: 0;
+}
+
+.prin-message-body p:first-of-type::first-letter {
+  font-family: 'Playfair Display', 'Times New Roman', serif;
+  font-size: 3.3rem;
+  font-weight: 700;
+  line-height: 0.85;
+  float: left;
+  padding: 0.18rem 0.55rem 0 0;
+  color: var(--p-gold-deep);
+}
+
+.prin-signature-row {
+  margin-top: 2.35rem;
+  padding-top: 1.65rem;
+  border-top: 1px solid rgba(216, 181, 106, 0.42);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.prin-sig-flourish {
+  width: 184px;
+  height: 24px;
+  margin-bottom: 0.35rem;
+  display: block;
+}
+
+.prin-sig-name {
+  font-family: 'Playfair Display', 'Times New Roman', serif;
+  font-size: clamp(1.12rem, 1.45vw, 1.3rem);
+  font-weight: 700;
+  color: var(--p-navy);
+  margin: 0 0 0.2rem;
+}
+
+.prin-sig-meta {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--p-muted);
+  margin: 0;
+}
+
+/* ==========================================================================
+   4. WING PRINCIPALS & DEPARTMENT HEADS (Balanced Full-Width 32% / 68% Rows)
+   ========================================================================== */
+.prin-wings-section {
+  padding: clamp(2rem, 4.5vw, 4rem) 0 clamp(4rem, 7vw, 6rem);
+  background: var(--p-ivory);
+}
+
+.prin-section-head {
+  margin-bottom: 2.25rem;
+}
+
+.prin-section-head__kicker {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--p-gold-deep);
+  margin-bottom: 0.4rem;
+}
+
+.prin-section-head__title {
+  font-family: 'Playfair Display', 'Times New Roman', serif;
+  font-size: clamp(1.85rem, 3vw, 2.55rem);
+  color: var(--p-navy);
+  margin: 0 0 0.45rem;
+}
+
+.prin-section-head__rule {
+  width: 72px;
+  height: 2.5px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--p-gold-deep), var(--p-gold));
+  margin-bottom: 0.75rem;
+}
+
+.prin-section-head__sub {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--p-muted);
+  max-width: 58ch;
+}
+
+.prin-wing-stack {
+  display: grid;
+  gap: clamp(24px, 3vw, 36px);
+}
+
+.prin-wing-showcase {
+  display: grid;
+  grid-template-columns: minmax(320px, 360px) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 36px);
+  align-items: start;
+}
+
+.prin-wing-profile {
+  max-width: 360px;
+  padding: 26px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 247, 242, 0.92) 100%);
+  color: var(--p-ink);
+  box-shadow: 0 18px 42px -16px rgba(16, 29, 53, 0.14);
+}
+
+.prin-wing-profile .prin-card-heading {
+  color: var(--p-navy);
+  font-size: 1.28rem;
+}
+
+.prin-wing-profile .prin-card-role {
+  color: var(--p-royal);
+  font-size: 0.86rem;
+}
+
+.prin-wing-profile .prin-card-pill {
+  background: rgba(16, 29, 53, 0.05);
+  border-color: rgba(16, 29, 53, 0.12);
+  color: var(--p-navy);
+}
+
+.prin-wing-letter {
+  padding: clamp(1.75rem, 3.6vw, 2.75rem);
+  border-radius: 22px;
+  background: var(--p-white);
+  border: 1px solid rgba(216, 181, 106, 0.34);
+  box-shadow: 0 16px 40px -18px rgba(16, 29, 53, 0.12);
+  display: grid;
+  gap: 1.2rem;
+}
+
+.prin-wing-quote {
+  margin: 0;
+  padding: 1.15rem 1.35rem;
+  border-left: 3px solid var(--p-gold);
+  border-radius: 0 14px 14px 0;
+  background: linear-gradient(90deg, rgba(216, 181, 106, 0.13) 0%, rgba(248, 247, 242, 0.72) 100%);
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+}
+
+.prin-wing-quote svg {
+  width: 24px;
+  height: 24px;
+  color: var(--p-gold-deep);
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.prin-wing-quote p {
+  margin: 0;
+  font-family: 'Playfair Display', 'Times New Roman', serif;
+  font-style: italic;
+  font-size: clamp(1.04rem, 1.3vw, 1.18rem);
+  line-height: 1.5;
+  color: var(--p-navy);
+}
+
+/* ==========================================================================
+   5. CLOSING CAMPUS CTA BAND
+   ========================================================================== */
+.prin-cta-band {
+  position: relative;
+  padding: clamp(4rem, 6.5vw, 5.75rem) 0;
+  overflow: hidden;
+  background: var(--p-navy);
+}
+
+.prin-cta-band__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.88) brightness(0.62);
+}
+
+.prin-cta-band__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(16, 29, 53, 0.88) 0%, rgba(24, 63, 114, 0.68) 55%, rgba(16, 29, 53, 0.9) 100%);
+}
+
+.prin-cta-card {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: clamp(2.1rem, 4.2vw, 3.25rem) clamp(1.5rem, 3.8vw, 3rem);
+  border-radius: 24px;
+  border: 1px solid rgba(216, 181, 106, 0.46);
+  background: rgba(16, 29, 53, 0.66);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  text-align: center;
+  box-shadow: 0 26px 64px -18px rgba(8, 16, 31, 0.6);
+}
+
+.prin-cta-card__title {
+  font-family: 'Playfair Display', 'Times New Roman', serif;
+  font-size: clamp(1.72rem, 3vw, 2.45rem);
+  color: var(--p-white);
+  margin: 0 0 0.75rem;
+}
+
+.prin-cta-card__desc {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.84);
+  max-width: 54ch;
+  margin: 0 auto 1.75rem;
+}
+
+.prin-cta-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+/* ==========================================================================
+   6. RESPONSIVE BREAKPOINTS (320px to 1920px)
+   ========================================================================== */
+@media (min-width: 1600px) {
+  .prin-hero {
+    min-height: 700px;
+  }
+  .prin-hero__grid {
+    gap: 64px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .prin-hero__grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(300px, 360px);
+    padding-right: 0;
+  }
+
+  .prin-editorial-grid,
+  .prin-wing-showcase {
+    grid-template-columns: minmax(290px, 340px) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .prin-hero {
+    min-height: auto;
+    padding-top: calc(var(--nav-height) + 2.75rem);
+    padding-bottom: 3.75rem;
+  }
+
+  .prin-hero__grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .prin-hero__card-col {
+    justify-content: flex-start;
+  }
+
+  .prin-hero-card {
+    max-width: 400px;
+  }
+
+  .prin-editorial-grid,
+  .prin-wing-showcase {
+    grid-template-columns: 1fr;
+  }
+
+  .prin-profile-card {
+    position: static;
+    max-width: 400px;
+  }
+
+  .prin-wing-profile {
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .prin-hero {
+    padding-top: calc(var(--nav-height) + 2rem);
+    padding-bottom: 3.25rem;
+  }
+
+  .prin-hero__bg-img {
+    object-position: 72% 35%;
+  }
+
+  .prin-hero__scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(16, 29, 53, 0.86) 0%,
+      rgba(16, 29, 53, 0.72) 52%,
+      rgba(16, 29, 53, 0.9) 100%
+    );
+  }
+
+  .prin-glass-card,
+  .prin-hero-card,
+  .prin-profile-card,
+  .prin-wing-profile {
+    max-width: 100%;
+    padding: 22px;
+    border-radius: 18px;
+  }
+
+  .prin-glass-card:hover {
+    transform: none;
+  }
+
+  .prin-message-card {
+    padding: 22px 20px 22px 24px;
+    border-radius: 18px;
+  }
+
+  .prin-wing-letter {
+    padding: 22px;
+    border-radius: 18px;
+  }
+
+  .prin-hero__sunlight {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .prin-glass-card,
+  .prin-hero-card,
+  .prin-profile-card,
+  .prin-wing-profile {
+    padding: 18px;
+  }
+
+  .prin-hero__title {
+    font-size: clamp(2rem, 9.2vw, 2.55rem);
+  }
+
+  .prin-hero__actions .prin-cta-btn,
+  .prin-hero__actions .prin-cta-ghost,
+  .prin-cta-card__actions .prin-cta-btn,
+  .prin-cta-card__actions .prin-cta-ghost,
+  .prin-signature-row .prin-cta-btn {
+    width: 100%;
+  }
+
+  .prin-message-body p:first-of-type::first-letter {
+    font-size: 2.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prin-hero__sunlight,
+  .prin-gold-sweep.is-swept {
+    animation: none;
+  }
+  .prin-glass-card,
+  .prin-cta-btn,
+  .prin-cta-ghost {
+    transition: none;
+  }
+}

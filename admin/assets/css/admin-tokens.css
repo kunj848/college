@@ -1,0 +1,183 @@
+/* ==========================================================================
+   Nakum Admin Pro — Centralized SaaS Design Tokens (Light & Dark Modes)
+   Apple Liquid Glass + Windows 11 Fluent + Bento Grid + Luxury Minimalism
+   ========================================================================== */
+
+:root,
+html[data-adm-theme="light"] {
+  /* Core Light Palette */
+  --app-background: #EEF3F9;
+  --surface-primary: #FFFFFF;
+  --surface-secondary: #F6F8FC;
+  --surface-tertiary: #EBF1F8;
+  --sidebar-background: #101D35;
+  --sidebar-secondary: #172B49;
+
+  --primary-color: #2456A6;
+  --primary-hover: #19458B;
+  --accent-gold: #D8B56A;
+  --accent-gold-dark: #A67E2E;
+  --accent-gold-light: #F5E8C8;
+  --accent-blue: #4D8DFF;
+  --accent-teal: #14B8A6;
+  --accent-teal-dark: #0F766E;
+  --accent-purple: #8B7CF6;
+
+  --text-primary: #14213D;
+  --text-secondary: #52647A;
+  --text-muted: #64748B;
+  --border-color: #DCE5F0;
+  --border-subtle: rgba(20, 33, 61, 0.08);
+
+  --success-color: #16865D;
+  --success-bg: rgba(22, 134, 93, 0.1);
+  --warning-color: #B7791F;
+  --warning-bg: rgba(183, 121, 31, 0.12);
+  --danger-color: #DC3545;
+  --danger-bg: rgba(220, 53, 69, 0.1);
+  --info-bg: rgba(36, 86, 166, 0.1);
+
+  /* Liquid Glass Tokens (Light) */
+  --glass-bg: rgba(255, 255, 255, 0.76);
+  --glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-edge-shadow: rgba(23, 43, 77, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.86);
+
+  /* Fluent Elevation Levels 0–4 */
+  --elev-0: none;
+  --elev-1: 0 2px 8px rgba(20, 33, 61, 0.04), 0 8px 24px -10px rgba(20, 33, 61, 0.08);
+  --elev-2: 0 6px 18px -4px rgba(20, 33, 61, 0.08), 0 14px 32px -12px rgba(20, 33, 61, 0.12);
+  --elev-3: 0 12px 30px -6px rgba(20, 33, 61, 0.12), 0 24px 48px -18px rgba(20, 33, 61, 0.16);
+  --elev-4: 0 24px 64px -16px rgba(8, 15, 30, 0.28);
+
+  /* Spacing Scale (4px–48px) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+
+  /* Border Radius Scale */
+  --rad-control: 10px;
+  --rad-input: 12px;
+  --rad-btn: 12px;
+  --rad-card-sm: 16px;
+  --rad-card-lg: 20px;
+  --rad-modal: 24px;
+  --rad-shell: 24px;
+
+  /* Shell Geometry */
+  --adm-sb-width: 248px;
+  --adm-sb-collapsed: 76px;
+  --adm-topbar-h: 68px;
+  --adm-outer-gap: 16px;
+  --adm-card-gap: 20px;
+
+  /* Typography */
+  --font-ui: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Manrope', 'Inter', 'Segoe UI', sans-serif;
+  --font-gujarati: 'Noto Sans Gujarati', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Legacy Alias Map so existing modules inherit seamlessly */
+  --adm-navy: #101D35;
+  --adm-royal: var(--primary-color);
+  --adm-blue: var(--accent-blue);
+  --adm-gold: var(--accent-gold);
+  --adm-gold-dark: var(--accent-gold-dark);
+  --adm-ivory: var(--app-background);
+  --adm-white: var(--surface-primary);
+  --adm-surface: var(--surface-primary);
+  --adm-surface-subtle: var(--surface-secondary);
+  --adm-text: var(--text-primary);
+  --adm-text-muted: var(--text-muted);
+  --adm-muted: var(--text-muted);
+  --adm-border: var(--border-color);
+  --adm-glass: var(--glass-bg);
+  --adm-shadow: var(--elev-1);
+  --neu-bg: var(--app-background);
+  --neu-surface: var(--surface-primary);
+  --neu-inset-bg: var(--surface-secondary);
+  --neu-edge: var(--border-color);
+  --neu-shadow-raised-sm: 0 2px 6px rgba(20, 33, 61, 0.06);
+  --neu-shadow-raised: var(--elev-2);
+  --neu-shadow-inset: inset 0 1px 2px rgba(20, 33, 61, 0.05);
+  --neu-shadow-pressed: inset 0 2px 4px rgba(20, 33, 61, 0.08);
+}
+
+html[data-adm-theme="dark"] {
+  --app-background: #080F1E;
+  --surface-primary: #111C30;
+  --surface-secondary: #17243A;
+  --surface-tertiary: #1D2D47;
+  --sidebar-background: #0A1426;
+  --sidebar-secondary: #13233C;
+
+  --primary-color: #639CFF;
+  --primary-hover: #7FADFF;
+  --accent-gold: #E7C77F;
+  --accent-gold-dark: #D8B56A;
+  --accent-gold-light: #F5E8C8;
+  --accent-blue: #639CFF;
+  --accent-teal: #2DD4BF;
+  --accent-teal-dark: #5EEAD4;
+  --accent-purple: #A79BFF;
+
+  --text-primary: #F1F5F9;
+  --text-secondary: #BBC8DA;
+  --text-muted: #94A3B8;
+  --border-color: #293950;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+
+  --success-color: #34D399;
+  --success-bg: rgba(52, 211, 153, 0.14);
+  --warning-color: #FBBF24;
+  --warning-bg: rgba(251, 191, 36, 0.14);
+  --danger-color: #F87171;
+  --danger-bg: rgba(248, 113, 113, 0.15);
+  --info-bg: rgba(99, 156, 255, 0.16);
+
+  /* Liquid Glass Tokens (Dark) */
+  --glass-bg: rgba(17, 28, 48, 0.78);
+  --glass-bg-strong: rgba(17, 28, 48, 0.92);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-edge-shadow: rgba(0, 0, 0, 0.36);
+  --glass-highlight: rgba(255, 255, 255, 0.1);
+
+  /* Fluent Elevation Levels 0–4 (Dark) */
+  --elev-1: 0 2px 10px rgba(0, 0, 0, 0.25), 0 10px 26px -12px rgba(0, 0, 0, 0.42);
+  --elev-2: 0 8px 22px -6px rgba(0, 0, 0, 0.36), 0 16px 36px -14px rgba(0, 0, 0, 0.48);
+  --elev-3: 0 16px 38px -10px rgba(0, 0, 0, 0.48), 0 28px 56px -18px rgba(0, 0, 0, 0.56);
+  --elev-4: 0 28px 72px -18px rgba(0, 0, 0, 0.68);
+
+  /* Legacy Alias Map (Dark) */
+  --adm-surface: var(--surface-primary);
+  --adm-surface-subtle: var(--surface-secondary);
+  --adm-text: var(--text-primary);
+  --adm-text-muted: var(--text-muted);
+  --adm-muted: var(--text-muted);
+  --adm-border: var(--border-color);
+  --adm-glass: var(--glass-bg);
+  --neu-bg: var(--app-background);
+  --neu-surface: var(--surface-primary);
+  --neu-inset-bg: var(--surface-secondary);
+  --neu-edge: var(--border-color);
+  --neu-shadow-raised-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --neu-shadow-raised: var(--elev-2);
+  --neu-shadow-inset: inset 0 1px 2px rgba(0, 0, 0, 0.28);
+  --neu-shadow-pressed: inset 0 2px 5px rgba(0, 0, 0, 0.42);
+}
+
+/* Smooth Theme Crossfade without flashes */
+html,
+body.adm-shell-body,
+body.adm-shell-body .adm-card,
+body.adm-shell-body .adm-topbar,
+body.adm-shell-body .adm-sidebar {
+  transition: background-color 260ms ease, color 220ms ease, border-color 240ms ease;
+}

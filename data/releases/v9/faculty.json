@@ -1,0 +1,94 @@
+{
+    "total": 1,
+    "records": [
+        {
+            "id": "fac_20261229234937_ec957d333c",
+            "faculty_code": "BCA-FAC-2026-001",
+            "department": "BCA",
+            "department_slug": "bca",
+            "department_label": "B.C.A. Department",
+            "display_name": "MS STUTI PATHAK",
+            "initials": "SP",
+            "designation": "Assistant Professor",
+            "employment_type": "Full Time",
+            "highest_qualification": "MCA",
+            "experience_label": "3",
+            "experience_breakdown": [],
+            "joining_date": "",
+            "official_email": "none@gmail.com",
+            "photo_url": "api/media.php?type=faculty&id=fac_20261229234937_ec957d333c&file=fac_20261229234937_19d40599b6afec0385b2.webp&v=31eed528",
+            "short_intro": "aashta lalani is an assistance professor",
+            "biography": "",
+            "teaching_philosophy": "",
+            "areas_of_interest": "",
+            "languages_known": "",
+            "is_featured": false,
+            "education": [
+                {
+                    "qualification_level": "Postgraduate",
+                    "degree_name": "MCA",
+                    "specialization": "AI",
+                    "university_name": "SPU",
+                    "college_name": "SPU",
+                    "passing_year": "2026",
+                    "additional_qualification": "DFS",
+                    "certification_name": "DFS WORKSHOP"
+                }
+            ],
+            "experience": [],
+            "bca_data": {
+                "programming_languages": [
+                    {
+                        "name": "C",
+                        "level": "Expert"
+                    },
+                    {
+                        "name": "C++",
+                        "level": "Expert"
+                    },
+                    {
+                        "name": "C#",
+                        "level": "Expert"
+                    }
+                ],
+                "web_development": [],
+                "database_technologies": [],
+                "mobile_development": [],
+                "domain_knowledge": [],
+                "tools_technologies": [],
+                "subjects_teaching": [
+                    "c programming"
+                ],
+                "semester_allocation": [
+                    "sem 1",
+                    "2",
+                    "4"
+                ],
+                "practical_subjects": [],
+                "industry_experience": "",
+                "certifications": [],
+                "projects_developed": "",
+                "student_project_guidance": "",
+                "research_areas": [],
+                "workshops": "",
+                "achievements": "",
+                "publications": "",
+                "links": {
+                    "github": "",
+                    "linkedin": "",
+                    "portfolio": ""
+                }
+            },
+            "nursing_data": [],
+            "primary_specialization": "",
+            "top_tags": [
+                "C",
+                "C++",
+                "C#"
+            ],
+            "photo_stored_filename": "fac_20261229234937_19d40599b6afec0385b2.webp",
+            "photo_relative_path": "uploads/faculty/fac_20261229234937_19d40599b6afec0385b2.webp",
+            "photo_hash": "31eed528"
+        }
+    ]
+}

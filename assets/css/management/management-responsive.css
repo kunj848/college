@@ -1,0 +1,131 @@
+/* ==========================================================================
+   N.D. NAKUM INSTITUTE OF NURSING & B.C.A. COLLEGE
+   Management & Trust Showcase — Responsive Rules (320px to 1920px)
+   Strictly scoped under .management-trust-showcase
+   ========================================================================== */
+
+@media (min-width: 1600px) {
+  .management-trust-showcase .mts-grid {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 1240px) {
+  .management-trust-showcase .mts-grid {
+    gap: 24px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr) minmax(0, 1fr);
+  }
+  .management-trust-showcase .mts-card-media {
+    min-height: 195px;
+  }
+}
+
+/* TABLET: Animated Trust Message on top; School & College side-by-side below */
+@media (max-width: 1120px) {
+  .management-trust-showcase .mts-connections {
+    display: none;
+  }
+
+  .management-trust-showcase .mts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+  }
+
+  .management-trust-showcase .mts-center-trust {
+    grid-column: 1 / -1;
+    order: -1;
+    max-width: 680px;
+    margin: 0 auto 8px;
+    padding: 18px 16px 26px;
+  }
+
+  .management-trust-showcase .mts-support-msg {
+    max-width: 52ch;
+  }
+
+  .management-trust-showcase .mts-inst-card {
+    max-width: none;
+  }
+}
+
+/* MOBILE: 1. Trust Message -> 2. Gyanmanjari School -> 3. N. D. Nakum College */
+@media (max-width: 768px) {
+  .management-trust-showcase {
+    padding: 58px 0 96px; /* extra bottom space clears floating Ask Nakum pill */
+  }
+
+  .management-trust-showcase .mts-container {
+    padding: 0 18px;
+  }
+
+  .management-trust-showcase .mts-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .management-trust-showcase .mts-center-trust {
+    order: 1;
+    padding: 10px 6px 14px;
+  }
+
+  .management-trust-showcase .mts-inst-card--school {
+    order: 2;
+  }
+
+  .management-trust-showcase .mts-inst-card--college {
+    order: 3;
+  }
+
+  .management-trust-showcase .mts-inst-card {
+    padding: 20px;
+    border-radius: 20px;
+    max-width: 100%;
+  }
+
+  .management-trust-showcase .mts-inst-card:hover {
+    transform: none;
+  }
+
+  .management-trust-showcase .mts-inst-card:hover .mts-card-media img {
+    transform: none;
+  }
+
+  .management-trust-showcase .mts-card-media {
+    min-height: 185px;
+    max-height: 240px;
+  }
+
+  .management-trust-showcase .mts-center-glow {
+    width: 240px;
+    height: 240px;
+  }
+
+  .management-trust-showcase .mts-map-btn,
+  .management-trust-showcase .mts-sec-link {
+    min-height: 46px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 430px) {
+  .management-trust-showcase .mts-inst-card {
+    padding: 18px;
+  }
+
+  .management-trust-showcase .mts-card-title {
+    font-size: 21px;
+  }
+
+  .management-trust-showcase .mts-trust-heading {
+    font-size: 32px;
+  }
+
+  .management-trust-showcase .mts-mgmt-name {
+    font-size: 24px;
+  }
+
+  .management-trust-showcase .mts-card-address {
+    padding: 12px;
+    font-size: 14px;
+  }
+}

@@ -4,8 +4,8 @@ require_once __DIR__ . '/includes/section-heading.php';
 
 $pageId = 'gallery';
 $pageNamespace = 'gallery';
-$pageTitle = 'Campus Gallery | N.D. Nakum Nursing & B.C.A. College';
-$pageDescription = 'Explore published campus activity photographs across Computing, Nursing Sciences, and college-wide events at N.D. Nakum College, Sihor.';
+$pageTitle = 'Activities | N.D. Nakum Nursing & B.C.A. College';
+$pageDescription = 'Browse published campus activity photographs across Computing, Nursing Sciences, and college-wide events at N.D. Nakum College, Sihor.';
 
 $publishedActivities = nd_get_published_activities(null, null, null);
 $galleryPhotos = [];
@@ -32,15 +32,14 @@ foreach ($publishedActivities as $act) {
 
 $breadcrumbs = [
     ['label' => 'Home', 'href' => 'index.php'],
-    ['label' => 'Activities', 'href' => 'events.php'],
-    ['label' => 'Campus Gallery']
+    ['label' => 'Activities']
 ];
 
 include __DIR__ . '/includes/header.php';
 ?>
 
 <!-- =========================================================
-     1. GALLERY HERO
+     1. COMPACT ACTIVITIES HERO
      ========================================================= -->
 <section class="page-hero">
   <div class="hero-atmosphere-orb hero-atmosphere-orb--gold" aria-hidden="true"></div>
@@ -49,30 +48,30 @@ include __DIR__ . '/includes/header.php';
   <div class="container">
     <div class="activity-hero-stagger">
       <?php include __DIR__ . '/includes/breadcrumb.php'; ?>
-      <div class="eyebrow">Visual Activity Archive</div>
-      <h1 class="page-hero__title">Campus Moments &amp; Student Activity Photographs</h1>
+      <div class="eyebrow">Activities</div>
+      <h1 class="page-hero__title">Campus Activity Photographs</h1>
       <p class="page-hero__lead">
-        Browse verified photographs uploaded by the college across B.C.A. workshops, Nursing practical initiatives, and annual campus celebrations.
+        Explore published photographs from B.C.A. workshops, Nursing practical initiatives, and college-wide events at N.D. Nakum College.
       </p>
     </div>
   </div>
 </section>
 
 <!-- =========================================================
-     2. DYNAMIC GLIGHTBOX GALLERY GRID
+     2. ACTIVITY IMAGES ONLY (GLIGHTBOX PHOTO GRID)
      ========================================================= -->
-<section class="section">
+<section class="section" <?= nd_live_section_attrs('activities') ?>>
   <div class="container">
     <?php render_section_heading(
       'Activity Gallery',
-      'Published Event &amp; Activity Photographs',
-      'Click any photograph to open high-resolution inspection via GLightbox or filter moments by academic department.'
+      'Published Activity Images',
+      'Filter photographs by department or click any image to view it fullscreen.'
     ); ?>
 
     <?php if (empty($galleryPhotos)): ?>
       <?php nd_render_maintenance_state('activity', 'Activity Photo Gallery'); ?>
     <?php else: ?>
-      <div class="activity-filter-bar" role="tablist" aria-label="Filter gallery images by department">
+      <div class="activity-filter-bar" role="tablist" aria-label="Filter activity images by department">
         <button type="button" class="activity-filter-btn is-active" data-filter-target="all" data-filter-scope="gallery" aria-pressed="true">All Photos</button>
         <button type="button" class="activity-filter-btn" data-filter-target="bca" data-filter-scope="gallery" aria-pressed="false">B.C.A.</button>
         <button type="button" class="activity-filter-btn" data-filter-target="nursing" data-filter-scope="gallery" aria-pressed="false">Nursing</button>
@@ -87,42 +86,28 @@ include __DIR__ . '/includes/header.php';
               class="activity-gallery-card__media media-frame glightbox"
               data-type="image"
               data-gallery="nd-campus-gallery"
-              data-title="<?= esc($item['title']) ?> — <?= esc($item['caption']) ?>"
+              data-title="<?= esc($item['title']) ?><?= $item['caption'] !== '' ? ' — ' . esc($item['caption']) : '' ?>"
+              style="aspect-ratio:4/3;display:block;overflow:hidden;"
             >
-              <img src="<?= esc($item['url']) ?>" alt="<?= esc($item['title']) ?>" loading="lazy">
+              <img src="<?= esc($item['url']) ?>" alt="<?= esc($item['title']) ?>" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
               <span class="activity-gallery-card__zoom" aria-hidden="true">View Fullscreen</span>
             </a>
             <div class="activity-gallery-card__body">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
                 <span class="placeholder-tag"><?= esc($item['dept']) ?></span>
-                <span style="font-size:0.78rem;color:var(--text-muted);"><?= esc($item['date']) ?></span>
+                <?php if ($item['date'] !== ''): ?>
+                  <span style="font-size:0.78rem;color:var(--text-muted);"><?= esc($item['date']) ?></span>
+                <?php endif; ?>
               </div>
-              <h3 style="font-size:1.15rem;margin-top:0.55rem;margin-bottom:0.35rem;"><?= esc($item['title']) ?></h3>
-              <p style="font-size:0.88rem;color:var(--text-secondary);"><?= esc($item['caption']) ?></p>
+              <h3 style="font-size:1.12rem;margin-top:0.5rem;margin-bottom:0.25rem;"><?= esc($item['title']) ?></h3>
+              <?php if ($item['caption'] !== ''): ?>
+                <p style="font-size:0.86rem;color:var(--text-secondary);margin:0;"><?= esc($item['caption']) ?></p>
+              <?php endif; ?>
             </div>
           </article>
         <?php endforeach; ?>
       </div>
     <?php endif; ?>
-  </div>
-</section>
-
-<!-- =========================================================
-     3. CAMPUS VISIT INVITATION
-     ========================================================= -->
-<section class="section section--navy">
-  <div class="container">
-    <div style="text-align:center;max-width:720px;margin-inline:auto;">
-      <div class="eyebrow" style="justify-content:center;">Visit Sihor Campus</div>
-      <h2 class="section-head__title" style="color:#FFFFFF;margin-bottom:0.85rem;">Schedule an In-Person Campus &amp; Department Visit</h2>
-      <p style="color:rgba(255,255,255,0.8);margin-bottom:1.75rem;">
-        Prospective students and parents are welcome at Nesda Road, Sihor to inspect laboratories, interact with faculty, and confirm admission requirements.
-      </p>
-      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.9rem;">
-        <a href="<?= esc(page_url('index.php#admissions-inquiry')) ?>" class="btn btn--gold" data-magnetic>Submit Admission Inquiry</a>
-        <a href="tel:+<?= esc(ADMISSION_WA_RECEIVER_INTL) ?>" class="btn btn--outline-gold" data-no-barba>Call <?= esc(ADMISSION_WA_RECEIVER_DISPLAY) ?></a>
-      </div>
-    </div>
   </div>
 </section>
 

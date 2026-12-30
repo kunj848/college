@@ -36,6 +36,46 @@ foreach ($nursingDocs as $d) {
 $allSessionsFilter = nd_all_filter_academic_years();
 
 include __DIR__ . '/includes/header.php';
+?>
+
+<!-- Clean Nursing Header -->
+<section class="adm-min-hero">
+  <div class="adm-min-hero__info">
+    <h2 class="adm-min-hero__title"><?= $editDoc ? 'Edit Nursing Syllabus' : 'Nursing Syllabus Management' ?></h2>
+    <p class="adm-min-hero__sub">Manage ANM, GNM, P.B.B.Sc., B.Sc., and M.Sc. Nursing curriculum documents (GNC &amp; MKBU).</p>
+  </div>
+  <div class="adm-min-hero__actions">
+    <a href="#nd-intelligent-syllabus-form" class="adm-btn adm-btn--primary adm-btn--sm">
+      <?= nd_admin_svg_icon('plus') ?><span>Upload Syllabus</span>
+    </a>
+    <a href="<?= esc(page_url('nursing.php')) ?>" target="_blank" rel="noopener noreferrer" class="adm-btn adm-btn--ghost adm-btn--sm">
+      View Website &nearr;
+    </a>
+  </div>
+</section>
+
+<!-- 5 Medical-Teal Programme Bento Cards (Dynamic Counts) -->
+<section class="adm-nursing-prog-grid" aria-label="Nursing Programmes">
+  <?php foreach ($catalog as $cSlug => $cMeta):
+    $cCount = count(array_filter($nursingDocs, static fn(array $d): bool => strtolower((string) ($d['course_id'] ?? $d['course'] ?? '')) === strtolower((string) $cSlug)));
+  ?>
+    <article class="adm-nursing-prog-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+        <span class="adm-badge <?= (($cMeta['authority_type'] ?? '') === 'Nursing Council') ? 'adm-badge--council' : 'adm-badge--university' ?>">
+          <?= esc((string) ($cMeta['authority_short'] ?? 'GNC')) ?>
+        </span>
+        <span class="adm-badge"><?= $cCount ?> PDF<?= $cCount === 1 ? '' : 's' ?></span>
+      </div>
+      <h3><?= esc((string) ($cMeta['label'] ?? $cSlug)) ?></h3>
+      <p><?= esc((string) ($cMeta['duration_label'] ?? ($cMeta['duration'] ?? ''))) ?> &middot; <?= esc((string) ($cMeta['academic_structure'] ?? 'Year-wise')) ?></p>
+      <div style="margin-top:auto;padding-top:6px;">
+        <button type="button" class="adm-btn adm-btn--ghost adm-btn--xs" data-select-nursing-course="<?= esc((string) $cSlug) ?>" style="width:100%;">Select &amp; Upload</button>
+      </div>
+    </article>
+  <?php endforeach; ?>
+</section>
+
+<?php
 include __DIR__ . '/includes/syllabus-form.php';
 ?>
 

@@ -1,0 +1,712 @@
+/* ==========================================================================
+   N.D. NAKUM INSTITUTE OF NURSING & B.C.A. COLLEGE
+   Management & Trust Showcase — Premium Scoped Stylesheet
+   Strictly scoped under .management-trust-showcase
+   ========================================================================== */
+
+.management-trust-showcase {
+  --mts-navy: #101D35;
+  --mts-royal: #183F72;
+  --mts-blue: #2867A5;
+  --mts-gold: #D8B56A;
+  --mts-gold-dark: #896522;
+  --mts-gold-soft: #F1D99D;
+  --mts-ivory: #F8F7F2;
+  --mts-white: #FFFFFF;
+  --mts-ink: #172337;
+  --mts-muted: #52647A;
+  --mts-border: rgba(216, 181, 106, 0.44);
+  --mts-border-hi: rgba(216, 181, 106, 0.86);
+
+  position: relative;
+  padding: clamp(70px, 7vw, 100px) 0;
+  background-color: var(--mts-ivory);
+  color: var(--mts-ink);
+  overflow-x: clip;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+@keyframes mtsGoldSweepOnce {
+  0% { background-position: 125% 0; }
+  100% { background-position: -35% 0; }
+}
+
+@keyframes mtsTravelPulse {
+  0% { offset-distance: 0%; opacity: 0; }
+  15% { opacity: 0.95; }
+  85% { opacity: 0.95; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+/* Warm Ivory Atmospheric Background */
+.management-trust-showcase .mts-bg-pattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(ellipse 46% 52% at 50% 48%, rgba(216, 181, 106, 0.16) 0%, rgba(241, 217, 157, 0.06) 42%, transparent 74%),
+    radial-gradient(ellipse 38% 42% at 10% 18%, rgba(24, 63, 114, 0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 38% 42% at 90% 82%, rgba(40, 103, 165, 0.06) 0%, transparent 70%),
+    linear-gradient(to right, rgba(16, 29, 53, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 29, 53, 0.028) 1px, transparent 1px);
+  background-size: auto, auto, auto, 56px 56px, 56px 56px;
+}
+
+.management-trust-showcase .mts-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 3vw, 40px);
+}
+
+.management-trust-showcase .mts-grid-wrap {
+  position: relative;
+}
+
+/* Lightweight Connecting SVG Layer (Behind Content) */
+.management-trust-showcase .mts-connections {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.management-trust-showcase .mts-conn-path {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.82;
+}
+
+.management-trust-showcase .mts-conn-node {
+  filter: drop-shadow(0 0 6px rgba(216, 181, 106, 0.65));
+}
+
+.management-trust-showcase .mts-conn-pulse {
+  fill: #F1D99D;
+  filter: drop-shadow(0 0 8px rgba(216, 181, 106, 0.95));
+  opacity: 0;
+}
+
+.management-trust-showcase .mts-conn-pulse--left {
+  offset-path: path('M292 210 C362 152, 422 268, 502 210');
+}
+
+.management-trust-showcase .mts-conn-pulse--right {
+  offset-path: path('M698 210 C778 268, 838 152, 908 210');
+}
+
+.management-trust-showcase.is-connected .mts-conn-pulse {
+  animation: mtsTravelPulse 3.6s ease-in-out infinite;
+}
+
+.management-trust-showcase.is-connected .mts-conn-pulse--right {
+  animation-delay: 0.6s;
+}
+
+/* 3-Column Balanced Desktop Grid (34% | 32% | 34%) */
+.management-trust-showcase .mts-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: clamp(28px, 3vw, 40px);
+  align-items: stretch;
+}
+
+/* ==========================================================================
+   INSTITUTION CARDS (Left School + Right College — Equal Height & Proportions)
+   ========================================================================== */
+.management-trust-showcase .mts-inst-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  max-width: 440px;
+  width: 100%;
+  margin-inline: auto;
+  border-radius: 22px;
+  padding: clamp(24px, 2vw, 28px);
+  background: linear-gradient(168deg, rgba(255, 255, 255, 0.98) 0%, rgba(252, 250, 245, 0.94) 100%);
+  border: 1px solid var(--mts-border);
+  box-shadow: 0 18px 46px -18px rgba(16, 29, 53, 0.14), 0 2px 8px rgba(16, 29, 53, 0.04);
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s ease;
+  transform-style: preserve-3d;
+}
+
+.management-trust-showcase .mts-inst-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  border-color: var(--mts-border-hi);
+  box-shadow: 0 28px 60px -16px rgba(16, 29, 53, 0.22), 0 0 0 1px rgba(241, 217, 157, 0.38);
+}
+
+/* Media Frame (16:10, 210–265px height) */
+.management-trust-showcase .mts-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 210px;
+  max-height: 265px;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid rgba(216, 181, 106, 0.36);
+  background: #ECEAE2;
+  margin-bottom: 1.25rem;
+  flex-shrink: 0;
+}
+
+.management-trust-showcase .mts-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.management-trust-showcase .mts-inst-card:hover .mts-card-media img {
+  transform: scale(1.045);
+}
+
+/* Dignified Neutral Placeholder (Used Only Until Verified School Photo Is Added) */
+.management-trust-showcase .mts-photo-placeholder {
+  width: 100%;
+  height: 100%;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.55rem;
+  background:
+    radial-gradient(ellipse 75% 75% at 50% 42%, rgba(216, 181, 106, 0.14), transparent 72%),
+    linear-gradient(155deg, #F4F2EC 0%, #E7E3D8 100%);
+  color: var(--mts-navy);
+}
+
+.management-trust-showcase .mts-photo-placeholder__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(137, 101, 34, 0.32);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--mts-gold-dark);
+}
+
+.management-trust-showcase .mts-photo-placeholder__title {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--mts-navy);
+  margin: 0;
+}
+
+.management-trust-showcase .mts-photo-placeholder__note {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.76rem;
+  color: var(--mts-muted);
+  margin: 0;
+  max-width: 28ch;
+  line-height: 1.4;
+}
+
+/* Card Body & Flex Alignment */
+.management-trust-showcase .mts-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.management-trust-showcase .mts-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.management-trust-showcase .mts-badge-cat {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(16, 29, 53, 0.06);
+  border: 1px solid rgba(216, 181, 106, 0.48);
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mts-royal);
+}
+
+.management-trust-showcase .mts-badge-loc {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(216, 181, 106, 0.14);
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--mts-gold-dark);
+}
+
+.management-trust-showcase .mts-card-title-wrap {
+  overflow: hidden;
+  margin-bottom: 0.35rem;
+}
+
+.management-trust-showcase .mts-card-title {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: clamp(22px, 1.75vw, 27px);
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  color: var(--mts-navy);
+  margin: 0;
+}
+
+.management-trust-showcase .mts-card-gujarati {
+  font-family: 'Noto Sans Gujarati', 'Inter', sans-serif;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--mts-gold-dark);
+  margin: 0.28rem 0 0;
+  line-height: 1.45;
+}
+
+.management-trust-showcase .mts-course-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  margin: 0.65rem 0 0.2rem;
+}
+
+.management-trust-showcase .mts-course-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.6rem;
+  border-radius: 6px;
+  background: rgba(24, 63, 114, 0.07);
+  border: 1px solid rgba(24, 63, 114, 0.14);
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--mts-royal);
+}
+
+.management-trust-showcase .mts-course-chip--wing {
+  background: rgba(16, 29, 53, 0.92);
+  border-color: rgba(216, 181, 106, 0.45);
+  color: var(--mts-gold-soft);
+}
+
+.management-trust-showcase .mts-card-desc {
+  font-size: clamp(15px, 1.02vw, 17px);
+  line-height: 1.65;
+  color: var(--mts-muted);
+  margin: 0.75rem 0 1.1rem;
+}
+
+.management-trust-showcase .mts-card-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 12px;
+  background: rgba(248, 247, 242, 0.9);
+  border: 1px solid rgba(16, 29, 53, 0.07);
+  font-size: clamp(14px, 0.95vw, 15.5px);
+  line-height: 1.55;
+  color: var(--mts-ink);
+  margin-bottom: 1.25rem;
+}
+
+.management-trust-showcase .mts-pin-icon {
+  width: 19px;
+  height: 19px;
+  color: var(--mts-gold-dark);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.management-trust-showcase .mts-contact-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.42rem;
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--mts-royal);
+  text-decoration: none;
+}
+
+.management-trust-showcase .mts-contact-line:hover {
+  color: var(--mts-gold-dark);
+}
+
+/* Bottom-Aligned Action Footer */
+.management-trust-showcase .mts-card-footer {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  padding-top: 0.25rem;
+}
+
+.management-trust-showcase .mts-map-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  flex: 1 1 auto;
+  min-height: 46px;
+  padding: 0.72rem 1.25rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #101D35 0%, #183F72 100%);
+  border: 1px solid rgba(216, 181, 106, 0.52);
+  color: var(--mts-white);
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 22px -8px rgba(16, 29, 53, 0.36);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.28s ease,
+              border-color 0.28s ease,
+              color 0.28s ease;
+}
+
+.management-trust-showcase .mts-map-btn svg {
+  color: var(--mts-gold-soft);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+}
+
+.management-trust-showcase .mts-map-btn:hover,
+.management-trust-showcase .mts-map-btn:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--mts-gold-soft);
+  color: var(--mts-gold-soft);
+  box-shadow: 0 14px 28px -8px rgba(16, 29, 53, 0.45), 0 0 0 3px rgba(216, 181, 106, 0.22);
+}
+
+.management-trust-showcase .mts-map-btn:hover svg {
+  transform: translate(3px, -3px);
+}
+
+.management-trust-showcase .mts-sec-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 46px;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 181, 106, 0.5);
+  background: rgba(216, 181, 106, 0.08);
+  color: var(--mts-navy);
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.management-trust-showcase .mts-sec-link:hover,
+.management-trust-showcase .mts-sec-link:focus-visible {
+  background: rgba(216, 181, 106, 0.22);
+  border-color: var(--mts-gold-dark);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   CENTER OPEN-SPACE ANIMATED TRUST MESSAGE (NO CARD / NO BORDER / NO BOX)
+   ========================================================================== */
+.management-trust-showcase .mts-center-trust {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(24px, 3vw, 40px) clamp(10px, 1.8vw, 24px);
+  min-width: 0;
+}
+
+.management-trust-showcase .mts-center-glow {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(216, 181, 106, 0.2) 0%, rgba(241, 217, 157, 0.05) 50%, transparent 74%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.management-trust-showcase .mts-center-trust > *:not(.mts-center-glow) {
+  position: relative;
+  z-index: 1;
+}
+
+.management-trust-showcase .mts-trust-icon {
+  width: 66px;
+  height: 66px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 0%, rgba(241, 217, 157, 0.28) 100%);
+  border: 1px solid rgba(216, 181, 106, 0.56);
+  color: var(--mts-gold-dark);
+  box-shadow: 0 12px 26px -10px rgba(137, 101, 34, 0.35);
+  margin-bottom: 1.2rem;
+}
+
+.management-trust-showcase .mts-legacy-label {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mts-gold-dark);
+  margin: 0 0 0.85rem;
+}
+
+.management-trust-showcase .mts-gold-divider {
+  width: 88px;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent 0%, var(--mts-gold) 50%, transparent 100%);
+  transform-origin: center center;
+  margin-bottom: 1.25rem;
+}
+
+.management-trust-showcase .mts-trust-heading {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: clamp(32px, 3.2vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--mts-navy);
+  margin: 0 0 0.65rem;
+}
+
+.management-trust-showcase .mts-mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.management-trust-showcase .mts-mask-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* One-time subtle golden light sweep across Trust heading */
+.management-trust-showcase .mts-gold-sweep {
+  background: linear-gradient(
+    112deg,
+    #896522 0%,
+    #B68934 32%,
+    #F1D99D 48%,
+    #FFFFFF 52%,
+    #D8B56A 64%,
+    #896522 100%
+  );
+  background-size: 240% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.management-trust-showcase .mts-gold-sweep.is-swept {
+  animation: mtsGoldSweepOnce 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
+.management-trust-showcase .mts-trust-sub {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--mts-royal);
+  margin: 0 0 1.45rem;
+}
+
+.management-trust-showcase .mts-mgmt-block {
+  margin-bottom: 1.5rem;
+}
+
+.management-trust-showcase .mts-mgmt-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--mts-muted);
+  margin: 0 0 0.28rem;
+}
+
+.management-trust-showcase .mts-mgmt-name {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.26em;
+  position: relative;
+  font-family: 'Playfair Display', 'Times New Roman', serif;
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--mts-navy);
+  margin: 0;
+  padding-bottom: 0.45rem;
+}
+
+.management-trust-showcase .mts-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.management-trust-showcase .mts-mgmt-underline {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 0;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, var(--mts-gold-dark), var(--mts-gold), var(--mts-gold-dark), transparent);
+  transform-origin: center center;
+}
+
+.management-trust-showcase .mts-tagline {
+  display: grid;
+  gap: 0.16rem;
+  margin: 0 0 1.25rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(18px, 1.4vw, 22px);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.38;
+  color: var(--mts-royal);
+}
+
+.management-trust-showcase .mts-tagline-line {
+  display: block;
+}
+
+.management-trust-showcase .mts-support-msg {
+  font-size: clamp(14.5px, 0.96vw, 15.5px);
+  line-height: 1.72;
+  color: var(--mts-muted);
+  max-width: 34ch;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .management-trust-showcase .mts-inst-card,
+  .management-trust-showcase .mts-card-media img,
+  .management-trust-showcase .mts-map-btn,
+  .management-trust-showcase .mts-map-btn svg,
+  .management-trust-showcase .mts-sec-link {
+    transition: none;
+  }
+  .management-trust-showcase .mts-gold-sweep.is-swept,
+  .management-trust-showcase.is-connected .mts-conn-pulse {
+    animation: none;
+  }
+  .management-trust-showcase .mts-conn-pulse {
+    display: none;
+  }
+}
+
+/* Official School Logo Showcase (Exact 16:10 Card Media Proportion) */
+.management-trust-showcase .mts-logo-showcase {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background:
+    radial-gradient(ellipse 68% 68% at 50% 50%, rgba(241, 217, 157, 0.24) 0%, rgba(24, 63, 114, 0.14) 55%, rgba(16, 29, 53, 0.04) 100%),
+    linear-gradient(145deg, #101D35 0%, #183F72 55%, #101D35 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.management-trust-showcase .mts-logo-showcase::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(216, 181, 106, 0.34);
+  pointer-events: none;
+}
+
+.management-trust-showcase .mts-logo-medallion {
+  position: relative;
+  z-index: 1;
+  width: clamp(138px, 12vw, 174px);
+  height: clamp(138px, 12vw, 174px);
+  border-radius: 50%;
+  background: #FFFFFF;
+  padding: 6px;
+  display: grid;
+  place-items: center;
+  border: 2.5px solid rgba(216, 181, 106, 0.78);
+  box-shadow: 0 14px 32px -8px rgba(8, 16, 31, 0.55), 0 0 0 6px rgba(216, 181, 106, 0.16);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
+}
+
+.management-trust-showcase .mts-logo-medallion img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  display: block;
+}
+
+.management-trust-showcase .mts-inst-card:hover .mts-logo-medallion {
+  transform: scale(1.045);
+  box-shadow: 0 18px 38px -8px rgba(8, 16, 31, 0.62), 0 0 0 8px rgba(241, 217, 157, 0.24);
+}
+
+.management-trust-showcase .mts-logo-corner-crest {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  padding: 3px;
+  border: 1.5px solid rgba(216, 181, 106, 0.72);
+  box-shadow: 0 8px 20px rgba(8, 16, 31, 0.38);
+  overflow: hidden;
+  z-index: 2;
+}
+
+.management-trust-showcase .mts-logo-corner-crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}

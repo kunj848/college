@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="mts-svg-gold-l" x1="280" y1="210" x2="540" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D8B56A" stop-opacity="0.25"/>
+      <stop offset="55%" stop-color="#D8B56A" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#F1D99D" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="mts-svg-gold-r" x1="660" y1="210" x2="920" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1D99D" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#D8B56A" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#D8B56A" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <path d="M292 210 C362 152, 422 268, 502 210" stroke="url(#mts-svg-gold-l)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M698 210 C778 268, 838 152, 908 210" stroke="url(#mts-svg-gold-r)" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="292" cy="210" r="4" fill="#D8B56A"/>
+  <circle cx="502" cy="210" r="4.5" fill="#F1D99D"/>
+  <circle cx="698" cy="210" r="4.5" fill="#F1D99D"/>
+  <circle cx="908" cy="210" r="4" fill="#D8B56A"/>
+</svg>

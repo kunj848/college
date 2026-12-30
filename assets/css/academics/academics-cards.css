@@ -1,0 +1,352 @@
+/* ==========================================================================
+   Academics Wing — Interactive Glassmorphism Department Cards
+   BCA (Blue/Cyan Tech) & Nursing (Teal/Gold Healthcare)
+   Strictly scoped under .academic-experience
+   ========================================================================== */
+
+@keyframes acadEcgDraw {
+  0% { stroke-dashoffset: 320; opacity: 0.4; }
+  45% { stroke-dashoffset: 0; opacity: 1; }
+  85% { stroke-dashoffset: 0; opacity: 0.9; }
+  100% { stroke-dashoffset: -320; opacity: 0.4; }
+}
+
+@keyframes acadSymbolFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes acadHelixPulse {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(4deg) scale(1.03); }
+}
+
+.academic-experience .acad-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 2.8vw, 32px);
+  align-items: stretch;
+}
+
+/* Outer wrapper receives GSAP ScrollTrigger entrance (zero conflict with tilt/hover) */
+.academic-experience .acad-card-slot {
+  display: flex;
+  min-width: 0;
+}
+
+/* Inner glassmorphism card shell */
+.academic-experience .acad-dept-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  border-radius: 24px;
+  padding: clamp(28px, 2.6vw, 36px);
+  overflow: hidden;
+  /* Opaque fallback for browsers without backdrop-filter */
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(216, 181, 106, 0.38);
+  box-shadow: 0 20px 50px rgba(8, 20, 38, 0.18);
+  color: var(--acad-ink);
+  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.32s ease;
+  transform-style: preserve-3d;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .academic-experience .acad-dept-card {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(16px) saturate(135%);
+    -webkit-backdrop-filter: blur(16px) saturate(135%);
+  }
+}
+
+.academic-experience .acad-dept-card:hover,
+.academic-experience .acad-dept-card:focus-within {
+  transform: translateY(-6px) scale(1.012);
+  border-color: rgba(216, 181, 106, 0.78);
+}
+
+.academic-experience .acad-dept-card--bca:hover,
+.academic-experience .acad-dept-card--bca:focus-within {
+  box-shadow: 0 26px 60px rgba(8, 20, 38, 0.24), 0 0 0 1px rgba(86, 199, 232, 0.42), 0 0 36px -8px rgba(86, 199, 232, 0.28);
+}
+
+.academic-experience .acad-dept-card--nursing:hover,
+.academic-experience .acad-dept-card--nursing:focus-within {
+  box-shadow: 0 26px 60px rgba(8, 20, 38, 0.24), 0 0 0 1px rgba(54, 181, 160, 0.42), 0 0 36px -8px rgba(54, 181, 160, 0.28);
+}
+
+/* Subtle illustrative department image wash behind top right of card */
+.academic-experience .acad-card-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.09;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.5s ease, transform 0.8s ease;
+}
+
+.academic-experience .acad-dept-card:hover .acad-card-bg-img {
+  opacity: 0.14;
+  transform: scale(1.04);
+}
+
+/* Light reflection sheen */
+.academic-experience .acad-card-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, transparent 45%, rgba(216, 181, 106, 0.08) 100%);
+}
+
+/* Decorative Vector Graphic Layer (BCA Tech / Nursing Healthcare) */
+.academic-experience .acad-card-art {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 160px;
+  height: 92px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.55;
+  transition: opacity 0.4s ease, transform 0.45s ease;
+}
+
+.academic-experience .acad-dept-card:hover .acad-card-art,
+.academic-experience .acad-dept-card:focus-within .acad-card-art {
+  opacity: 0.92;
+  transform: translateY(-3px);
+}
+
+.academic-experience .acad-art-symbol {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 13px;
+  fill: #2867A5;
+  animation: acadSymbolFloat 4.2s ease-in-out infinite;
+}
+
+.academic-experience .acad-art-symbol--b {
+  animation-delay: 0.9s;
+  fill: #0E7490;
+}
+
+.academic-experience .acad-ecg-line {
+  stroke: #14968A;
+  stroke-dasharray: 320;
+  stroke-dashoffset: 0;
+  animation: acadEcgDraw 4.2s ease-in-out infinite;
+}
+
+.academic-experience .acad-steth-outline {
+  opacity: 0.3;
+  transition: opacity 0.4s ease;
+}
+
+.academic-experience .acad-dept-card--nursing:hover .acad-steth-outline {
+  opacity: 0.92;
+}
+
+.academic-experience .acad-dna-mini {
+  transform-origin: center;
+  animation: acadHelixPulse 5s ease-in-out infinite;
+}
+
+/* Pause card micro-animations when section motion is paused */
+.academic-experience.is-motion-paused .acad-art-symbol,
+.academic-experience.is-motion-paused .acad-ecg-line,
+.academic-experience.is-motion-paused .acad-dna-mini {
+  animation-play-state: paused;
+}
+
+/* Foreground Card Body */
+.academic-experience .acad-card-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 1.05rem;
+}
+
+.academic-experience .acad-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.academic-experience .acad-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.academic-experience .acad-dept-card:hover .acad-card-icon {
+  transform: scale(1.07);
+}
+
+.academic-experience .acad-dept-card--bca .acad-card-icon {
+  background: linear-gradient(145deg, rgba(40, 103, 165, 0.16), rgba(86, 199, 232, 0.24));
+  border: 1px solid rgba(40, 103, 165, 0.32);
+  color: #183F72;
+}
+
+.academic-experience .acad-dept-card--nursing .acad-card-icon {
+  background: linear-gradient(145deg, rgba(20, 150, 138, 0.16), rgba(54, 181, 160, 0.24));
+  border: 1px solid rgba(20, 150, 138, 0.34);
+  color: #0F766E;
+}
+
+.academic-experience .acad-wing-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.78rem;
+  border-radius: 999px;
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid rgba(216, 181, 106, 0.55);
+  background: rgba(248, 247, 242, 0.92);
+  color: #101D35;
+}
+
+.academic-experience .acad-dept-title-wrap {
+  overflow: hidden;
+}
+
+.academic-experience .acad-dept-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.42rem, 2vw, 1.82rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #101D35;
+  margin: 0;
+}
+
+.academic-experience .acad-dept-summary {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(0.92rem, 1vw, 0.98rem);
+  line-height: 1.66;
+  color: #475569;
+  margin: 0;
+}
+
+/* Confirmed Course Badges */
+.academic-experience .acad-course-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.academic-experience .acad-course-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.26rem 0.68rem;
+  border-radius: 999px;
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.73rem;
+  font-weight: 700;
+}
+
+.academic-experience .acad-dept-card--bca .acad-course-badge {
+  background: rgba(40, 103, 165, 0.09);
+  border: 1px solid rgba(40, 103, 165, 0.22);
+  color: #183F72;
+}
+
+.academic-experience .acad-dept-card--nursing .acad-course-badge {
+  background: rgba(20, 150, 138, 0.09);
+  border: 1px solid rgba(20, 150, 138, 0.24);
+  color: #0F766E;
+}
+
+/* Preserved Dynamic Specifications Box */
+.academic-experience .acad-specs-box {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  background: rgba(248, 247, 242, 0.85);
+  border: 1px solid rgba(16, 29, 53, 0.08);
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: #475569;
+}
+
+.academic-experience .acad-specs-box strong {
+  color: #101D35;
+}
+
+/* Bottom-Aligned Action Footer */
+.academic-experience .acad-card-footer {
+  margin-top: auto;
+  padding-top: 0.45rem;
+}
+
+.academic-experience .acad-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.58rem;
+  min-height: 46px;
+  padding: 0.72rem 1.45rem;
+  border-radius: 999px;
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-decoration: none;
+  color: #FFFFFF;
+  border: 1px solid rgba(216, 181, 106, 0.45);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, background-color 0.28s ease;
+}
+
+.academic-experience .acad-dept-card--bca .acad-explore-btn {
+  background: linear-gradient(135deg, #101D35 0%, #2867A5 100%);
+  box-shadow: 0 10px 24px -8px rgba(40, 103, 165, 0.45);
+}
+
+.academic-experience .acad-dept-card--nursing .acad-explore-btn {
+  background: linear-gradient(135deg, #101D35 0%, #14968A 100%);
+  box-shadow: 0 10px 24px -8px rgba(20, 150, 138, 0.45);
+}
+
+.academic-experience .acad-explore-btn svg {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #F2D99C;
+}
+
+.academic-experience .acad-explore-btn:hover,
+.academic-experience .acad-explore-btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -8px rgba(8, 20, 38, 0.52), 0 0 0 3px rgba(216, 181, 106, 0.24);
+}
+
+.academic-experience .acad-explore-btn:hover svg {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .academic-experience .acad-art-symbol,
+  .academic-experience .acad-ecg-line,
+  .academic-experience .acad-dna-mini {
+    animation: none;
+  }
+  .academic-experience .acad-dept-card,
+  .academic-experience .acad-explore-btn {
+    transition: none;
+  }
+}

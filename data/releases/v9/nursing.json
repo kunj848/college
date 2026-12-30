@@ -1,0 +1,46 @@
+{
+    "department": "Nursing",
+    "total_documents": 0,
+    "courses": {
+        "anm": {
+            "course_id": "anm",
+            "label": "ANM",
+            "authority_short": "GNC",
+            "duration": "2 Years",
+            "count": 0,
+            "documents": []
+        },
+        "gnm": {
+            "course_id": "gnm",
+            "label": "GNM",
+            "authority_short": "GNC",
+            "duration": "3 Years",
+            "count": 0,
+            "documents": []
+        },
+        "pb-bsc-nursing": {
+            "course_id": "pb-bsc-nursing",
+            "label": "P.B.B.Sc. Nursing",
+            "authority_short": "MKBU",
+            "duration": "2 Years",
+            "count": 0,
+            "documents": []
+        },
+        "bsc-nursing": {
+            "course_id": "bsc-nursing",
+            "label": "B.Sc. Nursing",
+            "authority_short": "MKBU",
+            "duration": "4 Years",
+            "count": 0,
+            "documents": []
+        },
+        "msc-nursing": {
+            "course_id": "msc-nursing",
+            "label": "M.Sc. Nursing",
+            "authority_short": "MKBU",
+            "duration": "2 Years",
+            "count": 0,
+            "documents": []
+        }
+    }
+}

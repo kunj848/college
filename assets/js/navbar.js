@@ -60,6 +60,7 @@
     const bar = document.getElementById('announcement-bar');
     const closeBtn = document.getElementById('announcement-close');
     if (!bar || !closeBtn) {
+      document.documentElement.style.setProperty('--announcement-offset', '0px');
       document.body.classList.add('announcement-closed');
       return;
     }

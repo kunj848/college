@@ -1,0 +1,9 @@
+{
+    "version": 11,
+    "repository_file": "repository-v11.json",
+    "updated_at": "2026-12-30T10:07:07+01:00",
+    "department": "BCA",
+    "total_documents": 3,
+    "content_hash": "2b41c4b5292e3193",
+    "poll_interval": 30
+}

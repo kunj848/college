@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /data/releases/
+Disallow: /storage/
+Disallow: /sync/
+Disallow: /admin/
 
-Sitemap: https://www.ndnakumcollege.example/sitemap.xml
+Sitemap: https://ndnakuminstitute.ct.ws/sitemap.xml

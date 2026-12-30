@@ -8,6 +8,8 @@ declare(strict_types=1);
  */
 
 require_once dirname(__DIR__) . '/includes/auth.php';
+require_once dirname(__DIR__, 2) . '/includes/repository-functions.php';
+require_once dirname(__DIR__, 2) . '/sync/sync-service.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
     nd_admin_json_exit(405, ['ok' => false, 'message' => 'Method not allowed.']);
@@ -584,7 +586,27 @@ if ($action === 'save_syllabus' || $action === 'save_bca' || $action === 'save_n
         'department' => $department,
         'status' => $status,
     ]);
-    nd_syl_respond(true, $msg, $returnTo, $isAjax, 200);
+    $syncExtra = [];
+    if ($department === 'BCA') {
+        $syncOp = (($res['mode'] ?? '') === 'updated')
+            ? ($uploadedMeta !== null ? 'REPLACE' : 'UPDATE')
+            : ($uploadedMeta !== null ? 'UPLOAD' : 'CREATE');
+        $syncInfo = nd_sync_on_module_change('bca', $syncOp, $editId, $title !== '' ? $title : ($courseMeta['display_name'] . ' — ' . $periodLabel));
+        if (!empty($syncInfo['message'])) {
+            $msg .= ' ' . $syncInfo['message'];
+        }
+        $syncExtra['sync'] = $syncInfo;
+    } elseif ($department === 'Nursing') {
+        $syncOp = (($res['mode'] ?? '') === 'updated')
+            ? ($uploadedMeta !== null ? 'REPLACE' : 'UPDATE')
+            : ($uploadedMeta !== null ? 'UPLOAD' : 'CREATE');
+        $syncInfo = nd_sync_on_module_change('nursing', $syncOp, $editId, $title !== '' ? $title : ($courseMeta['display_name'] . ' — ' . $periodLabel));
+        if (!empty($syncInfo['message'])) {
+            $msg .= ' ' . $syncInfo['message'];
+        }
+        $syncExtra['sync'] = $syncInfo;
+    }
+    nd_syl_respond(true, $msg, $returnTo, $isAjax, 200, $syncExtra);
 }
 
 if ($action === 'toggle_publish') {
@@ -615,7 +637,21 @@ if ($action === 'toggle_publish') {
     }
     nd_audit_log('syllabus_status_changed', 'syllabus', $id, ['status' => $newStatus]);
     $msg = $newStatus === 'published' ? 'Syllabus published successfully.' : 'Syllabus unpublished (hidden from public view).';
-    nd_syl_respond(true, $msg, $returnTo, $isAjax, 200);
+    $syncExtra = [];
+    if ($targetRec !== null && ($targetRec['department'] ?? '') === 'BCA') {
+        $syncInfo = nd_sync_on_module_change('bca', $newStatus === 'published' ? 'PUBLISH' : 'UNPUBLISH', $id, (string) ($targetRec['syllabus_title'] ?? $id));
+        if (!empty($syncInfo['message'])) {
+            $msg .= ' ' . $syncInfo['message'];
+        }
+        $syncExtra['sync'] = $syncInfo;
+    } elseif ($targetRec !== null && ($targetRec['department'] ?? '') === 'Nursing') {
+        $syncInfo = nd_sync_on_module_change('nursing', $newStatus === 'published' ? 'PUBLISH' : 'UNPUBLISH', $id, (string) ($targetRec['syllabus_title'] ?? $id));
+        if (!empty($syncInfo['message'])) {
+            $msg .= ' ' . $syncInfo['message'];
+        }
+        $syncExtra['sync'] = $syncInfo;
+    }
+    nd_syl_respond(true, $msg, $returnTo, $isAjax, 200, $syncExtra);
 }
 
 if ($action === 'delete') {
@@ -667,7 +703,22 @@ if ($action === 'delete') {
         nd_upload_delete_relative($removedFile);
     }
     nd_audit_log('syllabus_deleted', 'syllabus', $id, ['status' => 'deleted']);
-    nd_syl_respond(true, 'Syllabus deleted permanently.', $returnTo, $isAjax, 200);
+    $msg = 'Syllabus deleted permanently.';
+    $syncExtra = [];
+    if ($targetRec !== null && ($targetRec['department'] ?? '') === 'BCA') {
+        $syncInfo = nd_sync_on_module_change('bca', 'DELETE', $id, (string) ($targetRec['syllabus_title'] ?? $id));
+        if (!empty($syncInfo['message'])) {
+            $msg .= ' ' . $syncInfo['message'];
+        }
+        $syncExtra['sync'] = $syncInfo;
+    } elseif ($targetRec !== null && ($targetRec['department'] ?? '') === 'Nursing') {
+        $syncInfo = nd_sync_on_module_change('nursing', 'DELETE', $id, (string) ($targetRec['syllabus_title'] ?? $id));
+        if (!empty($syncInfo['message'])) {
+            $msg .= ' ' . $syncInfo['message'];
+        }
+        $syncExtra['sync'] = $syncInfo;
+    }
+    nd_syl_respond(true, $msg, $returnTo, $isAjax, 200, $syncExtra);
 }
 
 nd_syl_respond(false, 'Unsupported syllabus operation.', $returnTo, $isAjax, 400);

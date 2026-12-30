@@ -45,16 +45,26 @@ jobs:
       - name: Run Project Integrity, JSON, URL Hygiene, InfinityFree 10MB & JS Checks
         run: bash scripts/check-project.sh
 
+      - name: Run Realtime Worker Unit Tests
+        run: |
+          if [ -f "realtime/tests/realtime.test.mjs" ]; then
+            node --test realtime/tests/realtime.test.mjs
+          else
+            echo "No realtime tests present; skipping."
+          fi
+
       - name: Audit Tracked Files For Secrets Or Runtime Data
         run: |
-          if [ -f ".env" ]; then
-            echo "ERROR: .env must never be committed." >&2
+          if [ -f ".env" ] || [ -f ".env.sync" ]; then
+            echo "ERROR: .env / .env.sync must never be committed." >&2
             exit 1
           fi
-          BAD_TRACKED=$(git ls-files | grep -E '^(storage/.*\.json|backups/|\.env$|\.env\.(local|production)|.*\.key$|.*\.pem$|.*\.sql(\.gz)?$)' || true)
-          if [ -n "$BAD_TRACKED" ]; then
-            echo "ERROR: Sensitive or runtime files tracked in Git:" >&2
+          BAD_TRACKED=$(git ls-files | grep -E '^(storage/.*\.json|backups/|\.env$|\.env\.(local|production|sync)|.*\.key$|.*\.pem$|.*\.log$)' || true)
+          BAD_SQL=$(git ls-files | grep -E '\.sql(\.gz)?$' | grep -v '^database/migrations/' || true)
+          if [ -n "$BAD_TRACKED" ] || [ -n "$BAD_SQL" ]; then
+            echo "ERROR: Sensitive, dump, or runtime files tracked in Git:" >&2
             echo "$BAD_TRACKED" >&2
+            echo "$BAD_SQL" >&2
             exit 1
           fi
           echo "Secret and runtime data audit clean."
@@ -62,24 +72,43 @@ jobs:
       - name: Build Allowlisted InfinityFree Deployment Package
         run: |
           python3 - <<'PY'
-          import os, pathlib, zipfile
+          import os, pathlib, re, zipfile
           root = pathlib.Path('.').resolve()
           out = root / 'ND-Nakum-Server-Deployment-Package.zip'
-          exclude_top = {'.git', '.github', 'backups', 'desktop-app', 'ai-service', 'tests', 'Release', 'node_modules', 'uploads', 'storage', 'docs', 'scripts', 'tools', 'deployment'}
+          exclude_top = {
+              '.git', '.github', 'admin', 'sync', 'realtime', 'database',
+              'backups', 'desktop-app', 'ai-service', 'tests', 'Release',
+              'node_modules', 'storage', 'docs', 'scripts', 'tools', 'deployment'
+          }
           exclude_rel = {
               '.env',
+              '.env.sync',
+              '.env.example',
+              '.env.sync.example',
               'assets/images/campus/Collage Building Elivation Photo_page-0001.jpg.jpeg',
               'assets/BCA    Major1   Office automation    sem - 1     2023-24.pdf',
           }
           max_bytes = 10 * 1024 * 1024
+          bad_patterns = [
+              (re.compile(r'https?://(?:localhost|127\.0\.0\.1)(?::\d+)?', re.I), 'localhost URL'),
+              (re.compile(r'[CD]:[/\\]xampp[/\\]htdocs', re.I), 'Windows XAMPP path'),
+              (re.compile(r'ndnakumcollege\.rf\.gd', re.I), 'old rf.gd domain'),
+          ]
+          scan_errors = []
           with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
               for item in sorted(root.iterdir()):
                   if item.name in exclude_top:
                       continue
                   if item.is_file():
                       rel = item.relative_to(root).as_posix()
-                      if rel in exclude_rel or item.stat().st_size > max_bytes:
+                      if rel in exclude_rel or item.name.startswith('.env') or item.stat().st_size > max_bytes:
                           continue
+                      if rel.endswith(('.php', '.js', '.css', '.json', '.xml', '.txt', '.htaccess')):
+                          txt = item.read_text(encoding='utf-8', errors='ignore')
+                          for rx, label in bad_patterns:
+                              m = rx.search(txt)
+                              if m:
+                                  scan_errors.append(f'{label} ({m.group(0)}) in {rel}')
                       zf.write(item, rel)
                   elif item.is_dir():
                       for dp, dns, fns in os.walk(item):
@@ -87,18 +116,26 @@ jobs:
                           for fn in sorted(fns):
                               fp = pathlib.Path(dp) / fn
                               rel = fp.relative_to(root).as_posix()
-                              if rel in exclude_rel:
+                              if rel in exclude_rel or fn.startswith('.env'):
                                   continue
                               if fp.stat().st_size > max_bytes:
                                   raise SystemExit(f'File exceeds InfinityFree 10 MB limit: {rel}')
+                              if rel.endswith(('.php', '.js', '.css', '.json', '.xml', '.txt', '.htaccess')):
+                                  txt = fp.read_text(encoding='utf-8', errors='ignore')
+                                  for rx, label in bad_patterns:
+                                      m = rx.search(txt)
+                                      if m:
+                                          scan_errors.append(f'{label} ({m.group(0)}) in {rel}')
                               zf.write(fp, rel)
               for guard in ['storage/.htaccess', 'storage/index.php', 'storage/logs/.htaccess', 'storage/logs/index.php', 'uploads/.htaccess', 'uploads/index.php']:
                   gp = root / guard
                   if gp.is_file():
                       zf.write(gp, guard)
+          if scan_errors:
+              raise SystemExit('Security/URL scan failed:\n' + '\n'.join(scan_errors))
           with zipfile.ZipFile(out, 'r') as zf:
               assert zf.testzip() is None
-              print(f'Verified InfinityFree package: {len(zf.namelist())} entries, {out.stat().st_size / (1024*1024):.2f} MB')
+              print(f'Verified InfinityFree public package: {len(zf.namelist())} entries, {out.stat().st_size / (1024*1024):.2f} MB')
           PY
 
       - name: Upload Verified Website Package Artifact

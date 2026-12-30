@@ -117,6 +117,7 @@
     initPage(ns, container || document);
 
     if (global.NDBarba) global.NDBarba.init();
+    if (global.NDLiveSync) global.NDLiveSync.init();
     hideLoader();
   });
 })(window);

@@ -250,6 +250,7 @@
   global.NDSharedAnim = {
     init: initSharedAnimations,
     cleanup: cleanup,
+    initSyllabusTabs: initSyllabusTabs,
     splitChars: splitHeadingChars,
     isReducedMotion: isReducedMotion
   };

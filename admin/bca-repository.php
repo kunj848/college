@@ -2,6 +2,8 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/includes/auth.php';
+require_once dirname(__DIR__) . '/sync/sync-service.php';
+
 $adminAuth = nd_require_admin();
 nd_require_permission('view_department', 'BCA', false, 'dashboard.php');
 
@@ -11,10 +13,13 @@ $adminBreadcrumbs = [
     ['label' => 'BCA', 'href' => nd_admin_url('bca-syllabus.php')],
     ['label' => 'Repository'],
 ];
+$adminExtraCss = ['assets/css/admin-sync.css'];
 
 $semMap = nd_bca_semesters();
 $bcaDocs = array_map(static fn(array $r): array => nd_enrich_syllabus_record($r), nd_syllabus_records('BCA', false));
 $bcaSessionsFilter = nd_all_filter_academic_years();
+$syncSummary = nd_sync_get_status_summary();
+$canManageBca = nd_admin_can('manage_syllabus', 'BCA');
 
 include __DIR__ . '/includes/header.php';
 ?>
@@ -28,6 +33,90 @@ include __DIR__ . '/includes/header.php';
     <a href="<?= esc(nd_admin_url('bca-syllabus.php')) ?>" class="adm-btn adm-btn--gold adm-btn--sm">
       <?= nd_admin_svg_icon('plus') ?><span>Upload BCA Syllabus</span>
     </a>
+  </div>
+</section>
+
+<!-- Production Auto-Sync Status Panel -->
+<section
+  class="adm-sync-panel"
+  data-sync-panel
+  data-sync-endpoint="<?= esc(nd_admin_url('sync-status.php')) ?>"
+  data-csrf="<?= esc(nd_admin_csrf_token()) ?>"
+  aria-label="Production Synchronization Status"
+>
+  <div class="adm-sync-panel__head">
+    <div>
+      <div class="adm-sync-panel__title-wrap">
+        <h3 class="adm-sync-panel__title">Production Sync Status</h3>
+        <span class="adm-sync-pill adm-sync-pill--<?= esc((string) $syncSummary['color']) ?>" data-sync-pill>
+          <span class="adm-sync-pill__dot" aria-hidden="true"></span>
+          <span data-sync-pill-label><?= esc((string) $syncSummary['label']) ?></span>
+        </span>
+      </div>
+      <p class="adm-sync-panel__sub" data-sync-field="publishing_status"><?= esc((string) $syncSummary['publishing_status']) ?></p>
+    </div>
+    <div style="font-size:0.78rem;color:var(--text-secondary);">
+      Auto-Sync: <strong data-sync-field="enabled_text"><?= $syncSummary['enabled'] ? 'Enabled' : 'Disabled' ?></strong>
+      &bull; Mode: <strong><?= esc(strtoupper((string) $syncSummary['mode'])) ?></strong>
+    </div>
+  </div>
+
+  <div class="adm-sync-progress" data-sync-progress hidden aria-hidden="true">
+    <div class="adm-sync-progress__bar"></div>
+  </div>
+
+  <div class="adm-sync-grid">
+    <div class="adm-sync-stat">
+      <span class="adm-sync-stat__label">Last Successful Sync</span>
+      <span class="adm-sync-stat__val" data-sync-field="last_success_ist"><?= esc((string) $syncSummary['last_success_ist']) ?></span>
+    </div>
+    <div class="adm-sync-stat">
+      <span class="adm-sync-stat__label">Local Version</span>
+      <span class="adm-sync-stat__val" data-sync-field="local_version">v<?= (int) $syncSummary['local_version'] ?></span>
+    </div>
+    <div class="adm-sync-stat">
+      <span class="adm-sync-stat__label">Published Version</span>
+      <span class="adm-sync-stat__val" data-sync-field="published_version">v<?= (int) $syncSummary['published_version'] ?></span>
+    </div>
+    <div class="adm-sync-stat">
+      <span class="adm-sync-stat__label">Pending Changes</span>
+      <span class="adm-sync-stat__val" data-sync-field="pending_changes"><?= (int) ($syncSummary['pending_changes'] + $syncSummary['retrying_changes']) ?></span>
+    </div>
+    <div class="adm-sync-stat">
+      <span class="adm-sync-stat__label">Failed Changes</span>
+      <span class="adm-sync-stat__val" data-sync-field="failed_changes"><?= (int) $syncSummary['failed_changes'] ?></span>
+    </div>
+    <div class="adm-sync-stat">
+      <span class="adm-sync-stat__label">Network / Transfer</span>
+      <span class="adm-sync-stat__val" data-sync-field="network_status"><?= esc((string) $syncSummary['network_status']) ?></span>
+    </div>
+    <div class="adm-sync-stat">
+      <span class="adm-sync-stat__label">Latest Document</span>
+      <span class="adm-sync-stat__val" data-sync-field="last_uploaded_doc"><?= esc($syncSummary['last_uploaded_doc'] !== '' ? $syncSummary['last_uploaded_doc'] : '—') ?></span>
+    </div>
+    <div class="adm-sync-stat">
+      <span class="adm-sync-stat__label">Next Retry</span>
+      <span class="adm-sync-stat__val" data-sync-field="next_retry_ist"><?= esc((string) $syncSummary['next_retry_ist']) ?></span>
+    </div>
+  </div>
+
+  <p class="adm-sync-error" data-sync-error-box <?= $syncSummary['last_error'] !== '' ? '' : 'hidden' ?>>
+    <?php if ($syncSummary['last_error'] !== ''): ?>
+      Last Error: <?= esc((string) $syncSummary['last_error']) ?>
+    <?php endif; ?>
+  </p>
+
+  <div class="adm-sync-actions">
+    <?php if ($canManageBca): ?>
+      <button type="button" class="adm-btn adm-btn--primary adm-btn--sm" data-sync-action="sync_now">Sync Now</button>
+      <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-sync-action="retry_failed">Retry Failed</button>
+      <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-sync-action="test_connection">Test Connection</button>
+    <?php endif; ?>
+    <a href="<?= esc(nd_admin_url('sync-dashboard.php')) ?>" class="adm-btn adm-btn--ghost adm-btn--sm">View Sync History</a>
+    <?php if ($canManageBca): ?>
+      <button type="button" class="adm-btn adm-btn--navy adm-btn--sm" data-sync-action="full_sync">Full Repository Sync</button>
+    <?php endif; ?>
+    <a href="<?= esc((string) $syncSummary['public_bca_url']) ?>" target="_blank" rel="noopener noreferrer" class="adm-btn adm-btn--gold adm-btn--sm">Open Live BCA Page &nearr;</a>
   </div>
 </section>
 
@@ -148,4 +237,5 @@ include __DIR__ . '/includes/header.php';
   <?php endif; ?>
 </section>
 
+<script src="<?= esc(nd_admin_url('assets/js/bca-sync-panel.js?v=' . @filemtime(__DIR__ . '/assets/js/bca-sync-panel.js'))) ?>" defer></script>
 <?php include __DIR__ . '/includes/footer.php'; ?>

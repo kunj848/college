@@ -26,15 +26,21 @@ storage/*.lock
 storage/*.bak
 storage/logs/*.log
 
-# Runtime Uploaded Syllabus PDFs & Activity Photos (Preserve directory guards & .gitkeep)
-uploads/syllabus/bca/*
-!uploads/syllabus/bca/.gitkeep
-uploads/syllabus/nursing/*
-!uploads/syllabus/nursing/.gitkeep
+# Local Auto-Sync Secrets (Published public snapshots are tracked for CI/CD)
+.env.sync
+!.env.sync.example
+
+# Runtime Uploaded Syllabus PDFs & Approved Public Photos (Preserve directory guards)
+# Note: Published syllabus PDFs under uploads/syllabus/{bca,nursing}/ and approved
+# faculty/principal photos are tracked so GitHub Actions CI/CD publishes them cleanly.
 uploads/activities/*
 !uploads/activities/.gitkeep
+!uploads/activities/.htaccess
+!uploads/activities/index.php
 
 # Local Tooling, Dependencies, IDE & OS Artifacts
+__pycache__/
+*.pyc
 node_modules/
 vendor/
 .idea/

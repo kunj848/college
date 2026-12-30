@@ -1,0 +1,54 @@
+{
+    "version": 11,
+    "published_at": "2026-12-30T09:07:07+00:00",
+    "release_dir": "releases/v11",
+    "content_hash": "6ab3e41cfc09b967",
+    "changed_modules": [
+        "bca"
+    ],
+    "modules": {
+        "home": {
+            "version": 2,
+            "hash": "7fd1c0e5ca3110c7",
+            "file": "releases/v11/home.json"
+        },
+        "bca": {
+            "version": 11,
+            "hash": "de4de434d5f47674",
+            "file": "releases/v11/bca.json"
+        },
+        "nursing": {
+            "version": 10,
+            "hash": "1b79301c723ac83d",
+            "file": "releases/v11/nursing.json"
+        },
+        "faculty": {
+            "version": 2,
+            "hash": "383ea0d691b3a3f6",
+            "file": "releases/v11/faculty.json"
+        },
+        "principal": {
+            "version": 2,
+            "hash": "d09b634e1fd98bbe",
+            "file": "releases/v11/principal.json"
+        },
+        "activities": {
+            "version": 2,
+            "hash": "b2efa9e06d1f1efb",
+            "file": "releases/v11/activities.json"
+        },
+        "notices": {
+            "version": 2,
+            "hash": "52552bdfb6873405",
+            "file": "releases/v11/notices.json"
+        },
+        "settings": {
+            "version": 2,
+            "hash": "c6e6da3b5b89f2ca",
+            "file": "releases/v11/settings.json"
+        }
+    },
+    "files_count": 6,
+    "websocket_url": "",
+    "poll_interval": 30
+}

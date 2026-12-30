@@ -1,0 +1,187 @@
+/* ==========================================================================
+   Academics Wing — 7-Layer Cinematic Background Architecture
+   Strictly scoped under .academics-page / .academic-experience
+   ========================================================================== */
+
+.academics-page {
+  overflow-x: clip;
+}
+
+.academic-experience {
+  --acad-midnight: #081426;
+  --acad-navy: #101D35;
+  --acad-royal: #183F72;
+  --acad-blue: #2867A5;
+  --acad-gold: #D8B56A;
+  --acad-gold-light: #F2D99C;
+  --acad-ivory: #F8F7F2;
+  --acad-cyan: #56C7E8;
+  --acad-teal: #36B5A0;
+  --acad-ink: #172337;
+
+  position: relative;
+  overflow: hidden;
+  padding: clamp(68px, 7.5vw, 108px) 0;
+  background-color: var(--acad-midnight);
+  color: #FFFFFF;
+  isolation: isolate;
+}
+
+@keyframes acadKenBurns {
+  0% { transform: scale(1.0) translate3d(0, 0, 0); }
+  50% { transform: scale(1.055) translate3d(-0.6%, -0.4%, 0); }
+  100% { transform: scale(1.0) translate3d(0, 0, 0); }
+}
+
+@keyframes acadGridShift {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 64px 64px, 64px 64px; }
+}
+
+@keyframes acadAmbientPulse {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 0.92; }
+}
+
+/* LAYER 01: Responsive Cinematic Dual-Wing Background Photograph */
+.academic-experience .academic-background {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  z-index: 1;
+  pointer-events: none;
+  display: block;
+  transition: transform 0.35s ease-out;
+  will-change: transform;
+}
+
+.academic-experience .academic-background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  animation: acadKenBurns 22s ease-in-out infinite;
+  will-change: transform;
+  filter: saturate(1.02) contrast(1.04);
+}
+
+/* LAYER 02: Balanced Navy & Champagne Gold Gradient Overlay */
+.academic-experience .academic-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 20, 38, 0.86) 0%,
+      rgba(16, 29, 53, 0.62) 45%,
+      rgba(8, 20, 38, 0.56) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(8, 20, 38, 0.78) 0%,
+      rgba(16, 29, 53, 0.28) 38%,
+      rgba(8, 20, 38, 0.72) 100%
+    );
+  transition: background 0.6s ease;
+}
+
+/* Dynamic department accent glow washes */
+.academic-experience .academic-wing-wash {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.25;
+  transition: opacity 0.65s ease, background 0.65s ease;
+  background:
+    radial-gradient(ellipse 46% 52% at 16% 68%, rgba(86, 199, 232, 0.16), transparent 68%),
+    radial-gradient(ellipse 46% 52% at 84% 68%, rgba(54, 181, 160, 0.16), transparent 68%);
+}
+
+.academic-experience[data-active-wing="bca"] .academic-wing-wash {
+  opacity: 0.85;
+  background: radial-gradient(ellipse 58% 62% at 62% 38%, rgba(86, 199, 232, 0.30), rgba(40, 103, 165, 0.12) 48%, transparent 74%);
+}
+
+.academic-experience[data-active-wing="nursing"] .academic-wing-wash {
+  opacity: 0.85;
+  background: radial-gradient(ellipse 58% 62% at 62% 38%, rgba(54, 181, 160, 0.30), rgba(20, 150, 138, 0.12) 48%, transparent 74%);
+}
+
+/* LAYER 03: Subtle Animated Academic Grid Pattern */
+.academic-experience .academic-grid-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.15;
+  background-image:
+    linear-gradient(to right, rgba(216, 181, 106, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 30%, transparent 100%);
+  animation: acadGridShift 28s linear infinite;
+}
+
+/* LAYER 04: Transparent Three.js WebGL Canvas */
+.academic-experience .academic-webgl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+  display: block;
+}
+
+/* LAYER 05/06: Soft Ambient Radial Lighting */
+.academic-experience .academic-ambient-light {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 40% 46% at 72% 28%, rgba(216, 181, 106, 0.24), transparent 68%),
+    radial-gradient(ellipse 35% 40% at 22% 18%, rgba(242, 217, 156, 0.12), transparent 72%);
+  animation: acadAmbientPulse 8s ease-in-out infinite;
+}
+
+.academic-experience[data-active-wing="bca"] .academic-ambient-light {
+  background: radial-gradient(ellipse 42% 48% at 72% 28%, rgba(86, 199, 232, 0.28), transparent 68%);
+}
+
+.academic-experience[data-active-wing="nursing"] .academic-ambient-light {
+  background: radial-gradient(ellipse 42% 48% at 72% 28%, rgba(54, 181, 160, 0.28), transparent 68%);
+}
+
+/* LAYER 07: Foreground Interactive Content */
+.academic-experience .academic-content {
+  position: relative;
+  z-index: 7;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 3vw, 40px);
+}
+
+/* Pause Motion Control & Reduced Motion */
+.academic-experience.is-motion-paused .academic-background img,
+.academic-experience.is-motion-paused .academic-grid-pattern,
+.academic-experience.is-motion-paused .academic-ambient-light,
+.academic-experience.is-motion-paused .acad-gold-sweep {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .academic-experience .academic-background img,
+  .academic-experience .academic-grid-pattern,
+  .academic-experience .academic-ambient-light,
+  .academic-experience .acad-gold-sweep {
+    animation: none;
+  }
+}

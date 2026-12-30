@@ -2,11 +2,15 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/includes/auth.php';
+require_once dirname(__DIR__) . '/sync/sync-service.php';
 $adminAuth = nd_require_admin();
 
 $adminPageId = 'dashboard';
 $adminTitle = 'Dashboard';
 $adminBreadcrumbs = [['label' => 'Dashboard']];
+$adminExtraCss = ['assets/css/admin-sync.css'];
+$liveSyncSummary = nd_sync_get_status_summary();
+$canManageLiveSync = nd_admin_can('manage_syllabus', 'BCA');
 
 $currentAcademicSession = nd_current_academic_session();
 $dynamicYearsList = nd_dynamic_academic_years();
@@ -22,6 +26,9 @@ if ($filterAy !== 'all' && !isset($dynamicYearsList[$filterAy])) {
 
 $allSyllabi = array_map(static fn(array $r): array => nd_enrich_syllabus_record($r), nd_syllabus_records());
 $allActivities = nd_activity_records();
+$facultyStats = function_exists('nd_faculty_stats') ? nd_faculty_stats() : ['total' => 0, 'bca' => 0, 'nursing' => 0, 'published' => 0, 'draft' => 0];
+$courseMasterCount = function_exists('nd_course_master') ? count(nd_course_master()) : 6;
+$nursingCourseCount = function_exists('nd_nursing_course_catalog') ? count(nd_nursing_course_catalog()) : 5;
 
 $filterMatchesDept = static function (array $rec, string $dept): bool {
     if ($dept === 'all') {
@@ -51,6 +58,8 @@ foreach ($filteredActivities as $act) {
 }
 
 $recentDocs = array_slice($filteredSyllabi, 0, 6);
+$auditStore = nd_storage_read_json('audit_logs.json');
+$recentAuditLogs = array_slice(is_array($auditStore['logs'] ?? null) ? $auditStore['logs'] : [], 0, 5);
 
 // Time-based greeting in Asia/Kolkata
 $kolkataTz = new DateTimeZone('Asia/Kolkata');
@@ -91,63 +100,145 @@ $dashActPayload = array_map(static function (array $a): array {
 include __DIR__ . '/includes/header.php';
 ?>
 
-<!-- 1. Clean Greeting Bar -->
+<!-- 1. Compact Greeting & Quick Launch Header -->
 <section class="adm-min-hero" aria-label="Greeting and quick actions">
   <div class="adm-min-hero__info">
     <h2 class="adm-min-hero__title"><?= esc($greetingWord) ?>, <?= esc($adminAuth['display_name'] ?? ($adminAuth['username'] ?? 'Admin')) ?></h2>
     <p class="adm-min-hero__sub">
-      <?= esc($todayLabel) ?> &middot; <?= esc($adminAuth['role'] ?? 'Super Administrator') ?> &middot; AY <?= esc($currentAcademicSession) ?>
+      <?= esc($todayLabel) ?> &middot; <?= esc($adminAuth['role'] ?? 'Super Administrator') ?> &middot; Academic Year <?= esc($currentAcademicSession) ?>
     </p>
   </div>
   <div class="adm-min-hero__actions">
     <a href="<?= esc(nd_admin_url('bca-syllabus.php')) ?>" class="adm-btn adm-btn--gold adm-btn--sm">
       <?= nd_admin_svg_icon('plus') ?><span>Upload BCA</span>
     </a>
-    <a href="<?= esc(nd_admin_url('nursing-syllabus.php')) ?>" class="adm-btn adm-btn--navy adm-btn--sm">
+    <a href="<?= esc(nd_admin_url('nursing-syllabus.php')) ?>" class="adm-btn adm-btn--primary adm-btn--sm">
       <?= nd_admin_svg_icon('plus') ?><span>Upload Nursing</span>
     </a>
-    <a href="<?= esc(nd_admin_url('activities.php')) ?>" class="adm-btn adm-btn--ghost adm-btn--sm">Activities</a>
+    <a href="<?= esc(nd_admin_url('faculty/create.php')) ?>" class="adm-btn adm-btn--ghost adm-btn--sm">Add Faculty</a>
   </div>
 </section>
 
-<!-- 2. Four Minimal Metric Cards -->
-<section class="adm-min-stats" aria-label="Summary metrics">
-  <a href="<?= esc(nd_admin_url('documents.php')) ?>" class="adm-min-stat">
-    <div class="adm-min-stat__top">
-      <span class="adm-min-stat__label">Published Syllabi</span>
-      <span class="adm-min-stat__icon is-gold" aria-hidden="true"><?= nd_admin_svg_icon('file') ?></span>
+<!-- 2. 12-Column Bento Grid Dashboard -->
+<section class="adm-bento-12" aria-label="Institution overview metrics">
+  <!-- Row 1: 4 Real-Data KPI Cards -->
+  <a href="<?= esc(nd_admin_url('documents.php')) ?>" class="adm-bento-kpi adm-span-3">
+    <div class="adm-bento-kpi__top">
+      <span class="adm-bento-kpi__label">Published Syllabi</span>
+      <span class="adm-bento-kpi__icon is-gold" aria-hidden="true"><?= nd_admin_svg_icon('file') ?></span>
     </div>
-    <strong class="adm-min-stat__val" id="dash-cnt-published" data-counter-target="<?= (int) $publishedCount ?>"><?= (int) $publishedCount ?></strong>
+    <strong class="adm-bento-kpi__val" id="dash-cnt-published" data-counter-target="<?= (int) $publishedCount ?>"><?= (int) $publishedCount ?></strong>
+    <span class="adm-bento-kpi__meta"><?= (int) $draftCount ?> draft pending</span>
   </a>
 
-  <a href="<?= esc(nd_admin_url('bca-repository.php')) ?>" class="adm-min-stat">
-    <div class="adm-min-stat__top">
-      <span class="adm-min-stat__label">BCA Syllabi</span>
-      <span class="adm-min-stat__icon is-blue" aria-hidden="true"><?= nd_admin_svg_icon('code') ?></span>
+  <a href="<?= esc(nd_admin_url('bca-syllabus.php')) ?>" class="adm-bento-kpi adm-span-3">
+    <div class="adm-bento-kpi__top">
+      <span class="adm-bento-kpi__label">BCA Syllabi</span>
+      <span class="adm-bento-kpi__icon is-blue" aria-hidden="true"><?= nd_admin_svg_icon('code') ?></span>
     </div>
-    <strong class="adm-min-stat__val" id="dash-cnt-bca" data-counter-target="<?= (int) $bcaSylCount ?>"><?= (int) $bcaSylCount ?></strong>
+    <strong class="adm-bento-kpi__val" id="dash-cnt-bca" data-counter-target="<?= (int) $bcaSylCount ?>"><?= (int) $bcaSylCount ?></strong>
+    <span class="adm-bento-kpi__meta">MKBU &middot; Semester 1–6</span>
   </a>
 
-  <a href="<?= esc(nd_admin_url('nursing-syllabus.php')) ?>" class="adm-min-stat">
-    <div class="adm-min-stat__top">
-      <span class="adm-min-stat__label">Nursing Syllabi</span>
-      <span class="adm-min-stat__icon is-green" aria-hidden="true"><?= nd_admin_svg_icon('heart') ?></span>
+  <a href="<?= esc(nd_admin_url('nursing-syllabus.php')) ?>" class="adm-bento-kpi adm-span-3">
+    <div class="adm-bento-kpi__top">
+      <span class="adm-bento-kpi__label">Nursing Syllabi</span>
+      <span class="adm-bento-kpi__icon is-teal" aria-hidden="true"><?= nd_admin_svg_icon('heart') ?></span>
     </div>
-    <strong class="adm-min-stat__val" id="dash-cnt-nursing" data-counter-target="<?= (int) $nursingSylCount ?>"><?= (int) $nursingSylCount ?></strong>
+    <strong class="adm-bento-kpi__val" id="dash-cnt-nursing" data-counter-target="<?= (int) $nursingSylCount ?>"><?= (int) $nursingSylCount ?></strong>
+    <span class="adm-bento-kpi__meta"><?= (int) $nursingCourseCount ?> Nursing programmes</span>
   </a>
 
-  <a href="<?= esc(nd_admin_url('activities.php')) ?>" class="adm-min-stat">
-    <div class="adm-min-stat__top">
-      <span class="adm-min-stat__label">Activity Photos</span>
-      <span class="adm-min-stat__icon is-slate" aria-hidden="true"><?= nd_admin_svg_icon('image') ?></span>
+  <a href="<?= esc(nd_admin_url('faculty/list.php')) ?>" class="adm-bento-kpi adm-span-3">
+    <div class="adm-bento-kpi__top">
+      <span class="adm-bento-kpi__label">Faculty &amp; Photos</span>
+      <span class="adm-bento-kpi__icon is-purple" aria-hidden="true"><?= nd_admin_svg_icon('cap') ?></span>
     </div>
-    <strong class="adm-min-stat__val" id="dash-cnt-photos" data-counter-target="<?= (int) $activityPhotoCount ?>"><?= (int) $activityPhotoCount ?></strong>
+    <strong class="adm-bento-kpi__val" id="dash-cnt-faculty" data-counter-target="<?= (int) ($facultyStats['total'] ?? 0) ?>"><?= (int) ($facultyStats['total'] ?? 0) ?></strong>
+    <span class="adm-bento-kpi__meta"><span id="dash-cnt-photos"><?= (int) $activityPhotoCount ?></span> activity photos</span>
   </a>
-</section>
 
-<!-- 3. Clean 2-Column Main Workspace (Recent Documents + Course Coverage) -->
-<section class="adm-min-dash-grid" aria-label="Recent documents and course coverage">
-  <article class="adm-card adm-min-panel">
+  <!-- Row 2: 8-Col Course Coverage Chart + 4-Col Quick Actions -->
+  <article class="adm-card adm-span-8">
+    <div class="adm-card__head">
+      <div>
+        <h2>Course Coverage</h2>
+        <p class="adm-min-sub">Real syllabus document count across all <?= (int) $courseMasterCount ?> active programmes</p>
+      </div>
+      <div class="adm-min-summary-row" style="margin:0;">
+        <span class="adm-badge adm-badge--published" id="dash-sum-pub"><?= (int) $publishedCount ?> Published</span>
+        <span class="adm-badge adm-badge--draft" id="dash-sum-draft"><?= (int) $draftCount ?> Draft</span>
+      </div>
+    </div>
+    <div class="adm-chart-box adm-min-chart-box" style="min-height:230px;">
+      <canvas id="chart-course-mix" aria-label="Syllabus count by course"></canvas>
+    </div>
+  </article>
+
+  <article class="adm-card adm-span-4">
+    <div class="adm-card__head">
+      <div>
+        <h2>Quick Actions</h2>
+        <p class="adm-min-sub">Frequent admin workflows</p>
+      </div>
+    </div>
+    <div class="adm-qa-grid">
+      <a href="<?= esc(nd_admin_url('bca-syllabus.php')) ?>" class="adm-qa-tile">
+        <?= nd_admin_svg_icon('code') ?>
+        <span>BCA Syllabus</span>
+        <small>Upload &amp; manage</small>
+      </a>
+      <a href="<?= esc(nd_admin_url('nursing-syllabus.php')) ?>" class="adm-qa-tile">
+        <?= nd_admin_svg_icon('heart') ?>
+        <span>Nursing Syllabus</span>
+        <small>5 programmes</small>
+      </a>
+      <a href="<?= esc(nd_admin_url('faculty/create.php')) ?>" class="adm-qa-tile">
+        <?= nd_admin_svg_icon('cap') ?>
+        <span>Add Faculty</span>
+        <small>BCA or Nursing</small>
+      </a>
+      <a href="<?= esc(nd_admin_url('principal-desk.php')) ?>" class="adm-qa-tile">
+        <?= nd_admin_svg_icon('principal') ?>
+        <span>Principal's Desk</span>
+        <small>Update message</small>
+      </a>
+    </div>
+  </article>
+
+  <!-- Row 3: 6-Col BCA Overview + 6-Col Nursing Overview -->
+  <article class="adm-card adm-dept-bento--bca adm-span-6">
+    <div class="adm-card__head">
+      <div>
+        <h2>B.C.A. Department</h2>
+        <p class="adm-min-sub">Maharaja Krishnakumarsinhji Bhavnagar University (MKBU)</p>
+      </div>
+      <a href="<?= esc(nd_admin_url('bca-syllabus.php')) ?>" class="adm-btn adm-btn--ghost adm-btn--xs">Open &rarr;</a>
+    </div>
+    <div class="adm-dept-metrics">
+      <div class="adm-dept-metric"><span>Semesters</span><strong>6</strong></div>
+      <div class="adm-dept-metric"><span>Syllabi</span><strong><?= (int) $bcaSylCount ?></strong></div>
+      <div class="adm-dept-metric"><span>Faculty</span><strong><?= (int) ($facultyStats['bca'] ?? 0) ?></strong></div>
+    </div>
+  </article>
+
+  <article class="adm-card adm-dept-bento--nursing adm-span-6">
+    <div class="adm-card__head">
+      <div>
+        <h2>Nursing Department</h2>
+        <p class="adm-min-sub">Gujarat Nursing Council (GNC) &amp; MKBU</p>
+      </div>
+      <a href="<?= esc(nd_admin_url('nursing-syllabus.php')) ?>" class="adm-btn adm-btn--ghost adm-btn--xs">Open &rarr;</a>
+    </div>
+    <div class="adm-dept-metrics">
+      <div class="adm-dept-metric"><span>Programmes</span><strong><?= (int) $nursingCourseCount ?></strong></div>
+      <div class="adm-dept-metric"><span>Syllabi</span><strong><?= (int) $nursingSylCount ?></strong></div>
+      <div class="adm-dept-metric"><span>Faculty</span><strong><?= (int) ($facultyStats['nursing'] ?? 0) ?></strong></div>
+    </div>
+  </article>
+
+  <!-- Row 4: 7-Col Recent Uploads + 5-Col Recent Activity -->
+  <article class="adm-card adm-span-7">
     <div class="adm-card__head">
       <div>
         <h2>Recent Syllabus Documents</h2>
@@ -160,15 +251,15 @@ include __DIR__ . '/includes/header.php';
       <?php if (empty($recentDocs)): ?>
         <div class="adm-empty">
           <p style="margin:0 0 0.85rem;">No syllabus documents uploaded for this filter yet.</p>
-          <a href="<?= esc(nd_admin_url('bca-syllabus.php')) ?>" class="adm-btn adm-btn--navy adm-btn--sm">Upload First Syllabus</a>
+          <a href="<?= esc(nd_admin_url('bca-syllabus.php')) ?>" class="adm-btn adm-btn--primary adm-btn--sm">Upload First Syllabus</a>
         </div>
       <?php else: ?>
         <div class="adm-table-wrap">
-          <table class="adm-table adm-min-table">
+          <table class="adm-table">
             <thead>
               <tr>
                 <th>Document</th>
-                <th>Department</th>
+                <th>Dept</th>
                 <th>Year</th>
                 <th>Status</th>
                 <th>Actions</th>
@@ -181,11 +272,11 @@ include __DIR__ . '/includes/header.php';
               ?>
                 <tr>
                   <td>
-                    <strong class="adm-min-doc-title"><?= esc($doc['syllabus_title'] ?? '') ?></strong>
-                    <small class="adm-min-doc-meta"><?= esc(($doc['course'] ?? '') . ' • ' . ($doc['period_label'] ?? '')) ?></small>
+                    <strong style="display:block;font-size:0.84rem;"><?= esc($doc['syllabus_title'] ?? '') ?></strong>
+                    <small style="color:var(--text-muted);"><?= esc(($doc['course'] ?? '') . ' · ' . ($doc['period_label'] ?? '')) ?></small>
                   </td>
                   <td><span class="adm-badge adm-badge--dept"><?= esc($doc['department'] ?? '') ?></span></td>
-                  <td><span class="adm-min-muted"><?= esc($doc['academic_year'] ?? '') ?></span></td>
+                  <td style="white-space:nowrap;font-size:0.8rem;color:var(--text-secondary);"><?= esc($doc['academic_year'] ?? '') ?></td>
                   <td>
                     <span class="adm-badge <?= ($doc['status'] ?? '') === 'published' ? 'adm-badge--published' : 'adm-badge--draft' ?>">
                       <?= esc(ucfirst((string) ($doc['status'] ?? 'draft'))) ?>
@@ -212,36 +303,100 @@ include __DIR__ . '/includes/header.php';
     </div>
   </article>
 
-  <article class="adm-card adm-min-panel">
+  <article class="adm-card adm-span-5">
     <div class="adm-card__head">
       <div>
-        <h2>Course Coverage</h2>
-        <p class="adm-min-sub">Syllabus count by program</p>
+        <h2>Recent Admin Activity</h2>
+        <p class="adm-min-sub">Live audit log &amp; session info</p>
       </div>
+      <a href="<?= esc(nd_admin_url('security.php')) ?>" class="adm-head-link">Audit Log &rarr;</a>
     </div>
-
-    <div class="adm-chart-box adm-min-chart-box">
-      <canvas id="chart-course-mix" aria-label="Syllabus count by course"></canvas>
+    <div class="adm-mini-log-list">
+      <?php if (empty($recentAuditLogs)): ?>
+        <div class="adm-empty" style="padding:1.25rem;">No recent administrative events recorded yet.</div>
+      <?php else: ?>
+        <?php foreach ($recentAuditLogs as $log): ?>
+          <div class="adm-mini-log">
+            <div>
+              <strong><?= esc(ucwords(str_replace('_', ' ', (string) ($log['action'] ?? 'Event')))) ?></strong>
+              <span><?= esc((string) ($log['username'] ?? $log['actor'] ?? 'system')) ?> &middot; <?= esc((string) ($log['module'] ?? 'admin')) ?></span>
+            </div>
+            <span><?= esc(nd_format_ist_timestamp((string) ($log['timestamp'] ?? ''))) ?></span>
+          </div>
+        <?php endforeach; ?>
+      <?php endif; ?>
     </div>
-
-    <div class="adm-min-summary-row">
-      <span class="adm-min-summary-pill">
-        <i class="adm-dot adm-dot--green"></i>
-        <span id="dash-sum-pub"><?= (int) $publishedCount ?> Published</span>
-      </span>
-      <span class="adm-min-summary-pill">
-        <i class="adm-dot adm-dot--amber"></i>
-        <span id="dash-sum-draft"><?= (int) $draftCount ?> Draft</span>
-      </span>
-    </div>
-
-    <?php if (nd_admin_can('view_reports')): ?>
-      <div class="adm-min-panel__foot">
-        <a href="<?= esc(nd_admin_url('reports.php')) ?>" class="adm-head-link">View Full Report &rarr;</a>
-      </div>
-    <?php endif; ?>
   </article>
 </section>
+
+<!-- 3. Live Website Synchronization Control Center -->
+<section
+  class="adm-sync-panel"
+  data-sync-panel
+  data-sync-endpoint="<?= esc(nd_admin_url('sync-status.php')) ?>"
+  data-csrf="<?= esc(nd_admin_csrf_token()) ?>"
+  aria-label="Live Website Synchronization"
+  style="margin-top:1.25rem;"
+>
+  <div class="adm-sync-panel__head">
+    <div>
+      <div class="adm-sync-panel__title-wrap">
+        <h2 class="adm-sync-panel__title">Live Website Sync &mdash; ndnakuminstitute.ct.ws</h2>
+        <span class="adm-sync-pill adm-sync-pill--<?= esc((string) $liveSyncSummary['color']) ?>" data-sync-pill>
+          <span class="adm-sync-pill__dot" aria-hidden="true"></span>
+          <span data-sync-pill-label><?= esc((string) $liveSyncSummary['label']) ?></span>
+        </span>
+      </div>
+      <p class="adm-sync-panel__sub" data-sync-field="publishing_status"><?= esc((string) $liveSyncSummary['publishing_status']) ?></p>
+    </div>
+    <div style="font-size:0.78rem;color:var(--text-secondary);">
+      Auto-Sync: <strong data-sync-field="enabled_text"><?= $liveSyncSummary['enabled'] ? 'Enabled' : 'Disabled' ?></strong>
+      &bull; Mode: <strong><?= esc(strtoupper((string) $liveSyncSummary['mode'])) ?></strong>
+    </div>
+  </div>
+
+  <div class="adm-sync-progress" data-sync-progress hidden aria-hidden="true">
+    <div class="adm-sync-progress__bar"></div>
+  </div>
+
+  <div class="adm-sync-grid">
+    <div class="adm-sync-stat"><span class="adm-sync-stat__label">Production Domain</span><span class="adm-sync-stat__val" data-sync-field="production_domain"><?= esc((string) $liveSyncSummary['production_domain']) ?></span></div>
+    <div class="adm-sync-stat"><span class="adm-sync-stat__label">Local Store</span><span class="adm-sync-stat__val" data-sync-field="local_store_status"><?= esc((string) $liveSyncSummary['local_store_status']) ?></span></div>
+    <div class="adm-sync-stat"><span class="adm-sync-stat__label">Internet / FTPS</span><span class="adm-sync-stat__val" data-sync-field="network_status"><?= esc((string) $liveSyncSummary['network_status']) ?></span></div>
+    <div class="adm-sync-stat"><span class="adm-sync-stat__label">Worker Status</span><span class="adm-sync-stat__val" data-sync-field="worker_status"><?= esc((string) $liveSyncSummary['worker_status']) ?></span></div>
+    <div class="adm-sync-stat"><span class="adm-sync-stat__label">Webhook Delivery</span><span class="adm-sync-stat__val" data-sync-field="webhook_status"><?= esc((string) $liveSyncSummary['webhook_status']) ?></span></div>
+    <div class="adm-sync-stat"><span class="adm-sync-stat__label">WebSocket Service</span><span class="adm-sync-stat__val" data-sync-field="websocket_status"><?= esc((string) $liveSyncSummary['websocket_status']) ?></span></div>
+    <div class="adm-sync-stat"><span class="adm-sync-stat__label">Last Publication</span><span class="adm-sync-stat__val" data-sync-field="last_success_ist"><?= esc((string) $liveSyncSummary['last_success_ist']) ?></span></div>
+    <div class="adm-sync-stat"><span class="adm-sync-stat__label">Browser Verified</span><span class="adm-sync-stat__val" data-sync-field="last_browser_verify_ist"><?= esc((string) $liveSyncSummary['last_browser_verify_ist']) ?></span></div>
+    <div class="adm-sync-stat"><span class="adm-sync-stat__label">Pending Changes</span><span class="adm-sync-stat__val" data-sync-field="pending_changes"><?= (int) ($liveSyncSummary['pending_changes'] + $liveSyncSummary['retrying_changes']) ?></span></div>
+    <div class="adm-sync-stat"><span class="adm-sync-stat__label">Failed Operations</span><span class="adm-sync-stat__val" data-sync-field="failed_changes"><?= (int) $liveSyncSummary['failed_changes'] ?></span></div>
+    <div class="adm-sync-stat"><span class="adm-sync-stat__label">Local Version</span><span class="adm-sync-stat__val" data-sync-field="local_version">v<?= (int) $liveSyncSummary['local_version'] ?></span></div>
+    <div class="adm-sync-stat"><span class="adm-sync-stat__label">Production Version</span><span class="adm-sync-stat__val" data-sync-field="published_version">v<?= (int) $liveSyncSummary['published_version'] ?></span></div>
+  </div>
+
+  <p class="adm-sync-error" data-sync-error-box <?= $liveSyncSummary['last_error'] !== '' ? '' : 'hidden' ?>>
+    <?php if ($liveSyncSummary['last_error'] !== ''): ?>
+      Last Error: <?= esc((string) $liveSyncSummary['last_error']) ?>
+    <?php endif; ?>
+  </p>
+
+  <div class="adm-sync-actions">
+    <?php if ($canManageLiveSync): ?>
+      <button type="button" class="adm-btn adm-btn--primary adm-btn--sm" data-sync-action="sync_now">Sync Now</button>
+      <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-sync-action="sync_changed">Sync Changed Content</button>
+      <button type="button" class="adm-btn adm-btn--navy adm-btn--sm" data-sync-action="full_sync">Full Website Deployment</button>
+      <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-sync-action="retry_failed">Retry Failed Operations</button>
+      <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-sync-action="test_connection">Test Connection</button>
+      <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-sync-action="validate_files">Validate Files</button>
+      <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-sync-action="preview_deployment">Preview Deployment</button>
+      <button type="button" class="adm-btn adm-btn--danger adm-btn--sm" data-sync-action="rollback_previous">Restore Previous Release</button>
+    <?php endif; ?>
+    <a href="<?= esc(nd_admin_url('sync-dashboard.php')) ?>" class="adm-btn adm-btn--ghost adm-btn--sm">View Sync History</a>
+    <a href="<?= esc((string) $liveSyncSummary['production_domain']) ?>" target="_blank" rel="noopener noreferrer" class="adm-btn adm-btn--gold adm-btn--sm">Open Live Website &nearr;</a>
+  </div>
+  <div data-sync-preview-output hidden></div>
+</section>
+<script src="<?= esc(nd_admin_url('assets/js/bca-sync-panel.js?v=' . @filemtime(__DIR__ . '/assets/js/bca-sync-panel.js'))) ?>" defer></script>
 
 <script id="nd-dash-data" type="application/json"><?= json_encode([
     'syllabi' => $dashSylPayload,
@@ -268,10 +423,10 @@ include __DIR__ . '/includes/header.php';
     function getThemeColors() {
       var dark = document.documentElement.getAttribute('data-adm-theme') === 'dark';
       return {
-        text: dark ? '#CBD5E1' : '#475569',
-        grid: dark ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.06)',
-        bar: dark ? '#D8B56A' : '#183F72',
-        barHover: '#C89D46'
+        text: dark ? '#BBC8DA' : '#52647A',
+        grid: dark ? 'rgba(148,163,184,0.14)' : 'rgba(20,33,61,0.06)',
+        bar: dark ? '#639CFF' : '#2456A6',
+        barHover: '#D8B56A'
       };
     }
 
@@ -296,8 +451,8 @@ include __DIR__ . '/includes/header.php';
             data: counts,
             backgroundColor: tc.bar,
             hoverBackgroundColor: tc.barHover,
-            borderRadius: 6,
-            maxBarThickness: 34
+            borderRadius: 8,
+            maxBarThickness: 38
           }]
         },
         options: {

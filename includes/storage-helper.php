@@ -62,6 +62,42 @@ function nd_storage_default_payload(string $filename): array
     if ($safe === 'audit_logs.json') {
         return ['version' => 1, 'updated_at' => $now, 'logs' => []];
     }
+    if ($safe === 'password_resets.json') {
+        return ['version' => 1, 'updated_at' => $now, 'resets' => []];
+    }
+    if ($safe === 'sync_queue.json') {
+        return [
+            'version' => 1,
+            'next_id' => 1,
+            'latest_version' => 0,
+            'updated_at' => $now,
+            'jobs' => [],
+        ];
+    }
+    if ($safe === 'sync_history.json') {
+        return [
+            'version' => 1,
+            'updated_at' => $now,
+            'entries' => [],
+        ];
+    }
+    if ($safe === 'sync_state.json') {
+        return [
+            'version' => 1,
+            'updated_at' => $now,
+            'local_version' => 0,
+            'published_version' => 0,
+            'last_success_at' => null,
+            'last_attempt_at' => null,
+            'last_status' => 'IDLE',
+            'last_message' => 'Not synchronized yet.',
+            'last_error' => '',
+            'last_uploaded_doc' => '',
+            'live_verified' => false,
+            'live_verify_note' => '',
+            'remote_files' => [],
+        ];
+    }
     if ($safe === 'settings.json') {
         return [
             'version' => 1,
@@ -427,6 +463,45 @@ function nd_activity_records(?string $department = null, ?string $nursingCourse 
 function nd_activity_find(string $id): ?array
 {
     $store = nd_storage_read_json('activities.json');
+    $records = is_array($store['records'] ?? null) ? $store['records'] : [];
+    foreach ($records as $rec) {
+        if (is_array($rec) && ($rec['id'] ?? '') === $id) {
+            return $rec;
+        }
+    }
+    return null;
+}
+
+function nd_principal_records(bool $publishedOnly = false): array
+{
+    $store = nd_storage_read_json('principal.json');
+    $records = is_array($store['records'] ?? null) ? $store['records'] : [];
+
+    $filtered = array_filter($records, static function ($rec) use ($publishedOnly): bool {
+        if (!is_array($rec)) {
+            return false;
+        }
+        if ($publishedOnly && ($rec['status'] ?? '') !== 'published') {
+            return false;
+        }
+        return true;
+    });
+
+    usort($filtered, static function (array $a, array $b): int {
+        $bothCmp = ((($b['department'] ?? '') === 'Nursing & B.C.A. (Both Wings)') ? 1 : 0)
+                 - ((($a['department'] ?? '') === 'Nursing & B.C.A. (Both Wings)') ? 1 : 0);
+        if ($bothCmp !== 0) {
+            return $bothCmp;
+        }
+        return strcmp((string) ($b['updated_at'] ?? ''), (string) ($a['updated_at'] ?? ''));
+    });
+
+    return array_values($filtered);
+}
+
+function nd_principal_find(string $id): ?array
+{
+    $store = nd_storage_read_json('principal.json');
     $records = is_array($store['records'] ?? null) ? $store['records'] : [];
     foreach ($records as $rec) {
         if (is_array($rec) && ($rec['id'] ?? '') === $id) {

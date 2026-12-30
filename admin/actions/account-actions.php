@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * Protected Administrative Account Actions
- * Supports change_password, revoke_device, and logout_all_devices.
+ * Supports change_password, save_recovery_email, generate_recovery_keys, revoke_device, and logout_all_devices.
  */
 require_once dirname(__DIR__) . '/includes/auth.php';
 
@@ -54,6 +54,40 @@ if ($action === 'logout_all_devices') {
     }
     nd_admin_destroy_session(true);
     header('Location: ' . nd_admin_url('login.php?logged_out=1'));
+    exit;
+}
+
+if ($action === 'save_recovery_email') {
+    $email = trim((string) ($_POST['recovery_email'] ?? ''));
+    $res = nd_admin_update_user_email($curUsername, $email);
+    if (!empty($res['ok'])) {
+        nd_audit_log('recovery_email_updated', 'security', $curUsername, ['has_email' => $email !== '', 'status' => 'ok']);
+        nd_admin_flash_set('success', $email !== '' ? 'Recovery email saved for password resets.' : 'Recovery email cleared.');
+    } else {
+        nd_admin_flash_set('error', (string) ($res['error'] ?? 'Could not update recovery email.'));
+    }
+    header('Location: ' . nd_admin_url($returnTo));
+    exit;
+}
+
+if ($action === 'generate_recovery_keys') {
+    $currentPassword = (string) ($_POST['current_password'] ?? '');
+    $userRec = nd_admin_find_user_by_username($curUsername);
+    $curHash = $userRec ? (string) ($userRec['password_hash'] ?? '') : '';
+    if ($currentPassword === '' || $curHash === '' || !password_verify($currentPassword, $curHash)) {
+        nd_audit_log('recovery_keys_failed', 'security', $curUsername, ['reason' => 'wrong_current']);
+        nd_admin_flash_set('error', 'Current password is required and must match to generate new recovery keys.');
+        header('Location: ' . nd_admin_url($returnTo));
+        exit;
+    }
+    $res = nd_admin_generate_recovery_keys($curUsername, 6);
+    if (!empty($res['ok']) && !empty($res['keys'])) {
+        $_SESSION['nd_admin_fresh_recovery_keys'] = $res['keys'];
+        nd_admin_flash_set('success', 'Generated 6 new one-time recovery keys. Copy and store them safely now — they will only be shown once.');
+    } else {
+        nd_admin_flash_set('error', (string) ($res['error'] ?? 'Could not generate recovery keys.'));
+    }
+    header('Location: ' . nd_admin_url($returnTo));
     exit;
 }
 

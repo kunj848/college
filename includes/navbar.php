@@ -73,19 +73,6 @@
                     </a>
                   <?php endforeach; ?>
                 </div>
-                <div class="nav-megamenu__col nav-megamenu__col--right">
-                  <div class="nav-megamenu__heading">Training, Labs &amp; Verification</div>
-                  <?php foreach ($item['mega_columns']['campus'] as $camp): ?>
-                    <a href="<?= esc(page_url($camp['href'])) ?>" class="nav-dropdown__link" data-dropdown-id="<?= esc($camp['id']) ?>" role="menuitem">
-                      <span class="nav-dropdown__bullet" aria-hidden="true"></span>
-                      <span class="nav-dropdown__content">
-                        <span class="nav-dropdown__title"><?= esc($camp['label']) ?></span>
-                        <span class="nav-dropdown__meta"><?= esc($camp['meta']) ?></span>
-                      </span>
-                      <svg class="nav-dropdown__arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
-                  <?php endforeach; ?>
-                </div>
               </div>
             </div>
           <?php elseif ($hasChildren): ?>
@@ -189,28 +176,10 @@
           <a href="<?= esc(page_url('pb-bsc-nursing.php')) ?>" class="mobile-drawer__link <?= is_active_page($pageId, 'pb-bsc-nursing') ?>">P.B.B.Sc. Nursing (2 Years)</a>
           <a href="<?= esc(page_url('bsc-nursing.php')) ?>" class="mobile-drawer__link <?= is_active_page($pageId, 'bsc-nursing') ?>">B.Sc. Nursing (4 Years)</a>
           <a href="<?= esc(page_url('msc-nursing.php')) ?>" class="mobile-drawer__link <?= is_active_page($pageId, 'msc-nursing') ?>">M.Sc. Nursing (2 Years)</a>
-          <a href="<?= esc(page_url('faculty.php?dept=nursing')) ?>" class="mobile-drawer__link">Nursing Faculty</a>
-          <a href="<?= esc(page_url('nursing.php#clinical-training')) ?>" class="mobile-drawer__link">Clinical Training</a>
-          <a href="<?= esc(page_url('nursing.php#nursing-labs')) ?>" class="mobile-drawer__link">Nursing Laboratories</a>
-          <a href="<?= esc(page_url('nursing.php#recognition-affiliation')) ?>" class="mobile-drawer__link">Recognition &amp; Affiliation</a>
-          <a href="<?= esc(page_url('nursing.php#nursing-admissions')) ?>" class="mobile-drawer__link">Nursing Admissions</a>
-          <a href="<?= esc(page_url('nursing.php#nursing-gallery')) ?>" class="mobile-drawer__link">Nursing Gallery</a>
         </div>
       </div>
 
-      <div class="mobile-accordion">
-        <button type="button" class="mobile-accordion__trigger" aria-expanded="false">
-          <span>Activities &amp; Campus</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="mobile-accordion__panel">
-          <a href="<?= esc(page_url('events.php')) ?>" class="mobile-drawer__link <?= is_active_page($pageId, 'events') ?>">Events &amp; Calendar</a>
-          <a href="<?= esc(page_url('student-activities.php')) ?>" class="mobile-drawer__link <?= is_active_page($pageId, 'student-activities') ?>">Student Activities</a>
-          <a href="<?= esc(page_url('achievements.php')) ?>" class="mobile-drawer__link <?= is_active_page($pageId, 'achievements') ?>">Achievements</a>
-          <a href="<?= esc(page_url('gallery.php')) ?>" class="mobile-drawer__link <?= is_active_page($pageId, 'gallery') ?>">Campus Gallery</a>
-          <a href="<?= esc(page_url('notices.php')) ?>" class="mobile-drawer__link <?= is_active_page($pageId, 'notices') ?>">Notices &amp; Circulars</a>
-        </div>
-      </div>
+      <a href="<?= esc(page_url('gallery.php')) ?>" class="mobile-drawer__link <?= is_active_page($pageId, 'gallery') ?>">Activities</a>
     </div>
 
     <div style="margin-top:auto;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.12);">

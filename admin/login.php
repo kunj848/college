@@ -16,12 +16,15 @@ header('X-Content-Type-Options: nosniff');
 
 $errorMsg = '';
 $infoMsg = '';
+$successMsg = '';
 $enteredUsername = '';
-$rememberChecked = false;
+$rememberChecked = true;
 $isSecureTransport = nd_is_https();
 $isDesktopClient = stripos((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 'NakumCampusAdmin') !== false;
 
-if (!empty($_GET['expired'])) {
+if (!empty($_GET['reset'])) {
+    $successMsg = 'Your password has been reset successfully. Please sign in with your new password.';
+} elseif (!empty($_GET['expired'])) {
     $infoMsg = 'Your administrative session timed out due to inactivity. Please sign in again.';
 } elseif (!empty($_GET['logged_out'])) {
     $infoMsg = 'You have been securely logged out.';
@@ -105,7 +108,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         </div>
       </div>
 
-      <?php if ($errorMsg !== ''): ?>
+      <?php if ($successMsg !== ''): ?>
+        <div class="adm-alert adm-alert--success adm-login-alert" role="status"><?= esc($successMsg) ?></div>
+      <?php elseif ($errorMsg !== ''): ?>
         <div class="adm-alert adm-alert--error adm-login-alert" role="alert"><?= esc($errorMsg) ?></div>
       <?php elseif ($infoMsg !== ''): ?>
         <div class="adm-alert adm-alert--info adm-login-alert" role="status"><?= esc($infoMsg) ?></div>
@@ -162,7 +167,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             <input type="checkbox" name="remember_me" value="1" <?= $rememberChecked ? 'checked' : '' ?>>
             <span>Remember this device (30 days)</span>
           </label>
-          <button type="button" class="adm-text-link-btn" id="adm-open-recovery">Forgot password?</button>
+          <a href="<?= esc(nd_admin_url('forgot-password.php')) ?>" class="adm-text-link-btn" id="adm-open-recovery">Forgot password?</a>
         </div>
 
         <button type="submit" class="adm-btn adm-btn--gold adm-btn--full adm-login-submit">
@@ -177,29 +182,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
       </div>
     </section>
   </main>
-
-  <div class="adm-modal" id="adm-recovery-modal" hidden role="dialog" aria-modal="true" aria-labelledby="adm-recovery-title">
-    <div class="adm-modal__backdrop" data-close-recovery></div>
-    <div class="adm-modal__dialog adm-modal__dialog--sm glass-card">
-      <div class="adm-modal__head">
-        <h2 id="adm-recovery-title">Account Recovery</h2>
-        <button type="button" class="adm-modal__close" data-close-recovery aria-label="Close modal">&times;</button>
-      </div>
-      <div class="adm-modal__body">
-        <p class="adm-modal__desc">
-          For institutional security, passwords cannot be reset through a public web page.
-          Contact your <strong>Super Administrator</strong> to reset your account inside <em>Users &amp; Roles</em>.
-        </p>
-        <p class="adm-modal__desc adm-modal__desc--subtle">
-          If you are locked out as the sole server owner, run the CLI recovery utility on the host server
-          (see <code>docs/ADMIN_SYSTEM_GUIDE.md</code>) to inspect account status, clear rate-limit locks, or assign a new password.
-        </p>
-        <div class="adm-modal__foot">
-          <button type="button" class="adm-btn adm-btn--gold adm-btn--sm" data-close-recovery>Understood</button>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <script>
     (function () {
@@ -242,23 +224,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
       updateConn();
       window.addEventListener('online', updateConn);
       window.addEventListener('offline', updateConn);
-
-      var modal = document.getElementById('adm-recovery-modal');
-      var openBtn = document.getElementById('adm-open-recovery');
-      if (modal && openBtn) {
-        var closeModal = function () { modal.hidden = true; openBtn.focus(); };
-        openBtn.addEventListener('click', function () {
-          modal.hidden = false;
-          var c = modal.querySelector('[data-close-recovery]');
-          if (c) c.focus();
-        });
-        modal.querySelectorAll('[data-close-recovery]').forEach(function (el) {
-          el.addEventListener('click', closeModal);
-        });
-        document.addEventListener('keydown', function (ev) {
-          if (ev.key === 'Escape' && !modal.hidden) closeModal();
-        });
-      }
 
       document.querySelectorAll('[data-admin-lock-form]').forEach(function (form) {
         form.addEventListener('submit', function () {

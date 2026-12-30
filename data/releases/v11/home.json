@@ -1,0 +1,91 @@
+{
+    "college_name": "N. D. Nakum Nursing & B.C.A. College",
+    "institution": {
+        "name": "N.D. Nakum Nursing & B.C.A. College",
+        "short_name": "N.D. Nakum College",
+        "tagline": "Where Compassionate Healthcare Meets Digital Innovation",
+        "established_placeholder": "Sihor Educational Campus, Bhavnagar",
+        "trust_name_placeholder": "N.D. Nakum Educational Trust",
+        "affiliation_placeholder": "University & Statutory Alignments — Confirmed via Prospectus & Office",
+        "nursing_council_placeholder": "Regulatory Recognition — Refer to Official Verification Ledger",
+        "campus_type": "Co-Educational Higher Education Campus"
+    },
+    "contact": {
+        "address_line1": "Nesda Road, Opp. Rupali Society",
+        "city": "Sihor",
+        "district": "Bhavnagar",
+        "state": "Gujarat",
+        "postal_code": "364240",
+        "country": "India",
+        "phone_primary": "+91 9512688910",
+        "phone_admissions": "+91 9512688910",
+        "email_general": "info@ndnakumcollege.example",
+        "email_admissions": "admissions@ndnakumcollege.example",
+        "instagram_url": "https://www.instagram.com/p/Dfm5F99MtwN/",
+        "office_hours": "Monday – Saturday | 09:00 AM to 05:00 PM (Confirm seasonal timings with office)"
+    },
+    "stats": [
+        {
+            "id": "programs",
+            "value": "02",
+            "suffix": "",
+            "label": "Core Academic Wings",
+            "note": "Nursing Sciences & Computer Applications (B.C.A.)"
+        },
+        {
+            "id": "pathways",
+            "value": "05",
+            "suffix": "",
+            "label": "Structured Programs",
+            "note": "B.C.A. alongside GNM, B.Sc., P.B.B.Sc. & M.Sc. Nursing tracks"
+        },
+        {
+            "id": "faculty_count",
+            "value": "Dedicated",
+            "is_placeholder": true,
+            "label": "Mentorship & Faculty",
+            "note": "Subject specialists, lab instructors & clinical mentors"
+        },
+        {
+            "id": "labs",
+            "value": "Dedicated",
+            "is_placeholder": true,
+            "label": "Specialized Laboratories",
+            "note": "Computing Workstations & Nursing Skills Demonstration Suites"
+        }
+    ],
+    "course_fees": {
+        "bca": {
+            "period": "first_term",
+            "amounts": [
+                12500,
+                12500,
+                11000
+            ]
+        },
+        "gnm": {
+            "period": "year_group",
+            "amounts": [
+                53250,
+                50750,
+                48250
+            ]
+        },
+        "bsc": {
+            "period": "year_group",
+            "amounts": [
+                59750,
+                57750,
+                56250,
+                44750
+            ]
+        },
+        "pb": {
+            "period": "year_group",
+            "amounts": [
+                38250,
+                38250
+            ]
+        }
+    }
+}

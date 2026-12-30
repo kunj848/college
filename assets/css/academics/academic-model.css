@@ -1,0 +1,380 @@
+/* ==========================================================================
+   Academics Wing — Bounded Photorealistic GLB Book Stage & Loading Experience
+   Strictly scoped under .academic-experience .acad-book-stage
+   Never overflows into headings, cards, navbar, or floating Ask Nakum pill.
+   ========================================================================== */
+
+.academic-experience .acad-book-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 34vw, 460px);
+  max-width: 520px;
+  margin-inline: auto;
+  border-radius: 24px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 68% 68% at 50% 48%, rgba(216, 181, 106, 0.20) 0%, rgba(16, 29, 53, 0.62) 60%, rgba(8, 20, 38, 0.86) 100%);
+  border: 1px solid rgba(216, 181, 106, 0.36);
+  box-shadow: 0 24px 60px -18px rgba(4, 10, 22, 0.65), inset 0 1px 0 rgba(242, 217, 156, 0.22);
+  transition: border-color 0.5s ease, box-shadow 0.5s ease;
+  pointer-events: auto;
+}
+
+.academic-experience[data-active-wing="bca"] .acad-book-stage {
+  border-color: rgba(86, 199, 232, 0.58);
+  box-shadow: 0 24px 60px -18px rgba(8, 20, 38, 0.72), 0 0 42px -12px rgba(86, 199, 232, 0.38);
+}
+
+.academic-experience[data-active-wing="nursing"] .acad-book-stage {
+  border-color: rgba(54, 181, 160, 0.58);
+  box-shadow: 0 24px 60px -18px rgba(8, 20, 38, 0.72), 0 0 42px -12px rgba(54, 181, 160, 0.38);
+}
+
+/* Soft wing-reactive halo inside stage */
+.academic-experience .acad-stage-halo {
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(216, 181, 106, 0.24), transparent 64%);
+  transition: background 0.55s ease, opacity 0.55s ease;
+}
+
+.academic-experience[data-active-wing="bca"] .acad-stage-halo {
+  background: radial-gradient(circle at 50% 50%, rgba(86, 199, 232, 0.28), transparent 64%);
+}
+
+.academic-experience[data-active-wing="nursing"] .acad-stage-halo {
+  background: radial-gradient(circle at 50% 50%, rgba(54, 181, 160, 0.28), transparent 64%);
+}
+
+/* Bounded transparent WebGL Canvas (ONLY inside .acad-book-stage) */
+.academic-experience .acad-model-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.academic-experience .acad-book-stage.is-model-loaded .acad-model-canvas {
+  opacity: 1;
+}
+
+/* High-Quality Studio Preview (Loading State + Clean Fallback) */
+.academic-experience .acad-model-preview {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.academic-experience .acad-book-stage.is-model-loaded .acad-model-preview {
+  opacity: 0;
+  transform: scale(0.98);
+  pointer-events: none;
+}
+
+.academic-experience .acad-model-preview__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 16px;
+  display: block;
+  filter: contrast(1.03);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.academic-experience .acad-book-stage:hover .acad-model-preview__img {
+  transform: scale(1.025);
+}
+
+.academic-experience .acad-model-preview__crest {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.34rem 0.72rem 0.34rem 0.36rem;
+  border-radius: 999px;
+  background: rgba(8, 20, 38, 0.78);
+  border: 1px solid rgba(216, 181, 106, 0.48);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 4;
+}
+
+.academic-experience .acad-model-preview__crest img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  padding: 2px;
+  object-fit: contain;
+}
+
+.academic-experience .acad-model-preview__crest span {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #F2D99C;
+}
+
+/* Wing-specific preview badge */
+.academic-experience .acad-stage-caption {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  white-space: nowrap;
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #F2D99C;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(8, 20, 38, 0.82);
+  border: 1px solid rgba(216, 181, 106, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Champagne Gold Loading Indicator (Only Visible While GLB Is Downloading) */
+.academic-experience .acad-model-loader {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(8, 20, 38, 0.84);
+  border: 1px solid rgba(216, 181, 106, 0.46);
+  color: #F2D99C;
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+}
+
+.academic-experience .acad-book-stage.is-loading .acad-model-loader {
+  opacity: 1;
+  visibility: visible;
+}
+
+@keyframes acadSpin {
+  to { transform: rotate(360deg); }
+}
+
+.academic-experience .acad-model-spinner {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid rgba(216, 181, 106, 0.25);
+  border-top-color: #F2D99C;
+  animation: acadSpin 0.85s linear infinite;
+}
+
+/* Responsive Heights matching Section 13 */
+@media (max-width: 1120px) {
+  .academic-experience .acad-book-stage {
+    height: clamp(300px, 42vw, 390px);
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 768px) {
+  .academic-experience .acad-book-stage {
+    height: clamp(240px, 58vw, 320px);
+    max-width: 100%;
+    border-radius: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .academic-experience .acad-model-spinner,
+  .academic-experience .acad-model-preview__img {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Refined Navy & Gold Hardcover Preview Plate (Shown Until GLB/Preview Asset Is Placed) */
+.academic-experience .acad-preview-plate {
+  width: min(296px, 84%);
+  aspect-ratio: 4 / 5;
+  border-radius: 10px 18px 18px 10px;
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.72rem;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0%, transparent 6%, transparent 94%, rgba(216, 181, 106, 0.25) 100%),
+    linear-gradient(155deg, #16294A 0%, #0E1C34 55%, #0A1529 100%);
+  border: 1.5px solid rgba(216, 181, 106, 0.65);
+  box-shadow:
+    -8px 0 0 #0A1324,
+    -11px 0 0 rgba(216, 181, 106, 0.45),
+    10px 14px 34px rgba(4, 10, 22, 0.65),
+    inset 0 0 0 8px rgba(16, 29, 53, 0.45),
+    inset 0 0 0 9px rgba(216, 181, 106, 0.34);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.academic-experience .acad-book-stage:hover .acad-preview-plate {
+  transform: translateY(-4px);
+}
+
+.academic-experience .acad-preview-emblem {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  padding: 6px;
+  border: 2px solid rgba(216, 181, 106, 0.78);
+  box-shadow: 0 8px 20px rgba(4, 10, 22, 0.45);
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.2rem;
+}
+
+.academic-experience .acad-preview-emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.academic-experience .acad-preview-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #F2D99C;
+}
+
+.academic-experience .acad-preview-sub {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: rgba(248, 247, 242, 0.88);
+}
+
+.academic-experience .acad-preview-rule {
+  width: 58px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #D8B56A, transparent);
+}
+
+.academic-experience .acad-preview-kicker {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(216, 181, 106, 0.86);
+}
+
+/* Live Auto-Switching Wing Pill & Sleek Bottom Timer Bar */
+.academic-experience .acad-stage-live-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(8, 20, 38, 0.8);
+  border: 1px solid rgba(216, 181, 106, 0.44);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #DDF6FE;
+  opacity: 0;
+  transition: opacity 0.45s ease, border-color 0.45s ease, color 0.45s ease;
+}
+
+.academic-experience .acad-book-stage.is-model-loaded .acad-stage-live-pill {
+  opacity: 1;
+}
+
+.academic-experience[data-active-wing="bca"] .acad-stage-live-pill {
+  border-color: rgba(86, 199, 232, 0.56);
+  color: #B4EAFA;
+}
+
+.academic-experience[data-active-wing="nursing"] .acad-stage-live-pill {
+  border-color: rgba(54, 181, 160, 0.56);
+  color: #A7EFE2;
+}
+
+.academic-experience .acad-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #56C7E8;
+  box-shadow: 0 0 8px rgba(86, 199, 232, 0.85);
+  transition: background-color 0.45s ease, box-shadow 0.45s ease;
+}
+
+.academic-experience[data-active-wing="nursing"] .acad-live-dot {
+  background: #36B5A0;
+  box-shadow: 0 0 8px rgba(54, 181, 160, 0.85);
+}
+
+.academic-experience .acad-timer-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.5px;
+  background: rgba(255, 255, 255, 0.1);
+  z-index: 6;
+  overflow: hidden;
+}
+
+.academic-experience .acad-timer-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #2867A5 0%, #56C7E8 100%);
+  transition: background 0.45s ease;
+}
+
+.academic-experience[data-active-wing="nursing"] .acad-timer-fill {
+  background: linear-gradient(90deg, #14968A 0%, #5EEAD4 100%);
+}

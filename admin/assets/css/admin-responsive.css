@@ -1,0 +1,161 @@
+/* ==========================================================================
+   Nakum Admin Pro — Responsive Breakpoints (2560px down to 320px) & A11y
+   ========================================================================== */
+
+/* Compact Laptop Optimization (1366x768) */
+@media (max-width: 1440px) {
+  .adm-nursing-prog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .nd-syl-layout {
+    grid-template-columns: minmax(0, 1fr) 290px;
+  }
+}
+
+@media (max-width: 1280px) {
+  .adm-acad-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .adm-sem-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .adm-span-8,
+  .adm-span-7,
+  .adm-span-5,
+  .adm-span-4 {
+    grid-column: span 6;
+  }
+  .adm-cmd-pill {
+    flex: 0 1 190px;
+  }
+}
+
+/* Tablet & Off-Canvas Sidebar Drawer */
+@media (max-width: 1024px) {
+  .adm-layout,
+  html[data-adm-sidebar="collapsed"] .adm-layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+    gap: 0;
+  }
+
+  body.adm-minimal-ui .adm-sidebar {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    bottom: 12px;
+    height: auto;
+    width: min(272px, calc(100vw - 32px));
+    transform: translateX(-115%);
+    z-index: 160;
+  }
+
+  body.adm-minimal-ui .adm-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .nd-syl-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nd-course-preview {
+    position: static;
+  }
+
+  .adm-span-3 {
+    grid-column: span 6;
+  }
+
+  .adm-span-8,
+  .adm-span-7,
+  .adm-span-6,
+  .adm-span-5,
+  .adm-span-4 {
+    grid-column: span 12;
+  }
+
+  .adm-cmd-pill {
+    flex: 0 0 auto;
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .adm-cmd-pill__text,
+  .adm-cmd-pill .adm-kbd {
+    display: none;
+  }
+}
+
+/* Mobile Layout (768px down to 320px) */
+@media (max-width: 768px) {
+  body.adm-minimal-ui .adm-topbar {
+    top: 10px;
+    margin-bottom: 14px;
+    padding: 8px 12px;
+    border-radius: 14px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    flex-wrap: wrap;
+  }
+
+  .adm-topbar__crumbs {
+    display: none;
+  }
+
+  .adm-acad-cards,
+  .adm-sem-grid,
+  .adm-nursing-prog-grid,
+  .adm-qa-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .adm-span-3 {
+    grid-column: span 12;
+  }
+
+  .adm-dept-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  body.adm-minimal-ui .adm-card,
+  body.adm-minimal-ui .adm-min-hero {
+    padding: 15px 16px;
+    border-radius: 16px;
+  }
+
+  .adm-theme-pill-btn__label {
+    display: none;
+  }
+}
+
+@media (max-width: 430px) {
+  .adm-layout {
+    padding: 8px;
+  }
+  .adm-dept-segmented {
+    display: none;
+  }
+  .adm-min-hero__actions .adm-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+/* Reduced Motion Accessibility Guarantee */
+@media (prefers-reduced-motion: reduce) {
+  .adm-ambient-bg {
+    animation: none !important;
+    transform: none !important;
+  }
+  .adm-layout,
+  .adm-bento-kpi,
+  .adm-sem-card,
+  .adm-nursing-prog-card,
+  .adm-qa-tile,
+  .adm-btn,
+  .adm-nav-item {
+    transition: none !important;
+  }
+}

@@ -43,6 +43,10 @@ include __DIR__ . '/includes/header.php';
           <div class="adm-input-box"><input id="u-display" name="display_name" type="text" maxlength="80" placeholder="e.g. BCA Coordinator"></div>
         </div>
         <div class="adm-field">
+          <label for="u-email">Recovery Email (Optional)</label>
+          <div class="adm-input-box"><input id="u-email" name="email" type="email" maxlength="120" placeholder="staff@example.edu"></div>
+        </div>
+        <div class="adm-field">
           <label for="u-role">Role <span class="adm-req">*</span></label>
           <div class="adm-input-box">
             <select id="u-role" name="role">
@@ -118,6 +122,9 @@ include __DIR__ . '/includes/header.php';
                       <input type="hidden" name="user_id" value="<?= esc($uid) ?>">
                       <label class="adm-min-micro-label">Display Name
                         <input type="text" name="display_name" value="<?= esc((string) ($u['display_name'] ?? '')) ?>" class="nd-mini-select">
+                      </label>
+                      <label class="adm-min-micro-label">Recovery Email
+                        <input type="email" name="email" value="<?= esc((string) ($u['email'] ?? '')) ?>" class="nd-mini-select" placeholder="Optional">
                       </label>
                       <label class="adm-min-micro-label">Role
                         <select name="role" class="nd-mini-select">

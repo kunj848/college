@@ -53,12 +53,18 @@ foreach ($requiredFiles as $rel) {
     }
 }
 
-// 2. Validate static JSON configuration files
-foreach (glob($root . DIRECTORY_SEPARATOR . 'data' . DIRECTORY_SEPARATOR . '*.json') ?: [] as $jsonFile) {
+// 2. Validate static JSON configuration & published snapshot files
+$jsonGlobs = array_merge(
+    glob($root . DIRECTORY_SEPARATOR . 'data' . DIRECTORY_SEPARATOR . '*.json') ?: [],
+    glob($root . DIRECTORY_SEPARATOR . 'data' . DIRECTORY_SEPARATOR . 'bca' . DIRECTORY_SEPARATOR . '*.json') ?: [],
+    glob($root . DIRECTORY_SEPARATOR . 'data' . DIRECTORY_SEPARATOR . 'releases' . DIRECTORY_SEPARATOR . '*' . DIRECTORY_SEPARATOR . '*.json') ?: []
+);
+foreach ($jsonGlobs as $jsonFile) {
     $raw = file_get_contents($jsonFile);
     json_decode((string) $raw, true);
     if (json_last_error() !== JSON_ERROR_NONE) {
-        $failures[] = 'Invalid JSON syntax in data/' . basename($jsonFile) . ': ' . json_last_error_msg();
+        $relJson = str_replace('\\', '/', substr($jsonFile, strlen($root) + 1));
+        $failures[] = "Invalid JSON syntax in {$relJson}: " . json_last_error_msg();
     }
 }
 
@@ -72,10 +78,10 @@ if (is_dir($root . DIRECTORY_SEPARATOR . '.git')) {
             if ($norm === '') {
                 continue;
             }
-            if (preg_match('#^(storage/.*\.json|backups/|\.env(\..*)?$)#', $norm) && $norm !== '.env.example') {
+            if (preg_match('#^(storage/.*\.json|backups/|\.env(\..*)?$)#', $norm) && !in_array($norm, ['.env.example', '.env.sync.example'], true)) {
                 $failures[] = "Private/runtime file tracked in Git: {$norm}";
             }
-            if (preg_match('#\.(key|pem|sql|sql\.gz|log)$#i', $norm)) {
+            if (preg_match('#\.(key|pem|sql|sql\.gz|log)$#i', $norm) && strpos($norm, 'database/migrations/') !== 0) {
                 $failures[] = "Sensitive/log file tracked in Git: {$norm}";
             }
         }

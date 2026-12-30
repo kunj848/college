@@ -1,0 +1,459 @@
+/* ==========================================================================
+   Nakum Admin Pro — Application Shell, Mesh Background, Floating Sidebar & Topbar
+   ========================================================================== */
+
+body.adm-shell-body {
+  font-family: var(--font-ui);
+  background: var(--app-background);
+  color: var(--text-primary);
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+/* ---------- Soft Ambient Mesh Gradient Background (Paused on hidden/reduced-motion) ---------- */
+@keyframes admMeshDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-1.5%, 1.2%, 0) scale(1.03); }
+  100% { transform: translate3d(1%, -1%, 0) scale(1.01); }
+}
+
+.adm-ambient-bg {
+  position: fixed;
+  inset: -8%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(77, 141, 255, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 86% 10%, rgba(216, 181, 106, 0.14) 0%, transparent 36%),
+    radial-gradient(circle at 72% 84%, rgba(139, 124, 246, 0.1) 0%, transparent 38%),
+    radial-gradient(circle at 22% 88%, rgba(20, 184, 166, 0.08) 0%, transparent 34%),
+    var(--app-background);
+  animation: admMeshDrift 34s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+html[data-adm-theme="dark"] .adm-ambient-bg {
+  background:
+    radial-gradient(circle at 14% 16%, rgba(99, 156, 255, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 86% 12%, rgba(231, 199, 127, 0.08) 0%, transparent 34%),
+    radial-gradient(circle at 76% 84%, rgba(139, 124, 246, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 20% 86%, rgba(45, 212, 191, 0.09) 0%, transparent 36%),
+    var(--app-background);
+}
+
+body.adm-tab-hidden .adm-ambient-bg {
+  animation-play-state: paused;
+}
+
+/* ---------- Primary Responsive Shell Grid ---------- */
+.adm-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: var(--adm-sb-width) minmax(0, 1fr);
+  gap: var(--adm-outer-gap);
+  padding: var(--adm-outer-gap);
+  min-height: 100vh;
+  align-items: start;
+  transition: grid-template-columns 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-adm-sidebar="collapsed"] .adm-layout {
+  grid-template-columns: var(--adm-sb-collapsed) minmax(0, 1fr);
+}
+
+.adm-main-wrap {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+}
+
+.adm-main-content {
+  min-width: 0;
+  width: 100%;
+  max-width: 1640px;
+  padding: 0 0 var(--sp-8);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--adm-card-gap);
+}
+
+/* ---------- Floating Navy Frosted Glass Sidebar ---------- */
+body.adm-minimal-ui .adm-sidebar {
+  position: sticky;
+  top: var(--adm-outer-gap);
+  height: calc(100vh - (var(--adm-outer-gap) * 2));
+  width: 100%;
+  min-width: 0;
+  padding: 16px 12px;
+  border-radius: var(--rad-card-lg);
+  background: linear-gradient(172deg, rgba(16, 29, 53, 0.96) 0%, rgba(23, 43, 73, 0.94) 55%, rgba(10, 20, 38, 0.98) 100%);
+  border: 1px solid rgba(216, 181, 106, 0.22);
+  box-shadow: 0 18px 42px -18px rgba(8, 15, 30, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 70;
+  transition: width 280ms cubic-bezier(0.22, 1, 0.36, 1), padding 260ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-adm-theme="dark"] body.adm-minimal-ui .adm-sidebar {
+  background: linear-gradient(172deg, rgba(10, 20, 38, 0.94) 0%, rgba(19, 35, 60, 0.9) 55%, rgba(8, 15, 30, 0.96) 100%);
+  border-color: rgba(231, 199, 127, 0.18);
+}
+
+body.adm-minimal-ui .adm-sidebar__brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 4px 16px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.adm-minimal-ui .adm-sidebar__brand-link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  text-decoration: none;
+}
+
+body.adm-minimal-ui .adm-sidebar__logo {
+  width: 40px;
+  height: 40px;
+  padding: 3px;
+  border-radius: 11px;
+  background: #FFFFFF;
+  border: 1px solid rgba(216, 181, 106, 0.55);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+body.adm-minimal-ui .adm-sidebar__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+body.adm-minimal-ui .adm-sidebar__brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+body.adm-minimal-ui .adm-sidebar__brand-text strong {
+  font-family: var(--font-heading);
+  font-size: 0.94rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.adm-minimal-ui .adm-sidebar__brand-text span {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+body.adm-minimal-ui .adm-sidebar__nav {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 2px 2px 10px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(216, 181, 106, 0.28) transparent;
+}
+
+body.adm-minimal-ui .adm-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 40px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  color: rgba(241, 245, 249, 0.78);
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 200ms ease, color 180ms ease, border-color 200ms ease, transform 200ms ease;
+}
+
+body.adm-minimal-ui .adm-nav-item__icon {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  opacity: 0.86;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
+}
+
+body.adm-minimal-ui .adm-nav-item__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+body.adm-minimal-ui .adm-nav-item__label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.adm-minimal-ui .adm-nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+
+body.adm-minimal-ui .adm-nav-item:hover .adm-nav-item__icon {
+  transform: translateX(2px);
+  color: var(--accent-gold-light);
+}
+
+body.adm-minimal-ui .adm-nav-item.is-active {
+  background: linear-gradient(90deg, rgba(77, 141, 255, 0.22) 0%, rgba(216, 181, 106, 0.14) 100%);
+  border-color: rgba(216, 181, 106, 0.3);
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+body.adm-minimal-ui .adm-nav-item.is-active::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 9px;
+  bottom: 9px;
+  width: 3px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #F5E8C8, #D8B56A);
+  box-shadow: 0 0 10px rgba(216, 181, 106, 0.65);
+}
+
+body.adm-minimal-ui .adm-nav-item.is-active .adm-nav-item__icon {
+  color: var(--accent-gold);
+  opacity: 1;
+}
+
+body.adm-minimal-ui .adm-sidebar__footer {
+  padding-top: 10px;
+  margin-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.adm-minimal-ui .adm-nav-item--logout {
+  width: 100%;
+  background: transparent;
+  cursor: pointer;
+  color: rgba(248, 113, 113, 0.9);
+}
+
+body.adm-minimal-ui .adm-nav-item--logout:hover {
+  background: rgba(220, 53, 69, 0.16);
+  color: #FECACA;
+}
+
+/* Collapsed Sidebar State */
+html[data-adm-sidebar="collapsed"] body.adm-minimal-ui .adm-sidebar {
+  padding: 16px 10px;
+  overflow: visible;
+}
+
+html[data-adm-sidebar="collapsed"] body.adm-minimal-ui .adm-sidebar__brand {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+html[data-adm-sidebar="collapsed"] body.adm-minimal-ui .adm-sidebar__brand-text,
+html[data-adm-sidebar="collapsed"] body.adm-minimal-ui .adm-nav-item__label {
+  display: none;
+}
+
+html[data-adm-sidebar="collapsed"] body.adm-minimal-ui .adm-nav-item {
+  justify-content: center;
+  padding: 10px;
+}
+
+html[data-adm-sidebar="collapsed"] body.adm-minimal-ui .adm-nav-item[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 6px 11px;
+  border-radius: 9px;
+  background: #0A1426;
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid rgba(216, 181, 106, 0.36);
+  box-shadow: var(--elev-3);
+  z-index: 200;
+  pointer-events: none;
+}
+
+/* ---------- Floating Apple Liquid Glass Top Navigation Bar ---------- */
+body.adm-minimal-ui .adm-topbar {
+  position: sticky;
+  top: var(--adm-outer-gap);
+  z-index: 60;
+  min-height: var(--adm-topbar-h);
+  margin: 0 0 20px;
+  padding: 10px 18px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 28px var(--glass-edge-shadow), inset 0 1px 0 var(--glass-highlight);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+}
+
+@supports not (backdrop-filter: blur(12px)) {
+  body.adm-minimal-ui .adm-topbar {
+    background: var(--surface-primary);
+  }
+}
+
+.adm-topbar__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.adm-topbar__heading {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+body.adm-minimal-ui .adm-topbar__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.05rem, 1.45vw, 1.28rem);
+  font-weight: 800;
+  line-height: 1.18;
+  color: var(--text-primary);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.adm-topbar__crumbs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+
+.adm-topbar__crumbs a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.adm-topbar__crumbs a:hover {
+  color: var(--primary-color);
+}
+
+/* Global Search Trigger Pill (Ctrl+K) */
+.adm-cmd-pill {
+  flex: 0 1 250px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.adm-cmd-pill:hover {
+  border-color: var(--primary-color);
+  color: var(--text-primary);
+  box-shadow: 0 0 0 3px rgba(36, 86, 166, 0.08);
+}
+
+.adm-cmd-pill svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.adm-cmd-pill__text {
+  flex: 1;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.adm-cmd-pill .adm-kbd {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--surface-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.adm-topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Ensure dropdowns stay inside viewport & elevated cleanly */
+.adm-notif-popover,
+.adm-profile-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 120;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--rad-card-sm);
+  box-shadow: var(--elev-3);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+}

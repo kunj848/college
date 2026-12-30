@@ -1,0 +1,5 @@
+# Place exported GLB assets here:
+#   academic-book.glb          (desktop master web-optimized GLB, 3-8 MB target)
+#   academic-book-mobile.glb   (mobile LOD GLB, optional)
+#   bca-laptop.glb             (secondary BCA asset, loaded on demand)
+#   nursing-stethoscope.glb    (secondary Nursing asset, loaded on demand)

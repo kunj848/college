@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.ndnakumcollege.example/</loc></url>
-  <url><loc>https://www.ndnakumcollege.example/about.php</loc></url>
-  <url><loc>https://www.ndnakumcollege.example/vision-mission.php</loc></url>
-  <url><loc>https://www.ndnakumcollege.example/management.php</loc></url>
-  <url><loc>https://www.ndnakumcollege.example/principal.php</loc></url>
-  <url><loc>https://www.ndnakumcollege.example/academics.php</loc></url>
-  <url><loc>https://www.ndnakumcollege.example/bca.php</loc></url>
-  <url><loc>https://www.ndnakumcollege.example/faculty.php</loc></url>
-  <url><loc>https://www.ndnakumcollege.example/nursing.php</loc></url>
-  <url><loc>https://www.ndnakumcollege.example/anm.php</loc></url>
-  <url><loc>https://www.ndnakumcollege.example/gnm.php</loc></url>
-  <url><loc>https://www.ndnakumcollege.example/pb-bsc-nursing.php</loc></url>
-  <url><loc>https://www.ndnakumcollege.example/bsc-nursing.php</loc></url>
-  <url><loc>https://www.ndnakumcollege.example/msc-nursing.php</loc></url>
+  <url><loc>https://ndnakuminstitute.ct.ws/</loc></url>
+  <url><loc>https://ndnakuminstitute.ct.ws/about.php</loc></url>
+  <url><loc>https://ndnakuminstitute.ct.ws/vision-mission.php</loc></url>
+  <url><loc>https://ndnakuminstitute.ct.ws/management.php</loc></url>
+  <url><loc>https://ndnakuminstitute.ct.ws/principal.php</loc></url>
+  <url><loc>https://ndnakuminstitute.ct.ws/academics.php</loc></url>
+  <url><loc>https://ndnakuminstitute.ct.ws/bca.php</loc></url>
+  <url><loc>https://ndnakuminstitute.ct.ws/nursing.php</loc></url>
+  <url><loc>https://ndnakuminstitute.ct.ws/anm.php</loc></url>
+  <url><loc>https://ndnakuminstitute.ct.ws/gnm.php</loc></url>
+  <url><loc>https://ndnakuminstitute.ct.ws/pb-bsc-nursing.php</loc></url>
+  <url><loc>https://ndnakuminstitute.ct.ws/bsc-nursing.php</loc></url>
+  <url><loc>https://ndnakuminstitute.ct.ws/msc-nursing.php</loc></url>
+  <url><loc>https://ndnakuminstitute.ct.ws/faculty.php</loc></url>
+  <url><loc>https://ndnakuminstitute.ct.ws/events.php</loc></url>
+  <url><loc>https://ndnakuminstitute.ct.ws/student-activities.php</loc></url>
+  <url><loc>https://ndnakuminstitute.ct.ws/achievements.php</loc></url>
+  <url><loc>https://ndnakuminstitute.ct.ws/gallery.php</loc></url>
+  <url><loc>https://ndnakuminstitute.ct.ws/notices.php</loc></url>
 </urlset>

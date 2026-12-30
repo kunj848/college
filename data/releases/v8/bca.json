@@ -1,0 +1,73 @@
+{
+    "version": 8,
+    "updated_at": "2026-12-30T09:45:54+01:00",
+    "department": "BCA",
+    "total_documents": 1,
+    "content_hash": "0fcb234124eb0fd1",
+    "semesters": [
+        {
+            "key": "sem-1",
+            "name": "Semester 1",
+            "count": 1,
+            "documents": [
+                {
+                    "id": "syl_20261230140855_c7e0f49786",
+                    "semester": "sem-1",
+                    "period_label": "Semester 1",
+                    "academic_year": "2026-2027",
+                    "authority_short": "MKBU",
+                    "syllabus_title": "BCA - Semester 1 Syllabus",
+                    "subject_name": "",
+                    "subject_code": "",
+                    "subject_category": "",
+                    "delivery_mode": "",
+                    "credits": "",
+                    "total_marks": "",
+                    "teaching_hours": "",
+                    "description": "",
+                    "units": [],
+                    "learning_outcomes": [],
+                    "original_filename": "BCA    Major1   Office automation    sem - 1     2023-24.pdf",
+                    "stored_filename": "syl_20261230140855_4505ff5951a88072302cc3b4.pdf",
+                    "relative_path": "uploads/syllabus/bca/syl_20261230140855_4505ff5951a88072302cc3b4.pdf",
+                    "file_size": 702121,
+                    "file_size_label": "685.7 KB",
+                    "file_hash": "2625cc89",
+                    "page_start": null,
+                    "page_end": null,
+                    "updated_at": "2026-12-30T08:38:55+00:00"
+                }
+            ]
+        },
+        {
+            "key": "sem-2",
+            "name": "Semester 2",
+            "count": 0,
+            "documents": []
+        },
+        {
+            "key": "sem-3",
+            "name": "Semester 3",
+            "count": 0,
+            "documents": []
+        },
+        {
+            "key": "sem-4",
+            "name": "Semester 4",
+            "count": 0,
+            "documents": []
+        },
+        {
+            "key": "sem-5",
+            "name": "Semester 5",
+            "count": 0,
+            "documents": []
+        },
+        {
+            "key": "sem-6",
+            "name": "Semester 6",
+            "count": 0,
+            "documents": []
+        }
+    ]
+}

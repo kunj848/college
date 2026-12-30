@@ -39,10 +39,10 @@ $ov = $bcaData['overview'] ?? [];
       <aside class="bca-editorial-showcase" data-bca-animation="slide-right" aria-label="B.C.A. Programme Profile and Computing Studio">
         <figure class="bca-studio-figure">
           <picture>
-            <source srcset="<?= esc(asset('assets/images/campus/nd-nakum-building-original.webp')) ?>" type="image/webp">
+            <source srcset="<?= esc(asset('assets/images/campus/nd-nakum-campus-original.webp')) ?>" type="image/webp">
             <img
-              src="<?= esc(asset('assets/images/campus/nd-nakum-building-original.jpg')) ?>"
-              alt="N.D. Nakum Institute of Nursing &amp; B.C.A. College main academic building, Sihor, Bhavnagar"
+              src="<?= esc(asset('assets/images/campus/nd-nakum-campus-original.jpg')) ?>"
+              alt="N.D. Nakum Institute of Nursing &amp; B.C.A. College main campus building, Sihor, Bhavnagar"
               loading="lazy"
             >
           </picture>

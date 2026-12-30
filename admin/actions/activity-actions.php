@@ -7,6 +7,7 @@ declare(strict_types=1);
  */
 
 require_once dirname(__DIR__) . '/includes/auth.php';
+require_once dirname(__DIR__, 2) . '/sync/sync-service.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
     nd_admin_json_exit(405, ['ok' => false, 'message' => 'Method not allowed.']);
@@ -211,7 +212,8 @@ if ($action === 'save_activity') {
         ? 'Activity updated successfully.'
         : 'Activity created successfully.';
     nd_audit_log('activity_saved', 'activities', $title, ['mode' => (string) ($res['mode'] ?? ''), 'department' => $department]);
-    nd_act_respond(true, $msg, $isAjax, 200, ($res['mode'] === 'updated' ? '?edit=' . rawurlencode((string) $res['id']) : ''));
+    $syncInfo = nd_sync_on_module_change('activities', ($res['mode'] ?? '') === 'updated' ? 'UPDATE' : 'CREATE', (string) ($res['id'] ?? ''), $title);
+    nd_act_respond(true, $msg . ' ' . ($syncInfo['message'] ?? ''), $isAjax, 200, ($res['mode'] === 'updated' ? '?edit=' . rawurlencode((string) $res['id']) : ''));
 }
 
 if ($action === 'toggle_publish') {
@@ -231,7 +233,8 @@ if ($action === 'toggle_publish') {
     if (!$res['ok']) {
         nd_act_respond(false, (string) ($res['error'] ?? 'Failed to update activity status.'), $isAjax, 404);
     }
-    nd_act_respond(true, $newStatus === 'published' ? 'Activity published successfully.' : 'Activity unpublished.', $isAjax, 200);
+    $syncInfo = nd_sync_on_module_change('activities', $newStatus === 'published' ? 'PUBLISH' : 'UNPUBLISH', $id, $id);
+    nd_act_respond(true, ($newStatus === 'published' ? 'Activity published successfully.' : 'Activity unpublished.') . ' ' . ($syncInfo['message'] ?? ''), $isAjax, 200);
 }
 
 if ($action === 'set_cover') {
@@ -252,6 +255,9 @@ if ($action === 'set_cover') {
         }
         return ['ok' => false, 'error' => 'Activity record not found.'];
     });
+    if ($res['ok']) {
+        nd_sync_on_module_change('activities', 'REORDER', $id, $stored);
+    }
     nd_act_respond((bool) $res['ok'], $res['ok'] ? 'Cover image updated successfully.' : (string) ($res['error'] ?? 'Unable to set cover image.'), $isAjax, $res['ok'] ? 200 : 400, '?edit=' . rawurlencode($id));
 }
 
@@ -287,6 +293,9 @@ if ($action === 'move_image') {
         }
         return ['ok' => false, 'error' => 'Activity record not found.'];
     });
+    if ($res['ok']) {
+        nd_sync_on_module_change('activities', 'REORDER', $id, $stored);
+    }
     nd_act_respond((bool) $res['ok'], $res['ok'] ? 'Image order updated.' : (string) ($res['error'] ?? 'Unable to reorder image.'), $isAjax, $res['ok'] ? 200 : 400, '?edit=' . rawurlencode($id));
 }
 
@@ -326,6 +335,7 @@ if ($action === 'remove_image') {
 
     if ($res['ok'] && $removedRel !== null && $removedRel !== '') {
         nd_upload_delete_relative($removedRel);
+        nd_sync_on_module_change('activities', 'UPDATE', $id, $stored);
     }
     nd_act_respond((bool) $res['ok'], $res['ok'] ? 'Activity image removed successfully.' : (string) ($res['error'] ?? 'Unable to remove image.'), $isAjax, $res['ok'] ? 200 : 400, '?edit=' . rawurlencode($id));
 }
@@ -359,6 +369,7 @@ if ($action === 'delete') {
             nd_upload_delete_relative($p);
         }
         nd_audit_log('activity_deleted', 'activities', $id, ['status' => 'deleted']);
+        nd_sync_on_module_change('activities', 'DELETE', $id, $id);
     }
     nd_act_respond((bool) $res['ok'], $res['ok'] ? 'Activity deleted permanently.' : (string) ($res['error'] ?? 'Unable to delete activity.'), $isAjax, $res['ok'] ? 200 : 404);
 }

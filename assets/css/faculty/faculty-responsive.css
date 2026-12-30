@@ -1,0 +1,203 @@
+/* ==========================================================================
+   N. D. NAKUM INSTITUTE OF NURSING & B.C.A. COLLEGE
+   Public Faculty Adaptive Responsive Breakpoints (1920px down to 320px)
+   ========================================================================== */
+
+/* Laptop 3-column adaptation for 4+ multiple grid */
+@media (max-width: 1359px) {
+  .fac-grid.faculty-layout--multiple .fac-card-shell {
+    flex: 0 1 calc((100% - 48px) / 3);
+    max-width: 380px;
+  }
+}
+
+@media (max-width: 1120px) {
+  .fac-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .fac-stats-panel {
+    max-width: 540px;
+  }
+
+  .fac-detail-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Tablet 2-column adaptation */
+@media (max-width: 1023px) {
+  .fac-grid.faculty-layout--triple .fac-card-shell,
+  .fac-grid.faculty-layout--multiple .fac-card-shell {
+    flex: 0 1 calc((100% - 24px) / 2);
+    min-width: 260px;
+    max-width: 400px;
+  }
+
+  .fac-spotlight__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fac-detail-hero__grid {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 1.65rem;
+  }
+}
+
+/* Single Featured Card converts cleanly to Centered Vertical Profile below 860px */
+@media (max-width: 860px) {
+  .fac-grid.faculty-layout--single {
+    max-width: 460px;
+  }
+
+  .fac-grid.faculty-layout--single .fac-card {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+    border-radius: 24px;
+  }
+
+  .fac-grid.faculty-layout--single .fac-card__media {
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+  }
+
+  .fac-grid.faculty-layout--single .fac-card__body {
+    padding: 1.5rem;
+  }
+
+  .fac-grid.faculty-layout--single .fac-card__info-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fac-grid.faculty-layout--single .fac-card__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .fac-grid.faculty-layout--single .fac-card__primary-btn {
+    width: 100%;
+  }
+
+  .fac-grid.faculty-layout--single .fac-card__page-link {
+    text-align: center;
+  }
+}
+
+@media (max-width: 720px) {
+  .fac-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .fac-tabs {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .fac-tab {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0.54rem 0.65rem;
+    font-size: 0.8rem;
+  }
+
+  .fac-controls {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .fac-search-wrap {
+    max-width: none;
+    flex: 1 1 100%;
+  }
+
+  .fac-select {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .fac-modal__layout,
+  .fac-modal__layout--full {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fac-modal__portrait {
+    max-width: 210px;
+    margin: 0 auto;
+  }
+
+  .fac-detail-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: left;
+  }
+
+  .fac-detail-portrait {
+    max-width: 240px;
+  }
+}
+
+/* Mobile 1-Column Stack (639px down to 320px) */
+@media (max-width: 639px) {
+  .fac-page {
+    padding-bottom: 6.5rem; /* Clear of Ask Nakum floating launcher */
+  }
+
+  .fac-grid.faculty-layout--double .fac-card-shell,
+  .fac-grid.faculty-layout--triple .fac-card-shell,
+  .fac-grid.faculty-layout--multiple .fac-card-shell {
+    flex: 1 1 100%;
+    min-width: 0;
+    max-width: 440px;
+  }
+
+  .fac-card__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .fac-card__primary-btn {
+    width: 100%;
+  }
+
+  .fac-card__page-link {
+    text-align: center;
+  }
+
+  .fac-spotlight__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fac-stats-panel {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+    padding: 0.85rem;
+  }
+
+  .fac-stat {
+    padding: 0.65rem 0.35rem;
+  }
+
+  .fac-modal__dialog {
+    padding: 1.25rem;
+    border-radius: 18px;
+  }
+
+  .fac-modal__meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fac-panel {
+    padding: 1.25rem;
+  }
+}
+
+/* Touch Safety: disable hover lift/tilt transforms on coarse pointers */
+@media (pointer: coarse) {
+  .fac-card:hover {
+    transform: none;
+  }
+  .fac-card:hover .fac-card__img {
+    transform: none;
+  }
+}

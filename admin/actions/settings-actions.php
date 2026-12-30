@@ -5,6 +5,7 @@ declare(strict_types=1);
  * Persist General System Settings (settings.json)
  */
 require_once dirname(__DIR__) . '/includes/auth.php';
+require_once dirname(__DIR__, 2) . '/sync/sync-service.php';
 
 $auth = nd_require_admin();
 nd_require_permission('manage_settings', null, false, 'settings.php');
@@ -67,6 +68,7 @@ nd_audit_log('settings_updated', 'settings', 'settings.json', [
     'default_theme' => $defaultTheme,
     'academic_year_mode' => $ayMode,
 ]);
-nd_admin_flash_set('success', 'System settings saved successfully.');
+$syncInfo = nd_sync_on_module_change('settings', 'UPDATE', 'settings.json', 'System settings');
+nd_admin_flash_set('success', 'System settings saved successfully. ' . ($syncInfo['message'] ?? ''));
 header('Location: ' . nd_admin_url('settings.php'));
 exit;

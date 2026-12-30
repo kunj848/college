@@ -1,0 +1,287 @@
+/* ==========================================================================
+   Nakum Admin Pro — Unified Forms, Buttons, Tables, Badges, Modals & Dark Mode
+   ========================================================================== */
+
+/* ---------- Unified Forms ---------- */
+body.adm-minimal-ui .adm-input-box {
+  min-height: 46px;
+  border-radius: var(--rad-input) !important;
+  background: var(--surface-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: none !important;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+body.adm-minimal-ui .adm-input-box:hover {
+  border-color: rgba(36, 86, 166, 0.38) !important;
+}
+
+body.adm-minimal-ui .adm-input-box:focus-within {
+  background: var(--surface-primary) !important;
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 3px rgba(36, 86, 166, 0.14) !important;
+}
+
+body.adm-minimal-ui .adm-input-box input,
+body.adm-minimal-ui .adm-input-box select {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  min-height: 42px;
+}
+
+body.adm-minimal-ui .adm-input-box select option {
+  background: var(--surface-primary);
+  color: var(--text-primary);
+}
+
+body.adm-minimal-ui .adm-textarea {
+  width: 100%;
+  min-height: 92px;
+  padding: 11px 13px;
+  border-radius: var(--rad-input) !important;
+  background: var(--surface-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary);
+  box-shadow: none !important;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+body.adm-minimal-ui .adm-textarea:focus {
+  outline: none;
+  background: var(--surface-primary) !important;
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 3px rgba(36, 86, 166, 0.14) !important;
+}
+
+body.adm-minimal-ui .nd-readonly-box {
+  background: var(--surface-tertiary) !important;
+  opacity: 0.92;
+}
+
+body.adm-minimal-ui .adm-dept-segmented,
+body.adm-minimal-ui .adm-ay-select-pill {
+  background: var(--surface-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: none !important;
+  border-radius: 12px;
+}
+
+body.adm-minimal-ui .adm-seg-btn.is-active {
+  background: var(--surface-primary) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 1px 4px rgba(20, 33, 61, 0.1) !important;
+}
+
+/* ---------- Unified Buttons ---------- */
+body.adm-minimal-ui .adm-btn,
+body.adm-minimal-ui .adm-icon-btn,
+body.adm-minimal-ui .adm-theme-pill-btn {
+  min-height: 40px;
+  border-radius: var(--rad-btn) !important;
+  font-weight: 700;
+  font-size: 0.84rem;
+  box-shadow: none !important;
+  border: 1px solid var(--border-color);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+body.adm-minimal-ui .adm-btn--sm {
+  min-height: 34px;
+  padding: 6px 13px;
+  font-size: 0.8rem;
+}
+
+body.adm-minimal-ui .adm-btn--xs {
+  min-height: 28px;
+  padding: 4px 10px;
+  font-size: 0.74rem;
+  border-radius: 9px !important;
+}
+
+body.adm-minimal-ui .adm-btn--primary {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #FFFFFF;
+}
+
+body.adm-minimal-ui .adm-btn--primary:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -6px rgba(36, 86, 166, 0.42) !important;
+}
+
+body.adm-minimal-ui .adm-btn--gold {
+  background: linear-gradient(135deg, #D8B56A, #BE933C);
+  border-color: rgba(216, 181, 106, 0.55);
+  color: #FFFFFF;
+}
+
+body.adm-minimal-ui .adm-btn--gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -6px rgba(190, 147, 60, 0.45) !important;
+}
+
+body.adm-minimal-ui .adm-btn--navy {
+  background: linear-gradient(135deg, #172B49, #101D35);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+body.adm-minimal-ui .adm-btn--ghost,
+body.adm-minimal-ui .adm-icon-btn,
+body.adm-minimal-ui .adm-theme-pill-btn {
+  background: var(--surface-primary);
+  color: var(--text-primary);
+}
+
+body.adm-minimal-ui .adm-btn--ghost:hover,
+body.adm-minimal-ui .adm-icon-btn:hover,
+body.adm-minimal-ui .adm-theme-pill-btn:hover {
+  background: var(--surface-secondary);
+  border-color: rgba(36, 86, 166, 0.35);
+  transform: translateY(-1px);
+}
+
+body.adm-minimal-ui .adm-btn--danger {
+  background: var(--danger-bg);
+  border-color: rgba(220, 53, 69, 0.35);
+  color: var(--danger-color);
+}
+
+body.adm-minimal-ui .adm-btn:active {
+  transform: scale(0.98) !important;
+}
+
+/* ---------- Unified Data Tables ---------- */
+.adm-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-primary);
+}
+
+body.adm-minimal-ui .adm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+body.adm-minimal-ui .adm-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+body.adm-minimal-ui .adm-table tbody td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+body.adm-minimal-ui .adm-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+body.adm-minimal-ui .adm-table tbody tr:hover {
+  background: var(--surface-secondary);
+}
+
+/* Clear Status Badges with Accessible Contrast */
+.adm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--surface-tertiary);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.adm-badge--published,
+.adm-badge--success { background: var(--success-bg); color: var(--success-color); }
+.adm-badge--draft,
+.adm-badge--warning { background: var(--warning-bg); color: var(--warning-color); }
+.adm-badge--gold { background: rgba(216, 181, 106, 0.2); color: var(--accent-gold-dark); }
+.adm-badge--dept,
+.adm-badge--university { background: var(--info-bg); color: var(--primary-color); }
+.adm-badge--council { background: rgba(20, 184, 166, 0.14); color: var(--accent-teal-dark); }
+
+/* ---------- Liquid Glass Modals & Toasts ---------- */
+.adm-modal:not([hidden]) .adm-modal__backdrop {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: rgba(8, 15, 30, 0.56);
+}
+
+.adm-modal__dialog {
+  border-radius: var(--rad-modal) !important;
+  background: var(--glass-bg-strong) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--elev-4) !important;
+  color: var(--text-primary) !important;
+}
+
+.adm-toast {
+  border-radius: 14px !important;
+  background: var(--glass-bg-strong) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--elev-3) !important;
+  color: var(--text-primary) !important;
+}
+
+/* ---------- Dark Mode Text Contrast Guarantees ---------- */
+html[data-adm-theme="dark"] .adm-empty {
+  color: var(--text-muted);
+  background: var(--surface-secondary);
+  border-color: var(--border-color);
+}
+
+html[data-adm-theme="dark"] .adm-dropzone-area,
+html[data-adm-theme="dark"] .nd-stepper {
+  background: var(--surface-secondary) !important;
+  border-color: var(--border-color) !important;
+  box-shadow: none !important;
+}
+
+html[data-adm-theme="dark"] .adm-profile-dropdown__item,
+html[data-adm-theme="dark"] .adm-notif-item {
+  color: var(--text-primary);
+}
+
+html[data-adm-theme="dark"] .adm-profile-dropdown__item:hover,
+html[data-adm-theme="dark"] .adm-notif-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html[data-adm-theme="dark"] .adm-badge--gold {
+  background: rgba(231, 199, 127, 0.18);
+  color: var(--accent-gold);
+}
+
+html[data-adm-theme="dark"] .adm-btn--ghost:hover {
+  background: var(--surface-tertiary);
+}

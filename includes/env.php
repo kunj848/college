@@ -84,8 +84,19 @@ function nd_env_bool(string $key, bool $default = false): bool
     return $default;
 }
 
+function nd_is_production_host(): bool
+{
+    $rawHost = strtolower(trim((string) ($_SERVER['HTTP_HOST'] ?? '')));
+    // Strip optional port suffix without trusting arbitrary hosts
+    $host = preg_replace('/:\d+$/', '', $rawHost) ?? $rawHost;
+    return in_array($host, ['ndnakuminstitute.ct.ws', 'www.ndnakuminstitute.ct.ws'], true);
+}
+
 function nd_app_env(): string
 {
+    if (nd_is_production_host()) {
+        return 'production';
+    }
     $env = strtolower(nd_env('APP_ENV', 'development'));
     return $env === 'production' ? 'production' : 'development';
 }
@@ -119,6 +130,9 @@ function nd_app_url(): string
     $configured = rtrim(nd_env('APP_URL', ''), '/');
     if ($configured !== '' && preg_match('#^https?://[a-zA-Z0-9.\-]+(:\d+)?(/.*)?$#', $configured)) {
         return $configured;
+    }
+    if (nd_is_production_host()) {
+        return 'https://ndnakuminstitute.ct.ws';
     }
     return '';
 }

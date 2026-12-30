@@ -1,12 +1,19 @@
 <?php
 declare(strict_types=1);
 
+$facultySidebarStats = function_exists('nd_faculty_stats') ? nd_faculty_stats() : ['total' => 0, 'draft' => 0, 'trashed' => 0];
+$facultyPageIds = ['faculty-index', 'faculty-create', 'faculty-edit', 'faculty-list', 'faculty-bca', 'faculty-nursing', 'faculty-drafts', 'faculty-inactive', 'faculty-trash', 'faculty-view', 'faculty-preview'];
+$isFacultyMenuActive = in_array($adminPageId, $facultyPageIds, true);
+
 $admNavItems = [
     ['id' => 'dashboard', 'label' => 'Dashboard', 'href' => nd_admin_url('dashboard.php'), 'icon' => 'grid', 'show' => true],
-    ['id' => 'bca-syllabus', 'label' => 'BCA', 'href' => nd_admin_url('bca-syllabus.php'), 'icon' => 'code', 'show' => true],
-    ['id' => 'nursing-syllabus', 'label' => 'Nursing', 'href' => nd_admin_url('nursing-syllabus.php'), 'icon' => 'heart', 'show' => true],
+    ['id' => 'bca-syllabus', 'label' => 'BCA', 'href' => nd_admin_url('bca-syllabus.php'), 'icon' => 'code', 'show' => nd_admin_can('view_department', 'BCA')],
+    ['id' => 'nursing-syllabus', 'label' => 'Nursing', 'href' => nd_admin_url('nursing-syllabus.php'), 'icon' => 'heart', 'show' => nd_admin_can('view_department', 'Nursing')],
+    ['id' => 'principal-desk', 'label' => "Principal's Desk", 'href' => nd_admin_url('principal-desk.php'), 'icon' => 'principal', 'show' => true],
+    ['id' => 'activities', 'label' => 'Activities', 'href' => nd_admin_url('activities.php'), 'icon' => 'image', 'show' => true],
     ['id' => 'reports', 'label' => 'Report', 'href' => nd_admin_url('reports.php'), 'icon' => 'chart', 'show' => nd_admin_can('view_reports')],
     ['id' => 'users', 'label' => 'User', 'href' => nd_admin_url('users.php'), 'icon' => 'users', 'show' => nd_admin_can('manage_users')],
+    ['id' => 'settings', 'label' => 'Settings', 'href' => nd_admin_url('settings.php'), 'icon' => 'shield', 'show' => nd_admin_can('manage_settings')],
 ];
 
 if (!function_exists('nd_admin_svg_icon')) {
@@ -27,6 +34,8 @@ if (!function_exists('nd_admin_svg_icon')) {
                 return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>';
             case 'heart':
                 return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>';
+            case 'principal':
+                return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/><path d="m16 11 1.5 1.5L21 9"/></svg>';
             case 'calendar':
                 return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
             case 'image':
@@ -59,6 +68,8 @@ if (!function_exists('nd_admin_svg_icon')) {
                 return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
             case 'printer':
                 return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
+            case 'cap':
+                return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 10v6"/></svg>';
             default:
                 return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>';
         }
@@ -88,7 +99,7 @@ if (!function_exists('nd_admin_svg_icon')) {
       <?php if (empty($item['show'])) { continue; } ?>
       <?php
         $isNavActive = ($adminPageId === $item['id'])
-          || ($item['id'] === 'bca-syllabus' && in_array($adminPageId, ['bca-syllabus', 'bca-repository'], true));
+          || ($item['id'] === 'bca-syllabus' && in_array($adminPageId, ['bca-syllabus', 'bca-repository', 'sync-dashboard'], true));
       ?>
       <a href="<?= esc($item['href']) ?>"
          class="adm-nav-item <?= $isNavActive ? 'is-active' : '' ?>"
@@ -98,7 +109,43 @@ if (!function_exists('nd_admin_svg_icon')) {
         <span class="adm-nav-item__label"><?= esc($item['label']) ?></span>
       </a>
     <?php endforeach; ?>
+
+    <!-- Expandable Faculty Submenu (Only Add Faculty & View Faculty) -->
+    <div class="adm-nav-group <?= $isFacultyMenuActive ? 'is-open' : '' ?>" id="adm-faculty-nav-group">
+      <button type="button"
+              class="adm-nav-item adm-nav-group__toggle <?= $isFacultyMenuActive ? 'is-active' : '' ?>"
+              id="adm-faculty-menu-btn"
+              aria-expanded="<?= $isFacultyMenuActive ? 'true' : 'false' ?>"
+              aria-controls="adm-faculty-submenu"
+              data-tooltip="Faculty">
+        <span class="adm-nav-item__icon" aria-hidden="true"><?= nd_admin_svg_icon('cap') ?></span>
+        <span class="adm-nav-item__label">Faculty</span>
+        <span class="adm-nav-badge" aria-label="<?= (int) $facultySidebarStats['total'] ?> faculty"><?= (int) $facultySidebarStats['total'] ?></span>
+        <svg class="adm-nav-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="adm-nav-submenu" id="adm-faculty-submenu" <?= $isFacultyMenuActive ? '' : 'hidden' ?>>
+        <div class="adm-nav-submenu__inner">
+          <?php if (nd_admin_can('manage_faculty')): ?>
+            <a href="<?= esc(nd_admin_url('faculty/create.php')) ?>" class="adm-sub-item <?= $adminPageId === 'faculty-create' ? 'is-active' : '' ?>">Add Faculty</a>
+          <?php endif; ?>
+          <a href="<?= esc(nd_admin_url('faculty/list.php')) ?>" class="adm-sub-item <?= in_array($adminPageId, ['faculty-list', 'faculty-bca', 'faculty-nursing', 'faculty-drafts', 'faculty-inactive', 'faculty-trash', 'faculty-view', 'faculty-preview', 'faculty-edit', 'faculty-index'], true) ? 'is-active' : '' ?>">View Faculty</a>
+        </div>
+      </div>
+    </div>
   </nav>
+  <script>
+    (function () {
+      var btn = document.getElementById('adm-faculty-menu-btn');
+      var grp = document.getElementById('adm-faculty-nav-group');
+      var sub = document.getElementById('adm-faculty-submenu');
+      if (!btn || !grp || !sub) return;
+      btn.addEventListener('click', function () {
+        var open = grp.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) { sub.removeAttribute('hidden'); } else { sub.setAttribute('hidden', ''); }
+      });
+    })();
+  </script>
 
   <div class="adm-sidebar__footer">
     <button type="button" class="adm-nav-item adm-nav-item--logout" data-open-logout-modal data-tooltip="Sign out">

@@ -436,7 +436,7 @@
 
   function init(mode) {
     const canvas = document.getElementById('three-bg-canvas');
-    if (mode === 'bca' || !canvas || typeof THREE === 'undefined' || !supportsWebGL() || isReducedMotion()) {
+    if (mode === 'bca' || mode === 'academics' || !canvas || typeof THREE === 'undefined' || !supportsWebGL() || isReducedMotion()) {
       clearScene();
       activeMode = null;
       if (canvas) canvas.style.display = 'none';

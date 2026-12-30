@@ -1,0 +1,41 @@
+{
+  "trust": {
+    "top_label": "OUR EDUCATIONAL LEGACY",
+    "name_lines": [
+      "Shivshakti",
+      "Education Trust"
+    ],
+    "secondary_text": "A Commitment to Education",
+    "management_label": "Under the Management of",
+    "management_name": "Shri V. D. Nakum",
+    "tagline_lines": [
+      "One Vision.",
+      "Two Institutions.",
+      "A Brighter Future."
+    ],
+    "supporting_message": "From building strong educational foundations to preparing future professionals, our commitment is to nurture knowledge, character and excellence in every student."
+  },
+  "school": {
+    "name": "Gyanmanjari Modern School",
+    "gujarati_name": "જ્ઞાનમંજરી મોડર્ન સ્કૂલ, સિહોર",
+    "location_label": "Sihor, Gujarat",
+    "category": "School Education",
+    "description": "Building a strong foundation for lifelong learning through academic excellence, creativity, discipline and value-based education.",
+    "address": "Vidyanagar, Near Panchshil Society, Nesda Road, Sihor, District Bhavnagar, Gujarat – 364240, India.",
+    "image": "assets/images/management/gyanmanjari-modern-school.webp",
+    "logo": "assets/images/management/gyanmanjari-modern-school-logo.webp",
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=Gyanmanjari+Modern+School+Nesda+Road+Sihor+Gujarat+364240",
+    "cta_label": "View School Location"
+  },
+  "college": {
+    "name": "N. D. Nakum Institute of Nursing & B.C.A. College",
+    "location_label": "Sihor, Gujarat",
+    "category": "Higher Education",
+    "description": "Empowering future healthcare professionals and technology innovators through quality education, practical learning and professional development.",
+    "address": "Opposite Rupali Society, Nesda Road, Navagam (Kanivav), Sihor, District Bhavnagar, Gujarat – 364240, India.",
+    "image": "assets/images/management/nd-nakum-college.webp",
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=N+D+Nakum+Institute+of+Nursing+Nesda+Road+Sihor+Gujarat+364240",
+    "cta_label": "View College Location",
+    "academics_href": "academics.php"
+  }
+}

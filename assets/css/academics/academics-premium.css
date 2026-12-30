@@ -1,0 +1,249 @@
+/* ==========================================================================
+   Academics Wing — Editorial Header, 3D Book Stage & Interactive Controls
+   Strictly scoped under .academic-experience
+   ========================================================================== */
+
+@keyframes acadGoldSweepOnce {
+  0% { background-position: 120% 0; }
+  100% { background-position: -35% 0; }
+}
+
+/* Top Split: Left Editorial (58%) | Right 3D Knowledge Book (42%) */
+.academic-experience .acad-top-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(280px, 1fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+  margin-bottom: clamp(42px, 5vw, 68px);
+}
+
+.academic-experience .acad-editorial {
+  min-width: 0;
+}
+
+.academic-experience .acad-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--acad-gold-light);
+  padding: 0.4rem 0.92rem;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 181, 106, 0.46);
+  background: rgba(8, 20, 38, 0.58);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  margin-bottom: 1.2rem;
+}
+
+.academic-experience .acad-kicker__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--acad-gold);
+  box-shadow: 0 0 0 4px rgba(216, 181, 106, 0.22);
+}
+
+.academic-experience .acad-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(2.1rem, 4.1vw, 3.65rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin: 0 0 1.05rem;
+  text-shadow: 0 10px 28px rgba(8, 20, 38, 0.48);
+}
+
+.academic-experience .acad-mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.academic-experience .acad-mask-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.academic-experience .acad-gold-sweep {
+  background: linear-gradient(
+    112deg,
+    #D8B56A 0%,
+    #F2D99C 38%,
+    #FFFFFF 50%,
+    #F2D99C 62%,
+    #D8B56A 100%
+  );
+  background-size: 240% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.academic-experience .acad-gold-sweep.is-swept {
+  animation: acadGoldSweepOnce 1.45s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
+.academic-experience .acad-rule {
+  width: 96px;
+  height: 2.5px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--acad-gold) 0%, var(--acad-gold-light) 70%, transparent 100%);
+  transform-origin: left center;
+  margin-bottom: 1.15rem;
+}
+
+.academic-experience .acad-lead {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(0.98rem, 1.1vw, 1.1rem);
+  line-height: 1.72;
+  color: rgba(248, 247, 242, 0.88);
+  max-width: 58ch;
+  margin: 0 0 1.55rem;
+}
+
+/* Interactive Wing Switcher + Motion Pause Control */
+.academic-experience .acad-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.academic-experience .acad-switch-pill,
+.academic-experience .acad-pause-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 38px;
+  padding: 0.44rem 0.92rem;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 181, 106, 0.36);
+  background: rgba(8, 20, 38, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.88);
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.academic-experience .acad-switch-pill:hover,
+.academic-experience .acad-pause-btn:hover {
+  border-color: var(--acad-gold-light);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.academic-experience .acad-switch-pill.is-active[data-wing-switch="default"] {
+  background: rgba(216, 181, 106, 0.24);
+  border-color: var(--acad-gold-light);
+  color: var(--acad-gold-light);
+}
+
+.academic-experience .acad-switch-pill.is-active[data-wing-switch="bca"] {
+  background: rgba(86, 199, 232, 0.24);
+  border-color: var(--acad-cyan);
+  color: #DDF6FE;
+}
+
+.academic-experience .acad-switch-pill.is-active[data-wing-switch="nursing"] {
+  background: rgba(54, 181, 160, 0.24);
+  border-color: var(--acad-teal);
+  color: #D6F8F1;
+}
+
+.academic-experience .acad-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--acad-gold);
+}
+
+.academic-experience .acad-pill-dot--bca { background: var(--acad-cyan); }
+.academic-experience .acad-pill-dot--nursing { background: var(--acad-teal); }
+
+.academic-experience .acad-pause-btn {
+  margin-left: 0.35rem;
+  border-color: rgba(255, 255, 255, 0.28);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* Right 3D Book Stage (Transparent when WebGL active; static SVG fallback otherwise) */
+.academic-experience .acad-book-stage {
+  position: relative;
+  width: 100%;
+  min-height: clamp(240px, 28vw, 360px);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.academic-experience .acad-book-fallback {
+  width: min(290px, 85%);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: 0.7rem;
+  padding: 1.5rem;
+  border-radius: 22px;
+  border: 1px solid rgba(216, 181, 106, 0.38);
+  background: rgba(8, 20, 38, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--acad-gold-light);
+  transition: opacity 0.45s ease;
+}
+
+.academic-experience .acad-book-fallback span {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* Hide static fallback smoothly once WebGL canvas initializes */
+.academic-experience.is-webgl-ready .acad-book-fallback {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.academic-experience .acad-stage-caption {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(242, 217, 156, 0.82);
+  padding: 0.28rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(8, 20, 38, 0.54);
+  border: 1px solid rgba(216, 181, 106, 0.28);
+}
+
+.academic-experience[data-active-wing="bca"] .acad-stage-caption {
+  color: #B4EAFA;
+  border-color: rgba(86, 199, 232, 0.45);
+}
+
+.academic-experience[data-active-wing="nursing"] .acad-stage-caption {
+  color: #A7EFE2;
+  border-color: rgba(54, 181, 160, 0.45);
+}

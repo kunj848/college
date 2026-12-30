@@ -46,7 +46,7 @@ $canonicalUrl = $canonicalBase . '/' . ($currentFile === 'index.php' ? '' : $cur
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@600;700;800&family=Noto+Sans+Gujarati:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
 
   <!-- Vendor Styles -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
@@ -68,14 +68,32 @@ $canonicalUrl = $canonicalBase . '/' . ($currentFile === 'index.php' ? '' : $cur
   <link rel="stylesheet" href="<?= esc(asset('assets/css/bca/bca-animation.css')) ?>">
   <link rel="stylesheet" href="<?= esc(asset('assets/css/bca/bca-components.css')) ?>">
   <link rel="stylesheet" href="<?= esc(asset('assets/css/bca/bca-responsive.css')) ?>">
+  <link rel="stylesheet" href="<?= esc(asset('assets/css/principal/principal-premium.css')) ?>">
+  <link rel="stylesheet" href="<?= esc(asset('assets/css/management/management-premium.css')) ?>">
+  <link rel="stylesheet" href="<?= esc(asset('assets/css/management/management-responsive.css')) ?>">
+  <link rel="stylesheet" href="<?= esc(asset('assets/css/academics/academics-background.css')) ?>">
+  <link rel="stylesheet" href="<?= esc(asset('assets/css/academics/academics-premium.css')) ?>">
+  <link rel="stylesheet" href="<?= esc(asset('assets/css/academics/academics-cards.css')) ?>">
+  <link rel="stylesheet" href="<?= esc(asset('assets/css/academics/academics-responsive.css')) ?>">
+  <link rel="stylesheet" href="<?= esc(asset('assets/css/academics/academic-model.css')) ?>">
+  <link rel="stylesheet" href="<?= esc(asset('assets/css/faculty/faculty-public.css')) ?>">
+  <link rel="stylesheet" href="<?= esc(asset('assets/css/faculty/faculty-cards.css')) ?>">
+  <link rel="stylesheet" href="<?= esc(asset('assets/css/faculty/faculty-animations.css')) ?>">
+  <link rel="stylesheet" href="<?= esc(asset('assets/css/faculty/faculty-responsive.css')) ?>">
   <?php if (!empty($extraHeadHtml)) echo $extraHeadHtml; ?>
 </head>
-<body data-page="<?= esc($pageId) ?>">
+<body
+  data-page="<?= esc($pageId) ?>"
+  data-live-manifest="<?= esc(nd_site_manifest_url()) ?>"
+  data-live-data-base="<?= esc(page_url('data/')) ?>"
+  data-live-ws="<?= esc(nd_websocket_url()) ?>"
+  data-live-version="<?= (int) nd_content_release_version() ?>"
+  data-live-poll="<?= (int) nd_live_poll_interval_ms() ?>"
+>
   <!-- Centralized WebGL Background Canvas -->
   <canvas id="three-bg-canvas" class="three-bg-canvas" aria-hidden="true"></canvas>
 
   <?php include __DIR__ . '/page-loader.php'; ?>
-  <?php include __DIR__ . '/announcement.php'; ?>
   <?php include __DIR__ . '/navbar.php'; ?>
 
   <!-- Barba Transition Curtain -->

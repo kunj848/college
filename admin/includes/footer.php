@@ -175,7 +175,9 @@ $pageId = $adminPageId ?? '';
   <?php if (in_array($pageId, ['dashboard', 'reports'], true)): ?>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
   <?php endif; ?>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="<?= esc(nd_admin_url('assets/js/admin.js?v=' . @filemtime(dirname(__DIR__) . '/assets/js/admin.js'))) ?>" defer></script>
+  <script src="<?= esc(nd_admin_url('assets/js/admin-saas-ui.js?v=' . @filemtime(dirname(__DIR__) . '/assets/js/admin-saas-ui.js'))) ?>" defer></script>
   <?php if (in_array($pageId, ['bca-syllabus', 'nursing-syllabus'], true)): ?>
     <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>

@@ -1,0 +1,68 @@
+{
+    "department": "Nursing",
+    "total_documents": 1,
+    "courses": {
+        "anm": {
+            "course_id": "anm",
+            "label": "ANM",
+            "authority_short": "GNC",
+            "duration": "2 Years",
+            "count": 0,
+            "documents": []
+        },
+        "gnm": {
+            "course_id": "gnm",
+            "label": "GNM",
+            "authority_short": "GNC",
+            "duration": "3 Years",
+            "count": 0,
+            "documents": []
+        },
+        "pb-bsc-nursing": {
+            "course_id": "pb-bsc-nursing",
+            "label": "P.B.B.Sc. Nursing",
+            "authority_short": "MKBU",
+            "duration": "2 Years",
+            "count": 0,
+            "documents": []
+        },
+        "bsc-nursing": {
+            "course_id": "bsc-nursing",
+            "label": "B.Sc. Nursing",
+            "authority_short": "MKBU",
+            "duration": "4 Years",
+            "count": 1,
+            "documents": [
+                {
+                    "id": "syl_20261230143040_4bf5745a3e",
+                    "course_id": "bsc-nursing",
+                    "course_display": "B.Sc. Nursing",
+                    "authority_short": "MKBU",
+                    "year_semester": "First Year",
+                    "period_label": "First Year",
+                    "specialization": "",
+                    "academic_year": "2026-2027",
+                    "syllabus_title": "BSC_nurshing.pdf",
+                    "subject_code": "",
+                    "subject_name": "BSC_nurshing.pdf",
+                    "description": "",
+                    "original_filename": "BSC_nurshing.pdf",
+                    "stored_filename": "syl_20261230143040_ecb4151b8d6aeca55f45fe9e.pdf",
+                    "relative_path": "uploads/syllabus/nursing/syl_20261230143040_ecb4151b8d6aeca55f45fe9e.pdf",
+                    "file_size": 1746397,
+                    "file_size_label": "1.67 MB",
+                    "file_hash": "f82003b3",
+                    "updated_at": "2026-12-30T09:00:40+00:00"
+                }
+            ]
+        },
+        "msc-nursing": {
+            "course_id": "msc-nursing",
+            "label": "M.Sc. Nursing",
+            "authority_short": "MKBU",
+            "duration": "2 Years",
+            "count": 0,
+            "documents": []
+        }
+    }
+}

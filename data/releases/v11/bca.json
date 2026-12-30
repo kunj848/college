@@ -1,0 +1,136 @@
+{
+    "version": 11,
+    "updated_at": "2026-12-30T10:07:07+01:00",
+    "department": "BCA",
+    "total_documents": 3,
+    "content_hash": "2b41c4b5292e3193",
+    "semesters": [
+        {
+            "key": "sem-1",
+            "name": "Semester 1",
+            "count": 1,
+            "documents": [
+                {
+                    "id": "syl_20261230140855_c7e0f49786",
+                    "semester": "sem-1",
+                    "period_label": "Semester 1",
+                    "academic_year": "2026-2027",
+                    "authority_short": "MKBU",
+                    "syllabus_title": "BCA - Semester 1 Syllabus",
+                    "subject_name": "",
+                    "subject_code": "",
+                    "subject_category": "",
+                    "delivery_mode": "",
+                    "credits": "",
+                    "total_marks": "",
+                    "teaching_hours": "",
+                    "description": "",
+                    "units": [],
+                    "learning_outcomes": [],
+                    "original_filename": "BCA    Major1   Office automation    sem - 1     2023-24.pdf",
+                    "stored_filename": "syl_20261230140855_4505ff5951a88072302cc3b4.pdf",
+                    "relative_path": "uploads/syllabus/bca/syl_20261230140855_4505ff5951a88072302cc3b4.pdf",
+                    "file_size": 702121,
+                    "file_size_label": "685.7 KB",
+                    "file_hash": "2625cc89",
+                    "page_start": null,
+                    "page_end": null,
+                    "updated_at": "2026-12-30T08:38:55+00:00"
+                }
+            ]
+        },
+        {
+            "key": "sem-2",
+            "name": "Semester 2",
+            "count": 0,
+            "documents": []
+        },
+        {
+            "key": "sem-3",
+            "name": "Semester 3",
+            "count": 0,
+            "documents": []
+        },
+        {
+            "key": "sem-4",
+            "name": "Semester 4",
+            "count": 0,
+            "documents": []
+        },
+        {
+            "key": "sem-5",
+            "name": "Semester 5",
+            "count": 0,
+            "documents": []
+        },
+        {
+            "key": "sem-6",
+            "name": "Semester 6",
+            "count": 2,
+            "documents": [
+                {
+                    "id": "syl_20261230143158_9d295fbd85",
+                    "semester": "sem-6",
+                    "period_label": "Semester 6",
+                    "academic_year": "2026-2027",
+                    "authority_short": "MKBU",
+                    "syllabus_title": "Microsoft Word - BCA-SEM-6 ASP.NET-MAJOR-14",
+                    "subject_name": "Microsoft Word - BCA-SEM-6 ASP.NET-MAJOR-14",
+                    "subject_code": "",
+                    "subject_category": "Major",
+                    "delivery_mode": "Theory & Practical",
+                    "credits": "3",
+                    "total_marks": "",
+                    "teaching_hours": "0 3 Hours in a week +01 Hours Practical",
+                    "description": "The course has been designed keeping in view the disciplinary BCA Programme in Computer Science and is also open to students of the university under choice-based credit system (CBCS). The course is design to develop conceptual knowledge of web development to improve skill for practical implementation of it. By thend of this course , students should be able to-For Example , (I)To learn about basic features of ASP.NET and its controls. (II)To create an ASP.NET application using standard .NET Controls. (III) To learn about connecting data sources using ADO.NET and managing them. LO: Learning Outcome",
+                    "units": [],
+                    "learning_outcomes": [
+                        "LO1–To design web applications using ASP.NET.",
+                        "LO 2 – To use ASP.NET controls in web applications.",
+                        "LO 3 –To create database driven ASP.NET web applications."
+                    ],
+                    "original_filename": "BCA Sem-6 - Major14  - 27193 - Web Application Development Using ASP.NET    2025-26.pdf",
+                    "stored_filename": "syl_20261230143158_6b9c11b31666241607231afa.pdf",
+                    "relative_path": "uploads/syllabus/bca/syl_20261230143158_6b9c11b31666241607231afa.pdf",
+                    "file_size": 946475,
+                    "file_size_label": "924.3 KB",
+                    "file_hash": "0ff75b39",
+                    "page_start": 1,
+                    "page_end": 3,
+                    "updated_at": "2026-12-30T09:01:58+00:00"
+                },
+                {
+                    "id": "syl_20261230141818_17d711b35b",
+                    "semester": "sem-6",
+                    "period_label": "Semester 6",
+                    "academic_year": "2026-2027",
+                    "authority_short": "MKBU",
+                    "syllabus_title": "Microsoft Word - BCA-SEM-6-ADVANCE JAVA-MAJOR-16",
+                    "subject_name": "Microsoft Word - BCA-SEM-6-ADVANCE JAVA-MAJOR-16",
+                    "subject_code": "",
+                    "subject_category": "Major Core",
+                    "delivery_mode": "Theory & Practical",
+                    "credits": "4",
+                    "total_marks": "",
+                    "teaching_hours": "0 3 Hours in a week + 2hrs practical",
+                    "description": "The course has been designed keeping in view the core course nature of the programme. It is a core course for the BCA programme in Science and is also open to students of the university under Choice Based Credit System (CBCS). The course is design to develop Advance JAVA programming skill based on object oriented programming concepts and develop problem solving skill with OOPs concepts by providing theory and practical knowledge.",
+                    "units": [],
+                    "learning_outcomes": [
+                        "LO 1 – Write a OOP based Advance program using JAVA",
+                        "LO 2 –Database programming using java",
+                        "LO 3 –Application development"
+                    ],
+                    "original_filename": "BCA Sem-6 - Major16 -  27197 - Advance JAVA   2025-26.pdf",
+                    "stored_filename": "syl_20261230141818_ae53ed5a352a55f216d8347a.pdf",
+                    "relative_path": "uploads/syllabus/bca/syl_20261230141818_ae53ed5a352a55f216d8347a.pdf",
+                    "file_size": 803988,
+                    "file_size_label": "785.1 KB",
+                    "file_hash": "77b67bb2",
+                    "page_start": 1,
+                    "page_end": 3,
+                    "updated_at": "2026-12-30T08:48:18+00:00"
+                }
+            ]
+        }
+    ]
+}

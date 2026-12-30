@@ -14,9 +14,50 @@ $settings = nd_app_settings();
 $canManageSettings = nd_admin_can('manage_settings');
 $uploadBytes = nd_storage_dir_bytes(ND_UPLOADS_DIR);
 $storageBytes = nd_storage_dir_bytes(ND_STORAGE_DIR);
+$unusedRecoveryKeys = nd_admin_count_unused_recovery_keys((string) ($adminAuth['username'] ?? ''));
+$freshRecoveryKeys = [];
+if (!empty($_SESSION['nd_admin_fresh_recovery_keys']) && is_array($_SESSION['nd_admin_fresh_recovery_keys'])) {
+    $freshRecoveryKeys = $_SESSION['nd_admin_fresh_recovery_keys'];
+    unset($_SESSION['nd_admin_fresh_recovery_keys']);
+}
 
 include __DIR__ . '/includes/header.php';
 ?>
+
+<?php if (!empty($freshRecoveryKeys)): ?>
+<section class="adm-card glass-card adm-recovery-keys-box" aria-live="polite">
+  <div class="adm-card__head">
+    <div>
+      <h2>Your New One-Time Recovery Keys</h2>
+      <p class="adm-chart-sub">Save these 6 keys somewhere safe. They will not be shown again, and each key can be used once on <code>Forgot password?</code>.</p>
+    </div>
+    <button type="button" class="adm-btn adm-btn--gold adm-btn--sm" id="adm-copy-recovery-keys">Copy All Keys</button>
+  </div>
+  <div class="adm-recovery-keys-grid" id="adm-recovery-keys-list">
+    <?php foreach ($freshRecoveryKeys as $rk): ?>
+      <code class="adm-recovery-key-chip"><?= esc((string) $rk) ?></code>
+    <?php endforeach; ?>
+  </div>
+</section>
+<script>
+  (function () {
+    var btn = document.getElementById('adm-copy-recovery-keys');
+    var list = document.getElementById('adm-recovery-keys-list');
+    if (!btn || !list) return;
+    btn.addEventListener('click', function () {
+      var text = Array.prototype.map.call(list.querySelectorAll('.adm-recovery-key-chip'), function (el) {
+        return el.textContent.trim();
+      }).join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = 'Copied!';
+          setTimeout(function () { btn.textContent = 'Copy All Keys'; }, 2200);
+        });
+      }
+    });
+  })();
+</script>
+<?php endif; ?>
 
 <div class="adm-grid-2">
   <section class="adm-card glass-card">
@@ -122,6 +163,44 @@ include __DIR__ . '/includes/header.php';
 
         <div style="margin-top:1rem;">
           <button type="submit" class="adm-btn adm-btn--gold">Update Password</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="adm-card glass-card">
+      <div class="adm-card__head">
+        <h2>Account Recovery (Forgot Password)</h2>
+        <span class="adm-badge <?= $unusedRecoveryKeys > 0 ? 'adm-badge--published' : 'adm-badge--gold' ?>"><?= $unusedRecoveryKeys ?> Key<?= $unusedRecoveryKeys === 1 ? '' : 's' ?> Left</span>
+      </div>
+
+      <form method="post" action="<?= esc(nd_admin_url('actions/account-actions.php')) ?>" data-admin-lock style="margin-bottom:1.1rem;">
+        <?= nd_admin_csrf_field() ?>
+        <input type="hidden" name="action" value="save_recovery_email">
+        <input type="hidden" name="return_to" value="settings.php">
+        <div class="adm-field">
+          <label for="rec-email">Personal Recovery Email (for 6-Digit Reset Code)</label>
+          <div class="adm-input-box">
+            <input id="rec-email" name="recovery_email" type="email" value="<?= esc((string) ($adminRec['email'] ?? '')) ?>" placeholder="you@example.edu">
+          </div>
+        </div>
+        <div style="margin-top:0.65rem;">
+          <button type="submit" class="adm-btn adm-btn--ghost adm-btn--sm">Save Recovery Email</button>
+        </div>
+      </form>
+
+      <form method="post" action="<?= esc(nd_admin_url('actions/account-actions.php')) ?>" data-admin-lock>
+        <?= nd_admin_csrf_field() ?>
+        <input type="hidden" name="action" value="generate_recovery_keys">
+        <input type="hidden" name="return_to" value="settings.php">
+        <div class="adm-field">
+          <label for="rec-cur-pass">Confirm Current Password to Generate 6 New Keys</label>
+          <div class="adm-input-box">
+            <input id="rec-cur-pass" name="current_password" type="password" autocomplete="current-password" placeholder="Replaces any previous keys" required>
+            <button type="button" class="adm-eye-btn" data-toggle-password="rec-cur-pass" aria-label="Show current password">Show</button>
+          </div>
+        </div>
+        <div style="margin-top:0.65rem;">
+          <button type="submit" class="adm-btn adm-btn--gold adm-btn--sm">Generate 6 One-Time Keys</button>
         </div>
       </form>
     </section>

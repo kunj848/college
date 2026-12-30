@@ -74,6 +74,15 @@ $topbarHeadingText = ($adminPageId === 'dashboard') ? 'Dashboard' : $adminTitle;
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?= esc(nd_admin_url('assets/css/admin.css?v=' . @filemtime(dirname(__DIR__) . '/assets/css/admin.css'))) ?>">
+  <link rel="stylesheet" href="<?= esc(asset('assets/css/faculty/faculty-admin.css')) ?>">
+  <link rel="stylesheet" href="<?= esc(nd_admin_url('assets/css/admin-tokens.css?v=' . @filemtime(dirname(__DIR__) . '/assets/css/admin-tokens.css'))) ?>">
+  <link rel="stylesheet" href="<?= esc(nd_admin_url('assets/css/admin-shell.css?v=' . @filemtime(dirname(__DIR__) . '/assets/css/admin-shell.css'))) ?>">
+  <link rel="stylesheet" href="<?= esc(nd_admin_url('assets/css/admin-liquid-fluent.css?v=' . @filemtime(dirname(__DIR__) . '/assets/css/admin-liquid-fluent.css'))) ?>">
+  <link rel="stylesheet" href="<?= esc(nd_admin_url('assets/css/admin-components.css?v=' . @filemtime(dirname(__DIR__) . '/assets/css/admin-components.css'))) ?>">
+  <link rel="stylesheet" href="<?= esc(nd_admin_url('assets/css/admin-responsive.css?v=' . @filemtime(dirname(__DIR__) . '/assets/css/admin-responsive.css'))) ?>">
+  <?php if (!empty($adminExtraCss) && is_array($adminExtraCss)): foreach ($adminExtraCss as $cssRel): ?>
+    <link rel="stylesheet" href="<?= esc(nd_admin_url($cssRel . '?v=' . @filemtime(dirname(__DIR__) . '/' . ltrim($cssRel, '/')))) ?>">
+  <?php endforeach; endif; ?>
 </head>
 <body class="adm-shell-body adm-minimal-ui" data-admin-page="<?= esc($adminPageId) ?>">
   <div class="adm-ambient-bg" aria-hidden="true"></div>
@@ -91,8 +100,27 @@ $topbarHeadingText = ($adminPageId === 'dashboard') ? 'Dashboard' : $adminTitle;
           </button>
           <div class="adm-topbar__heading">
             <h1 class="adm-topbar__title"><?= esc($topbarHeadingText) ?></h1>
+            <?php if (!empty($adminBreadcrumbs)): ?>
+              <nav class="adm-topbar__crumbs" aria-label="Breadcrumb">
+                <a href="<?= esc(nd_admin_url('dashboard.php')) ?>">Admin</a>
+                <?php foreach ($adminBreadcrumbs as $bc): ?>
+                  <span aria-hidden="true">/</span>
+                  <?php if (!empty($bc['href'])): ?>
+                    <a href="<?= esc((string) $bc['href']) ?>"><?= esc((string) ($bc['label'] ?? '')) ?></a>
+                  <?php else: ?>
+                    <span><?= esc((string) ($bc['label'] ?? '')) ?></span>
+                  <?php endif; ?>
+                <?php endforeach; ?>
+              </nav>
+            <?php endif; ?>
           </div>
         </div>
+
+        <button type="button" class="adm-cmd-pill" id="adm-cmd-open-btn" aria-label="Open global search (Ctrl+K)">
+          <?= nd_admin_svg_icon('search') ?>
+          <span class="adm-cmd-pill__text">Search...</span>
+          <kbd class="adm-kbd">Ctrl K</kbd>
+        </button>
 
         <div class="adm-topbar__right">
           <?php if ($adminPageId === 'dashboard'): ?>

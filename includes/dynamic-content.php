@@ -62,6 +62,20 @@ function nd_activity_departments(): array
     return ['BCA', 'Nursing', 'College-wide'];
 }
 
+function nd_principal_departments(): array
+{
+    return [
+        'Nursing & B.C.A. (Both Wings)',
+        'B.C.A. Department',
+        'Nursing Department',
+    ];
+}
+
+function nd_principal_media_url(string $id, string $storedFilename): string
+{
+    return page_url('api/media.php?type=principal&id=' . rawurlencode($id) . '&file=' . rawurlencode($storedFilename));
+}
+
 function nd_subject_categories(): array
 {
     return [
@@ -120,12 +134,52 @@ function nd_get_published_bca_syllabus(?string $semesterKey = null): array
 
 function nd_get_published_nursing_syllabus(string $courseSlug, ?string $period = null, ?string $specialization = null): array
 {
-    return getPublishedSyllabus('Nursing', $courseSlug, $period, $specialization);
+    $rows = getPublishedSyllabus('Nursing', $courseSlug, $period, $specialization);
+    if (!empty($rows) || !function_exists('nd_content_read_module')) {
+        return $rows;
+    }
+    // Production fallback: read published multi-module snapshot when storage/syllabus.json is empty/absent
+    $mod = nd_content_read_module('nursing');
+    $docs = is_array($mod['courses'][$courseSlug]['documents'] ?? null) ? $mod['courses'][$courseSlug]['documents'] : [];
+    if (empty($docs)) {
+        return [];
+    }
+    return array_values(array_filter($docs, static function (array $rec) use ($period, $specialization): bool {
+        if ($period !== null && $period !== '' && $period !== 'all' && ($rec['year_semester'] ?? '') !== $period) {
+            return false;
+        }
+        if ($specialization !== null && $specialization !== '' && $specialization !== 'all' && ($rec['specialization'] ?? '') !== $specialization) {
+            return false;
+        }
+        return true;
+    }));
 }
 
 function nd_get_published_activities(?string $department = null, ?string $nursingCourse = null, ?string $category = null): array
 {
     $all = nd_activity_records($department, $nursingCourse, true);
+    if (empty($all) && function_exists('nd_content_read_module')) {
+        $mod = nd_content_read_module('activities');
+        $pub = is_array($mod['records'] ?? null) ? $mod['records'] : [];
+        $all = array_values(array_filter($pub, static function ($rec) use ($department, $nursingCourse): bool {
+            if (!is_array($rec)) {
+                return false;
+            }
+            if ($department !== null && $department !== '' && $department !== 'all') {
+                $rd = (string) ($rec['department'] ?? '');
+                if ($rd !== $department && $rd !== 'College-wide') {
+                    return false;
+                }
+            }
+            if ($nursingCourse !== null && $nursingCourse !== '') {
+                $rc = (string) ($rec['nursing_course'] ?? '');
+                if ($rc !== $nursingCourse && $rc !== '') {
+                    return false;
+                }
+            }
+            return true;
+        }));
+    }
     if ($category === null || $category === '' || $category === 'all') {
         return $all;
     }

@@ -27,9 +27,16 @@ $validDepts = ['All', 'BCA', 'Nursing'];
 if ($action === 'create_user') {
     $username = trim((string) ($_POST['username'] ?? ''));
     $displayName = trim((string) ($_POST['display_name'] ?? ''));
+    $email = trim((string) ($_POST['email'] ?? ''));
     $role = nd_normalize_role((string) ($_POST['role'] ?? 'Read-Only Viewer'));
     $dept = trim((string) ($_POST['department'] ?? 'All'));
     $password = (string) ($_POST['password'] ?? '');
+
+    if ($email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+        nd_admin_flash_set('error', 'Please enter a valid recovery email address.');
+        header('Location: ' . nd_admin_url('users.php'));
+        exit;
+    }
 
     if ($username === '' || !preg_match('/^[A-Za-z0-9._-]{3,40}$/', $username)) {
         nd_admin_flash_set('error', 'Username must be 3–40 characters (letters, numbers, dot, underscore, hyphen).');
@@ -61,6 +68,7 @@ if ($action === 'create_user') {
         'id' => nd_generate_id('usr'),
         'username' => $username,
         'display_name' => $displayName !== '' ? $displayName : $username,
+        'email' => $email,
         'role' => $role,
         'department' => $dept,
         'active' => true,
@@ -97,9 +105,16 @@ if ($action === 'create_user') {
 if ($action === 'update_user') {
     $userId = trim((string) ($_POST['user_id'] ?? ''));
     $displayName = trim((string) ($_POST['display_name'] ?? ''));
+    $email = trim((string) ($_POST['email'] ?? ''));
     $role = nd_normalize_role((string) ($_POST['role'] ?? 'Read-Only Viewer'));
     $dept = trim((string) ($_POST['department'] ?? 'All'));
     $active = !empty($_POST['active']);
+
+    if ($email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+        nd_admin_flash_set('error', 'Please enter a valid recovery email address.');
+        header('Location: ' . nd_admin_url('users.php'));
+        exit;
+    }
 
     if (!in_array($dept, $validDepts, true)) {
         $dept = 'All';
@@ -113,7 +128,7 @@ if ($action === 'update_user') {
     }
 
     $targetUsername = '';
-    $res = nd_storage_mutate('admin.json', static function (array &$store) use ($userId, $displayName, $role, $dept, $active, &$targetUsername): array {
+    $res = nd_storage_mutate('admin.json', static function (array &$store) use ($userId, $displayName, $email, $role, $dept, $active, &$targetUsername): array {
         nd_admin_ensure_users_array($store);
         $superActiveCount = 0;
         $targetIdx = null;
@@ -136,12 +151,14 @@ if ($action === 'update_user') {
 
         $targetUsername = (string) ($store['users'][$targetIdx]['username'] ?? '');
         $store['users'][$targetIdx]['display_name'] = $displayName !== '' ? $displayName : $targetUsername;
+        $store['users'][$targetIdx]['email'] = $email;
         $store['users'][$targetIdx]['role'] = $role;
         $store['users'][$targetIdx]['department'] = $dept;
         $store['users'][$targetIdx]['active'] = $active;
         $store['users'][$targetIdx]['updated_at'] = gmdate('c');
         if (!empty($store['users'][$targetIdx]['is_primary'])) {
             $store['role'] = $role;
+            $store['email'] = $email;
         }
         return ['ok' => true];
     });

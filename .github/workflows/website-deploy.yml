@@ -54,12 +54,21 @@ jobs:
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
-          if [ -z "${FTP_SERVER:-}" ] || [ -z "${FTP_USERNAME:-}" ] || [ -z "${FTP_PASSWORD:-}" ]; then
+          MISSING=0
+          for NAME in FTP_SERVER FTP_USERNAME FTP_PASSWORD; do
+            if [ -n "${!NAME:-}" ]; then
+              echo "${NAME}: SET"
+            else
+              echo "${NAME}: MISSING"
+              MISSING=1
+            fi
+          done
+          if [ "$MISSING" -ne 0 ]; then
             echo "configured=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::InfinityFree FTPS secrets (FTP_SERVER, FTP_USERNAME, FTP_PASSWORD) are not yet configured. Skipping upload cleanly."
-          else
-            echo "configured=true" >> "$GITHUB_OUTPUT"
+            echo "::error::One or more InfinityFree FTPS secrets are missing (see SET/MISSING above). Add them under Repository secrets or the 'production' environment secrets."
+            exit 1
           fi
+          echo "configured=true" >> "$GITHUB_OUTPUT"
 
       - name: Prepare Allowlisted Public Staging Directory (Excludes admin/sync/secrets)
         if: steps.creds.outputs.configured == 'true'

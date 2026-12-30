@@ -1,8 +1,8 @@
 {
     "version": 11,
-    "published_at": "2026-12-30T09:07:07+00:00",
+    "published_at": "2026-12-30T09:10:54+00:00",
     "release_dir": "releases/v11",
-    "content_hash": "6ab3e41cfc09b967",
+    "content_hash": "d2b6c3ca13ddd26d",
     "changed_modules": [
         "bca"
     ],
@@ -14,7 +14,7 @@
         },
         "bca": {
             "version": 11,
-            "hash": "de4de434d5f47674",
+            "hash": "072ec229541b238f",
             "file": "releases/v11/bca.json"
         },
         "nursing": {

@@ -126,11 +126,12 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL || 'https://ndnakuminstitute.ct.ws/' }}
           APP_ENV: ${{ vars.APP_ENV || 'production' }}
         run: |
-          if echo "${FTP_SERVER_DIR}${SITE_URL}" | grep -qi 'ndnakumcollege\.rf\.gd'; then
+          REMOTE_DIR="${FTP_SERVER_DIR%/}/"
+          if echo "${REMOTE_DIR}${SITE_URL}" | grep -qi 'ndnakumcollege\.rf\.gd'; then
             echo "ERROR: Refusing to deploy to old domain ndnakumcollege.rf.gd!" >&2
             exit 1
           fi
-          echo "Deploying (${APP_ENV}) to ${SITE_URL} -> ${FTP_SERVER_DIR} (Explicit FTPS, no --delete)..."
+          echo "Deploying (${APP_ENV}) to ${SITE_URL} -> ${REMOTE_DIR} (Explicit FTPS, no --delete)..."
           lftp -e "
             set cmd:fail-exit yes;
             set ftp:ssl-force true;
@@ -140,13 +141,13 @@ jobs:
             set net:timeout 30;
             set net:max-retries 3;
             open -u \"${FTP_USERNAME}\",\"${FTP_PASSWORD}\" -p ${FTP_PORT} ftp://${FTP_SERVER};
-            mirror --reverse --verbose --parallel=2 --overwrite \
+            mirror --reverse --verbose --parallel=2 --no-perms \
               --exclude-glob .env \
               --exclude-glob .env.* \
               --exclude-glob *.log \
               --exclude-glob storage/*.json \
               --exclude-glob storage/*.lock \
-              _deploy_stage ${FTP_SERVER_DIR};
+              _deploy_stage \"${REMOTE_DIR}\";
             bye
           "
 
@@ -159,6 +160,7 @@ jobs:
           FTP_PORT: ${{ vars.FTP_PORT || '21' }}
           FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR || '/ndnakuminstitute.ct.ws/htdocs/' }}
         run: |
+          REMOTE_DIR="${FTP_SERVER_DIR%/}/"
           lftp -e "
             set cmd:fail-exit yes;
             set ftp:ssl-force true;
@@ -167,9 +169,12 @@ jobs:
             set ssl:verify-certificate yes;
             set net:timeout 30;
             open -u \"${FTP_USERNAME}\",\"${FTP_PASSWORD}\" -p ${FTP_PORT} ftp://${FTP_SERVER};
-            ls ${FTP_SERVER_DIR}bca.php;
-            ls ${FTP_SERVER_DIR}includes/page-loader.php;
-            ls ${FTP_SERVER_DIR}data/manifest.json;
-            ls ${FTP_SERVER_DIR}data/bca/manifest.json;
+            ls \"${REMOTE_DIR}bca.php\";
+            ls \"${REMOTE_DIR}includes/page-loader.php\";
+            ls \"${REMOTE_DIR}data/manifest.json\";
+            ls \"${REMOTE_DIR}data/bca/manifest.json\";
+            get \"${REMOTE_DIR}includes/page-loader.php\" -o /tmp/remote-page-loader.php;
             bye
           "
+          grep -q "N.D. Nakum Institute" /tmp/remote-page-loader.php
+          echo "Verified remote includes/page-loader.php shows 'N.D. Nakum Institute'."

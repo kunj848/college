@@ -1,4 +1,4 @@
-﻿# ==============================================================================
+# ==============================================================================
 # N.D. Nakum Institute — One-Command Publish via GitHub Actions CI/CD
 # Target: https://ndnakuminstitute.ct.ws/ (/ndnakuminstitute.ct.ws/htdocs/)
 # Exports public JSON snapshots (never secrets/storage/*.json), runs CI checks,

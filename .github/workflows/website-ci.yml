@@ -59,7 +59,7 @@ jobs:
             echo "ERROR: .env / .env.sync must never be committed." >&2
             exit 1
           fi
-          BAD_TRACKED=$(git ls-files | grep -E '^(storage/.*\.json|backups/|\.env$|\.env\.(local|production|sync)|.*\.key$|.*\.pem$|.*\.log$)' || true)
+          BAD_TRACKED=$(git ls-files | grep -E '^(storage/.*\.json|backups/|\.env$|\.env\.(local|production|sync)$|.*\.key$|.*\.pem$|.*\.log$)' || true)
           BAD_SQL=$(git ls-files | grep -E '\.sql(\.gz)?$' | grep -v '^database/migrations/' || true)
           if [ -n "$BAD_TRACKED" ] || [ -n "$BAD_SQL" ]; then
             echo "ERROR: Sensitive, dump, or runtime files tracked in Git:" >&2

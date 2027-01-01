@@ -104,6 +104,18 @@ function nd_admin_url(string $path = ''): string
     return page_url('admin/' . $clean);
 }
 
+function nd_admin_dashboard_route(string $role): string
+{
+    $normalized = nd_normalize_role($role);
+    if ($normalized === 'BCA Administrator') {
+        return 'bca-dashboard.php';
+    }
+    if ($normalized === 'Nursing Administrator') {
+        return 'nursing-dashboard.php';
+    }
+    return 'dashboard.php';
+}
+
 /**
  * Backward-compatible reader returning the primary admin store record.
  */

@@ -4,6 +4,11 @@ declare(strict_types=1);
 require_once __DIR__ . '/includes/auth.php';
 require_once dirname(__DIR__) . '/sync/sync-service.php';
 $adminAuth = nd_require_admin();
+$currentRole = nd_normalize_role((string) ($adminAuth['role'] ?? ''));
+if (in_array($currentRole, ['BCA Administrator', 'Nursing Administrator'], true)) {
+    header('Location: ' . nd_admin_url(nd_admin_dashboard_route($currentRole)));
+    exit;
+}
 
 $adminPageId = 'dashboard';
 $adminTitle = 'Dashboard';

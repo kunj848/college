@@ -4,7 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/includes/auth.php';
 
 if (nd_admin_is_authenticated()) {
-    header('Location: ' . nd_admin_url('dashboard.php'));
+    header('Location: ' . nd_admin_url(nd_admin_dashboard_route(nd_admin_current_role())));
     exit;
 }
 
@@ -49,7 +49,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             } else {
                 nd_admin_flash_set('success', 'Signed in to Nakum Admin Pro.');
             }
-            header('Location: ' . nd_admin_url('dashboard.php'));
+            header('Location: ' . nd_admin_url(nd_admin_dashboard_route(nd_admin_current_role())));
             exit;
         }
         $errorMsg = (string) ($attempt['error'] ?? 'Unable to verify credentials.');

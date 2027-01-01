@@ -4,7 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/includes/auth.php';
 
 if (nd_admin_is_authenticated()) {
-    header('Location: ' . nd_admin_url('dashboard.php'));
+    header('Location: ' . nd_admin_url(nd_admin_dashboard_route(nd_admin_current_role())));
     exit;
 }
 
@@ -15,67 +15,77 @@ header('X-Frame-Options: SAMEORIGIN');
 header('X-Content-Type-Options: nosniff');
 
 $errorMsg = '';
-$infoMsg = '';
 $successMsg = '';
-$enteredUsername = '';
-$rememberChecked = true;
-$isSecureTransport = nd_is_https();
-$isDesktopClient = stripos((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 'NakumCampusAdmin') !== false;
-
-if (!empty($_GET['reset'])) {
-    $successMsg = 'Your password has been reset successfully. Please sign in with your new password.';
-} elseif (!empty($_GET['expired'])) {
-    $infoMsg = 'Your administrative session timed out due to inactivity. Please sign in again.';
+$infoMsg = '';
+$selectedLoginRole = strtolower(trim((string) ($_GET['role'] ?? '')));
+if (!in_array($selectedLoginRole, ['bca', 'nursing'], true)) {
+    $selectedLoginRole = '';
+}
+$selectedAccountUsername = '';
+if ($selectedLoginRole !== '') {
+    $wantedRole = $selectedLoginRole === 'bca' ? 'BCA Administrator' : 'Nursing Administrator';
+    $wantedDepartment = $selectedLoginRole === 'bca' ? 'bca' : 'nursing';
+    $roleAccounts = [];
+    foreach (nd_admin_users_all() as $account) {
+        if (!empty($account['active'])
+            && nd_normalize_role((string) ($account['role'] ?? '')) === $wantedRole
+            && strtolower(trim((string) ($account['department'] ?? ''))) === $wantedDepartment) {
+            $roleAccounts[] = (string) ($account['username'] ?? '');
+        }
+    }
+    if (count($roleAccounts) === 1) {
+        $selectedAccountUsername = $selectedLoginRole === 'bca' ? 'BCA' : 'Nursing';
+    }
+}
+if ((!empty($_GET['reason']) && $_GET['reason'] === 'timeout') || !empty($_GET['expired'])) {
+    $infoMsg = 'Your session expired. Please sign in again.';
 } elseif (!empty($_GET['logged_out'])) {
     $infoMsg = 'You have been securely logged out.';
 } elseif (!empty($_GET['auth'])) {
-    $infoMsg = 'Please sign in with administrative credentials to access Nakum Admin Pro.';
+    $infoMsg = 'Please sign in with your administrative passphrase.';
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $csrf = (string) ($_POST['csrf_token'] ?? '');
-    // Trim accidental outer whitespace on username ONLY; never alter password characters.
-    $enteredUsername = trim((string) ($_POST['username'] ?? ''));
-    $password = (string) ($_POST['password'] ?? '');
-    $rememberChecked = !empty($_POST['remember_me']);
-
+    $role = strtolower(trim((string) ($_POST['admin_role'] ?? '')));
+    $selectedLoginRole = in_array($role, ['bca', 'nursing'], true) ? $role : '';
+    $username = trim((string) ($_POST['username'] ?? ''));
+    $selectedAccountUsername = $username;
+    $passphrase = (string) ($_POST['passphrase'] ?? '');
     if (!nd_admin_verify_csrf($csrf)) {
-        $errorMsg = 'Security token validation failed. Please refresh the page and try again.';
+        $errorMsg = 'Security validation failed. Please refresh and try again.';
     } else {
-        $attempt = nd_admin_attempt_login($enteredUsername, $password, $rememberChecked);
-        if ($attempt['ok']) {
-            if (!empty($attempt['must_change_password'])) {
-                nd_admin_flash_set('warning', 'Welcome back. Please update your password in Settings before production deployment.');
-            } else {
-                nd_admin_flash_set('success', 'Signed in to Nakum Admin Pro.');
-            }
-            header('Location: ' . nd_admin_url('dashboard.php'));
+        $attempt = nd_admin_attempt_passphrase($passphrase, $role, $username);
+        if (!empty($attempt['ok'])) {
+            nd_admin_flash_set('success', 'Signed in to Nakum Admin Pro.');
+            $redirectRole = (string) ($attempt['role'] ?? '');
+            $redirect = nd_admin_dashboard_route($redirectRole);
+            header('Location: ' . nd_admin_url($redirect));
             exit;
         }
-        $errorMsg = (string) ($attempt['error'] ?? 'Unable to verify credentials.');
+        $errorMsg = (string) ($attempt['error'] ?? 'Unable to sign in. Please check your passphrase.');
     }
 }
+
+$isSecureTransport = nd_is_https();
+$helpModalId = 'adm-passphrase-help';
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#101D35">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Nakum Admin">
   <title>Sign In | Nakum Admin Pro</title>
   <link rel="icon" type="image/png" href="<?= esc(asset('assets/images/logo/favicon.png')) ?>">
-  <link rel="apple-touch-icon" href="<?= esc(nd_admin_url('assets/icons/apple-touch-icon.png')) ?>">
-  <link rel="manifest" href="<?= esc(nd_admin_url('manifest.webmanifest')) ?>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?= esc(nd_admin_url('assets/css/admin.css?v=' . @filemtime(__DIR__ . '/assets/css/admin.css'))) ?>">
+  <link rel="stylesheet" href="<?= esc(nd_admin_url('assets/css/admin-passphrase.css?v=' . @filemtime(__DIR__ . '/assets/css/admin-passphrase.css'))) ?>">
 </head>
-<body class="adm-login-body">
+<body class="adm-login-body adm-passphrase-body">
   <div class="adm-ambient-bg" aria-hidden="true" style="--adm-campus-bg: url('<?= esc(asset('assets/images/campus/nd-nakum-entrance-gate.webp')) ?>');">
     <div class="adm-campus-photo"></div>
     <div class="adm-twilight-scrim"></div>
@@ -84,164 +94,143 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     <span class="adm-ambient-orb adm-ambient-orb--blue"></span>
   </div>
 
-  <main class="adm-login-shell">
-    <section class="adm-glass-login adm-glass-login--compact" aria-labelledby="login-heading">
+  <main class="adm-login-shell adm-passphrase-shell">
+    <section class="adm-glass-login adm-passphrase-card" aria-labelledby="login-heading">
       <div class="adm-login-status-row">
-        <span class="adm-login-pill" id="login-conn-pill">
-          <span class="adm-status-dot adm-status-dot--ok" aria-hidden="true"></span>
-          <span id="login-conn-text">Online</span>
+        <span class="adm-login-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          Admin access
         </span>
         <span class="adm-login-pill adm-login-pill--muted">
-          <?= $isSecureTransport ? 'HTTPS Protected' : 'Local / Private Session' ?>
+          <?= $isSecureTransport ? 'Production' : 'Local environment' ?>
         </span>
       </div>
 
       <div class="adm-login-brand">
         <picture class="adm-login-crest">
           <source srcset="<?= esc(asset('assets/images/logo/nd-nakum-logo.webp')) ?>" type="image/webp">
-          <img src="<?= esc(asset('assets/images/logo/nd-nakum-logo.png')) ?>" alt="N.D. Nakum College Official Logo" width="48" height="48">
+          <img src="<?= esc(asset('assets/images/logo/nd-nakum-logo.png')) ?>" alt="N.D. Nakum College Official Logo" width="54" height="54">
         </picture>
         <div>
-          <span class="adm-login-kicker">Nakum Admin Pro</span>
+          <span class="adm-login-kicker">NAKUM ADMIN PRO</span>
           <h1 id="login-heading">N. D. Nakum College</h1>
           <p class="adm-login-sub">Nursing &amp; B.C.A. Administration Suite</p>
         </div>
       </div>
 
-      <?php if ($successMsg !== ''): ?>
-        <div class="adm-alert adm-alert--success adm-login-alert" role="status"><?= esc($successMsg) ?></div>
-      <?php elseif ($errorMsg !== ''): ?>
-        <div class="adm-alert adm-alert--error adm-login-alert" role="alert"><?= esc($errorMsg) ?></div>
+      <div class="adm-passphrase-divider"></div>
+
+      <?php if ($errorMsg !== ''): ?>
+        <div class="adm-alert adm-alert--error adm-login-alert adm-passphrase-alert" role="alert"><?= esc($errorMsg) ?></div>
+      <?php elseif ($successMsg !== ''): ?>
+        <div class="adm-alert adm-alert--success adm-login-alert adm-passphrase-alert" role="status"><?= esc($successMsg) ?></div>
       <?php elseif ($infoMsg !== ''): ?>
-        <div class="adm-alert adm-alert--info adm-login-alert" role="status"><?= esc($infoMsg) ?></div>
+        <div class="adm-alert adm-alert--info adm-login-alert adm-passphrase-alert" role="status"><?= esc($infoMsg) ?></div>
       <?php endif; ?>
 
-      <form method="post" action="<?= esc(nd_admin_url('login.php')) ?>" class="adm-login-form" autocomplete="<?= $isDesktopClient ? 'off' : 'on' ?>" novalidate data-admin-lock-form>
-        <?= nd_admin_csrf_field() ?>
+      <div class="adm-passphrase-key" aria-hidden="true">
+        <span class="adm-passphrase-ring adm-passphrase-ring--outer"></span>
+        <span class="adm-passphrase-ring adm-passphrase-ring--inner"></span>
+        <svg viewBox="0 0 96 96" role="presentation">
+          <circle cx="38" cy="38" r="15"></circle>
+          <circle cx="38" cy="38" r="6"></circle>
+          <path d="M50 50l31 31M69 69l8-8M77 77l8-8"></path>
+        </svg>
+      </div>
 
+      <div class="adm-passphrase-heading">
+        <h2>Sign in to your dashboard</h2>
+        <p><?= $selectedLoginRole === '' ? 'Select your department to continue.' : 'Enter your ' . ($selectedLoginRole === 'bca' ? 'BCA' : 'Nursing') . ' account passphrase.' ?></p>
+      </div>
+
+      <form method="post" action="<?= esc(nd_admin_url('login.php')) ?>" class="adm-login-form adm-passphrase-form" autocomplete="on" novalidate data-passphrase-form>
+        <?= nd_admin_csrf_field() ?>
+        <fieldset class="adm-role-fieldset">
+          <legend>Select Admin Role</legend>
+          <div class="adm-role-grid">
+            <label class="adm-role-card<?= $selectedLoginRole === 'bca' ? ' is-selected' : '' ?>">
+              <input type="radio" name="admin_role" value="bca" autocomplete="off"<?= $selectedLoginRole === 'bca' ? ' checked' : '' ?>>
+              <span class="adm-role-card__check" aria-hidden="true">✓</span>
+              <span class="adm-role-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 8l2 2-2 2M11 12h5"/></svg>
+              </span>
+              <strong>BCA</strong>
+              <span>Computer Applications</span>
+            </label>
+            <label class="adm-role-card<?= $selectedLoginRole === 'nursing' ? ' is-selected' : '' ?>">
+              <input type="radio" name="admin_role" value="nursing" autocomplete="off"<?= $selectedLoginRole === 'nursing' ? ' checked' : '' ?>>
+              <span class="adm-role-card__check" aria-hidden="true">✓</span>
+              <span class="adm-role-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-7-10a4 4 0 017-2.65A4 4 0 0119 11c0 5.65-7 10-7 10z"/><path d="M10 12h4M12 10v4"/></svg>
+              </span>
+              <strong>Nursing</strong>
+              <span>Nursing Department</span>
+            </label>
+          </div>
+        </fieldset>
+        <div class="adm-field adm-account-field">
+          <label for="username">Admin account</label>
+          <input
+            id="username"
+            class="adm-account-input"
+            name="username"
+            type="text"
+            value="<?= esc($selectedAccountUsername) ?>"
+            data-account-username
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            required
+          >
+        </div>
         <div class="adm-field">
-          <label for="username">Username</label>
-          <div class="adm-input-box">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <label for="passphrase" data-passphrase-label><?= $selectedLoginRole === 'bca' ? 'BCA Admin Passphrase' : ($selectedLoginRole === 'nursing' ? 'Nursing Admin Passphrase' : 'Admin Passphrase') ?></label>
+          <div class="adm-input-box adm-passphrase-input">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
             <input
-              id="username"
-              name="username"
-              type="text"
-              autocomplete="<?= $isDesktopClient ? 'off' : 'username' ?>"
-              autocapitalize="none"
-              spellcheck="false"
-              <?= $isDesktopClient ? 'data-lpignore="true"' : '' ?>
-              value="<?= esc($enteredUsername) ?>"
-              placeholder="Enter administrative username"
+              id="passphrase"
+              name="passphrase"
+              type="password"
+              autocomplete="current-password"
+              maxlength="<?= ND_PASSPHRASE_MAX_LENGTH ?>"
+              placeholder="<?= $selectedLoginRole === 'bca' ? 'Enter your BCA passphrase' : ($selectedLoginRole === 'nursing' ? 'Enter your Nursing passphrase' : 'Enter your passphrase') ?>"
               required
               autofocus
             >
-          </div>
-        </div>
-
-        <div class="adm-field">
-          <div class="adm-field-label-row">
-            <label for="password">Password</label>
-            <span class="adm-caps-warning" id="login-caps-warning" hidden role="status">Caps Lock is ON</span>
-          </div>
-          <div class="adm-input-box">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              autocomplete="<?= $isDesktopClient ? 'new-password' : 'current-password' ?>"
-              <?= $isDesktopClient ? 'data-lpignore="true"' : '' ?>
-              value=""
-              placeholder="Enter password"
-              required
-            >
-            <button type="button" class="adm-eye-btn" data-toggle-password="password" aria-label="Show password">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <button type="button" class="adm-eye-btn" data-toggle-password="passphrase" aria-label="Show passphrase">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             </button>
           </div>
         </div>
 
-        <div class="adm-login-options">
-          <label class="adm-remember-check">
-            <input type="checkbox" name="remember_me" value="1" <?= $rememberChecked ? 'checked' : '' ?>>
-            <span>Remember this device (30 days)</span>
-          </label>
-          <a href="<?= esc(nd_admin_url('forgot-password.php')) ?>" class="adm-text-link-btn" id="adm-open-recovery">Forgot password?</a>
-        </div>
-
-        <button type="submit" class="adm-btn adm-btn--gold adm-btn--full adm-login-submit">
-          <span>Sign In to Dashboard</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        <button type="submit" class="adm-btn adm-btn--gold adm-btn--full adm-login-submit adm-passphrase-submit"<?= $selectedLoginRole === '' ? ' hidden' : '' ?>>
+          <span class="adm-passphrase-submit-label"><?= $selectedLoginRole === 'bca' ? 'Save &amp; Login' : ($selectedLoginRole === 'nursing' ? 'Save &amp; Login' : 'Save &amp; Login') ?></span>
+          <span class="adm-passphrase-spinner" aria-hidden="true"></span>
+          <svg class="adm-passphrase-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </button>
       </form>
 
-      <div class="adm-login-foot">
-        <a href="<?= esc(page_url('index.php')) ?>">&larr; Public College Website</a>
-        <span>Case-sensitive &bull; Browser password manager supported</span>
+      <div class="adm-passphrase-session">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Signs out after 15 minutes of inactivity.
+      </div>
+
+      <div class="adm-login-foot adm-passphrase-foot">
+        <a href="<?= esc(page_url('index.php')) ?>">&larr; Public college website</a>
+        <button type="button" class="adm-text-link-btn" data-open-modal="<?= esc($helpModalId) ?>">Need help?</button>
       </div>
     </section>
   </main>
 
-  <script>
-    (function () {
-      document.querySelectorAll('[data-toggle-password]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var inp = document.getElementById(btn.getAttribute('data-toggle-password'));
-          if (!inp) return;
-          var isPass = inp.type === 'password';
-          inp.type = isPass ? 'text' : 'password';
-          btn.setAttribute('aria-label', isPass ? 'Hide password' : 'Show password');
-        });
-      });
+  <div class="adm-modal adm-passphrase-modal" id="<?= esc($helpModalId) ?>" role="dialog" aria-modal="true" aria-labelledby="passphrase-help-title" hidden>
+    <div class="adm-modal__backdrop" data-close-modal="<?= esc($helpModalId) ?>"></div>
+    <div class="adm-modal__panel" role="document">
+      <button type="button" class="adm-modal__close" data-close-modal="<?= esc($helpModalId) ?>" aria-label="Close help">&times;</button>
+      <h2 id="passphrase-help-title">Passphrase help</h2>
+      <p>For a passphrase replacement or account access issue, contact the authorized system developer. Account identity and permissions are verified securely on the server.</p>
+    </div>
+  </div>
 
-      var passInput = document.getElementById('password');
-      var capsWarn = document.getElementById('login-caps-warning');
-      if (passInput && capsWarn) {
-        var checkCaps = function (ev) {
-          if (typeof ev.getModifierState === 'function') {
-            capsWarn.hidden = !ev.getModifierState('CapsLock');
-          }
-        };
-        passInput.addEventListener('keydown', checkCaps);
-        passInput.addEventListener('keyup', checkCaps);
-        passInput.addEventListener('blur', function () { capsWarn.hidden = true; });
-      }
-
-      var connPill = document.getElementById('login-conn-pill');
-      var connText = document.getElementById('login-conn-text');
-      var updateConn = function () {
-        if (!connPill || !connText) return;
-        var dot = connPill.querySelector('.adm-status-dot');
-        if (navigator.onLine) {
-          connText.textContent = 'Online';
-          if (dot) { dot.className = 'adm-status-dot adm-status-dot--ok'; }
-        } else {
-          connText.textContent = 'Offline';
-          if (dot) { dot.className = 'adm-status-dot adm-status-dot--warn'; }
-        }
-      };
-      updateConn();
-      window.addEventListener('online', updateConn);
-      window.addEventListener('offline', updateConn);
-
-      document.querySelectorAll('[data-admin-lock-form]').forEach(function (form) {
-        form.addEventListener('submit', function () {
-          var btn = form.querySelector('button[type="submit"]');
-          if (btn && !btn.disabled) {
-            btn.disabled = true;
-            btn.classList.add('is-loading');
-          }
-        });
-      });
-
-      window.addEventListener('pageshow', function () {
-        document.querySelectorAll('[data-admin-lock-form] button[type="submit"]').forEach(function (btn) {
-          btn.disabled = false;
-          btn.classList.remove('is-loading');
-        });
-      });
-    })();
-  </script>
+  <script src="<?= esc(nd_admin_url('assets/js/admin-passphrase.js?v=' . @filemtime(__DIR__ . '/assets/js/admin-passphrase.js'))) ?>" defer></script>
 </body>
 </html>

@@ -2,8 +2,18 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/includes/auth.php';
-require_once dirname(__DIR__) . '/sync/sync-service.php';
+require_once __DIR__ . '/includes/sync-bridge.php';
 $adminAuth = nd_require_admin();
+
+$currentRole = nd_normalize_role((string) ($adminAuth['role'] ?? ''));
+if ($currentRole === 'BCA Administrator') {
+    header('Location: ' . nd_admin_url('bca-dashboard.php'));
+    exit;
+}
+if ($currentRole === 'Nursing Administrator') {
+    header('Location: ' . nd_admin_url('nursing-dashboard.php'));
+    exit;
+}
 
 $adminPageId = 'dashboard';
 $adminTitle = 'Dashboard';
@@ -18,6 +28,12 @@ $dynamicYearsList = nd_dynamic_academic_years();
 $filterDept = strtolower(trim((string) ($_GET['dept'] ?? 'all')));
 if (!in_array($filterDept, ['all', 'bca', 'nursing'], true)) {
     $filterDept = 'all';
+}
+$currentRole = nd_normalize_role((string) ($adminAuth['role'] ?? ''));
+if ($currentRole === 'BCA Administrator') {
+    $filterDept = 'bca';
+} elseif ($currentRole === 'Nursing Administrator') {
+    $filterDept = 'nursing';
 }
 $filterAy = trim((string) ($_GET['ay'] ?? 'all'));
 if ($filterAy !== 'all' && !isset($dynamicYearsList[$filterAy])) {
@@ -60,6 +76,9 @@ foreach ($filteredActivities as $act) {
 $recentDocs = array_slice($filteredSyllabi, 0, 6);
 $auditStore = nd_storage_read_json('audit_logs.json');
 $recentAuditLogs = array_slice(is_array($auditStore['logs'] ?? null) ? $auditStore['logs'] : [], 0, 5);
+$dashRecoveryKeys = function_exists('nd_admin_recovery_keys_list') ? nd_admin_recovery_keys_list((string) ($adminAuth['username'] ?? '')) : [];
+$dashRkAvail = count(array_filter($dashRecoveryKeys, static fn(array $k): bool => $k['status'] === 'available'));
+$dashRkUsed = count($dashRecoveryKeys) - $dashRkAvail;
 
 // Time-based greeting in Asia/Kolkata
 $kolkataTz = new DateTimeZone('Asia/Kolkata');
@@ -329,7 +348,37 @@ include __DIR__ . '/includes/header.php';
   </article>
 </section>
 
-<!-- 3. Live Website Synchronization Control Center -->
+<!-- 3. One-Time Recovery Keys Overview -->
+<section class="adm-card" style="margin-top:1.25rem;" aria-label="One-Time Recovery Keys Status">
+  <div class="adm-card__head">
+    <div>
+      <h2>One-Time Recovery Keys (<?= $dashRkAvail ?> Available &middot; <?= $dashRkUsed ?> Used)</h2>
+      <p class="adm-min-sub">Backup keys for account <strong><?= esc((string) ($adminAuth['username'] ?? '')) ?></strong> (masked for security; generate fresh keys in Security).</p>
+    </div>
+    <a href="<?= esc(nd_admin_url('security.php#recovery-keys')) ?>" class="adm-head-link">Manage Keys &rarr;</a>
+  </div>
+  <?php if (empty($dashRecoveryKeys)): ?>
+    <div class="adm-empty" style="padding:1rem;">No recovery keys generated yet. <a href="<?= esc(nd_admin_url('security.php#recovery-keys')) ?>">Generate now &rarr;</a></div>
+  <?php else: ?>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.65rem;padding:0.25rem 0 0.5rem;">
+      <?php foreach ($dashRecoveryKeys as $rk): ?>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;padding:0.55rem 0.75rem;border:1px solid var(--border-subtle,rgba(148,163,184,0.18));border-radius:10px;">
+          <div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">Key #<?= (int) $rk['slot'] ?></div>
+            <code style="font-size:0.84rem;"><?= esc((string) $rk['masked_key']) ?></code>
+            <?php if ($rk['used_at']): ?>
+              <div style="font-size:0.7rem;color:var(--text-secondary);">Used <?= esc(nd_format_ist_timestamp((string) $rk['used_at'])) ?></div>
+            <?php endif; ?>
+          </div>
+          <span class="adm-badge <?= $rk['status'] === 'available' ? 'adm-badge--published' : 'adm-badge--draft' ?>"><?= $rk['status'] === 'available' ? 'Unused' : 'Used' ?></span>
+        </div>
+      <?php endforeach; ?>
+    </div>
+  <?php endif; ?>
+</section>
+
+<!-- 4. Live Website Synchronization Control Center -->
+<?php if (nd_admin_sync_is_local()): ?>
 <section
   class="adm-sync-panel"
   data-sync-panel
@@ -393,10 +442,27 @@ include __DIR__ . '/includes/header.php';
     <?php endif; ?>
     <a href="<?= esc(nd_admin_url('sync-dashboard.php')) ?>" class="adm-btn adm-btn--ghost adm-btn--sm">View Sync History</a>
     <a href="<?= esc((string) $liveSyncSummary['production_domain']) ?>" target="_blank" rel="noopener noreferrer" class="adm-btn adm-btn--gold adm-btn--sm">Open Live Website &nearr;</a>
+    <a href="https://ndnakuminstitute.ct.ws/admin/dashboard.php" target="_blank" rel="noopener noreferrer" class="adm-btn adm-btn--ghost adm-btn--sm">Open Live Admin &nearr;</a>
   </div>
   <div data-sync-preview-output hidden></div>
 </section>
 <script src="<?= esc(nd_admin_url('assets/js/bca-sync-panel.js?v=' . @filemtime(__DIR__ . '/assets/js/bca-sync-panel.js'))) ?>" defer></script>
+<?php else: ?>
+<section class="adm-sync-panel" aria-label="Live Production Publishing" style="margin-top:1.25rem;">
+  <div class="adm-sync-panel__head" style="margin-bottom:0;align-items:center;">
+    <div>
+      <div class="adm-sync-panel__title-wrap">
+        <h2 class="adm-sync-panel__title">Production Publishing Active</h2>
+        <span class="adm-sync-pill adm-sync-pill--green"><span class="adm-sync-pill__dot" aria-hidden="true"></span><span>Live v<?= (int) $liveSyncSummary['published_version'] ?></span></span>
+      </div>
+      <p class="adm-sync-panel__sub">Changes saved in this live admin panel are published immediately to ndnakuminstitute.ct.ws.</p>
+    </div>
+    <div class="adm-sync-actions">
+      <a href="<?= esc((string) $liveSyncSummary['production_domain']) ?>" target="_blank" rel="noopener noreferrer" class="adm-btn adm-btn--gold adm-btn--sm">Open Live Website &nearr;</a>
+    </div>
+  </div>
+</section>
+<?php endif; ?>
 
 <script id="nd-dash-data" type="application/json"><?= json_encode([
     'syllabi' => $dashSylPayload,

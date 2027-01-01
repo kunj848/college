@@ -15,9 +15,6 @@ require_once dirname(__DIR__, 2) . '/includes/faculty-validation.php';
 require_once __DIR__ . '/csrf.php';
 
 define('ND_ADMIN_SESSION_TTL', 1800);        // 30 minutes inactivity timeout
-define('ND_ADMIN_IDLE_TTL', 900);
-define('ND_ADMIN_ABSOLUTE_TTL', 28800);
-define('ND_PASSPHRASE_MAX_LENGTH', 512);
 define('ND_LOGIN_MAX_ATTEMPTS', 5);
 define('ND_LOGIN_WINDOW_SECS', 600);         // 10 minutes rate-limit window
 define('ND_RECOVERY_MAX_ATTEMPTS', 5);
@@ -140,10 +137,6 @@ function nd_admin_users_all(): array
                 'display_name' => (string) ($u['display_name'] ?? $u['username']),
                 'email' => (string) ($u['email'] ?? ''),
                 'password_hash' => (string) ($u['password_hash'] ?? ''),
-                'passphrase_hash' => (string) ($u['passphrase_hash'] ?? ''),
-                'passphrase_algo' => (string) ($u['passphrase_algo'] ?? ''),
-                'credential_version' => (int) ($u['credential_version'] ?? 0),
-                'passphrase_updated_at' => (string) ($u['passphrase_updated_at'] ?? ''),
                 'role' => nd_normalize_role((string) ($u['role'] ?? 'Super Administrator')),
                 'department' => (string) ($u['department'] ?? 'All'),
                 'active' => array_key_exists('active', $u) ? (bool) $u['active'] : true,
@@ -159,12 +152,6 @@ function nd_admin_users_all(): array
         return $out;
     }
 
-    $topUsername = trim((string) ($store['username'] ?? ''));
-    $topHash = (string) ($store['password_hash'] ?? '');
-    if ($topUsername === '' || $topHash === '') {
-        return [];
-    }
-
     $topKeys = is_array($store['recovery_keys'] ?? null) ? $store['recovery_keys'] : [];
     $topUnused = 0;
     foreach ($topKeys as $rk) {
@@ -175,14 +162,10 @@ function nd_admin_users_all(): array
 
     return [[
         'id' => 'usr_primary',
-        'username' => (string) ($store['username'] ?? 'nd.nakum'),
+        'username' => (string) ($store['username'] ?? 'ND.NAKUM'),
         'display_name' => (string) ($store['display_name'] ?? 'Primary Administrator'),
         'email' => (string) ($store['email'] ?? ''),
         'password_hash' => (string) ($store['password_hash'] ?? ''),
-        'passphrase_hash' => (string) ($store['passphrase_hash'] ?? ''),
-        'passphrase_algo' => (string) ($store['passphrase_algo'] ?? ''),
-        'credential_version' => (int) ($store['credential_version'] ?? 0),
-        'passphrase_updated_at' => (string) ($store['passphrase_updated_at'] ?? ''),
         'role' => nd_normalize_role((string) ($store['role'] ?? 'Administrative')),
         'department' => 'All',
         'active' => true,
@@ -196,26 +179,14 @@ function nd_admin_users_all(): array
     ]];
 }
 
-function nd_admin_username_matches(string $storedUsername, string $providedUsername): bool
-{
-    $stored = trim($storedUsername);
-    $provided = trim($providedUsername);
-    return $stored !== '' && $provided !== '' && strcasecmp($stored, $provided) === 0;
-}
-
 function nd_admin_find_user_by_username(string $username): ?array
 {
-    $matchedUser = null;
     foreach (nd_admin_users_all() as $u) {
-        if (!nd_admin_username_matches((string) $u['username'], $username)) {
-            continue;
+        if (strcmp($u['username'], $username) === 0) {
+            return $u;
         }
-        if ($matchedUser !== null) {
-            return null;
-        }
-        $matchedUser = $u;
     }
-    return $matchedUser;
+    return null;
 }
 
 /**
@@ -224,15 +195,9 @@ function nd_admin_find_user_by_username(string $username): ?array
 function nd_admin_ensure_users_array(array &$store): void
 {
     if (!isset($store['users']) || !is_array($store['users']) || empty($store['users'])) {
-        $topUsername = trim((string) ($store['username'] ?? ''));
-        $topHash = (string) ($store['password_hash'] ?? '');
-        if ($topUsername === '' || $topHash === '') {
-            $store['users'] = [];
-            return;
-        }
         $store['users'] = [[
             'id' => 'usr_primary',
-            'username' => (string) ($store['username'] ?? 'nd.nakum'),
+            'username' => (string) ($store['username'] ?? 'ND.NAKUM'),
             'display_name' => (string) ($store['display_name'] ?? 'Primary Administrator'),
             'email' => (string) ($store['email'] ?? ''),
             'password_hash' => (string) ($store['password_hash'] ?? ''),
@@ -261,12 +226,12 @@ function nd_admin_update_user_password(string $username, string $newPassword, bo
         nd_admin_ensure_users_array($store);
         $found = false;
         foreach ($store['users'] as &$u) {
-            if (nd_admin_username_matches((string) ($u['username'] ?? ''), $username)) {
+            if (strcmp((string) ($u['username'] ?? ''), $username) === 0) {
                 $u['password_hash'] = $newHash;
                 $u['must_change_password'] = $mustChange;
                 $u['password_changed_at'] = $now;
                 $u['updated_at'] = $now;
-                if (!empty($u['is_primary']) || nd_admin_username_matches((string) ($store['username'] ?? ''), $username)) {
+                if (!empty($u['is_primary']) || strcmp((string) ($store['username'] ?? ''), $username) === 0) {
                     $store['password_hash'] = $newHash;
                     $store['must_change_password'] = $mustChange;
                     $store['password_changed_at'] = $now;
@@ -358,10 +323,8 @@ function nd_require_permission(string $permission, ?string $department = null, b
     if ($isAjax) {
         nd_admin_json_exit(403, ['ok' => false, 'code' => 'FORBIDDEN', 'message' => $msg]);
     }
-    http_response_code(403);
-    header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
-    header('Content-Type: text/plain; charset=utf-8');
-    echo '403 Forbidden';
+    nd_admin_flash_set('error', $msg);
+    header('Location: ' . nd_admin_url($redirect));
     exit;
 }
 
@@ -503,7 +466,7 @@ function nd_admin_devices_for_user(string $username, bool $isSuper = false): arr
         if (!is_array($d) || !empty($d['revoked']) || (int) ($d['expires_at'] ?? 0) <= $now) {
             continue;
         }
-        if (!$isSuper && !nd_admin_username_matches((string) ($d['username'] ?? ''), $username)) {
+        if (!$isSuper && strcmp((string) ($d['username'] ?? ''), $username) !== 0) {
             continue;
         }
         $safe = $d;
@@ -524,7 +487,7 @@ function nd_admin_revoke_device(string $deviceId, string $actorUsername, bool $i
                 continue;
             }
             $matches = (($d['device_id'] ?? '') === $deviceId);
-            if ($matches && ($isSuper || nd_admin_username_matches((string) ($d['username'] ?? ''), $actorUsername))) {
+            if ($matches && ($isSuper || strcmp((string) ($d['username'] ?? ''), $actorUsername) === 0)) {
                 $revoked = true;
                 continue;
             }
@@ -540,14 +503,14 @@ function nd_admin_revoke_all_devices(string $username, bool $keepCurrent = false
 {
     $curDevId = (string) ($_SESSION['nd_admin_auth']['device_id'] ?? '');
     $removed = 0;
-    $res = nd_storage_mutate('trusted_devices.json', static function (array &$store) use ($username, $keepCurrent, $curDevId, &$removed): array {
+    nd_storage_mutate('trusted_devices.json', static function (array &$store) use ($username, $keepCurrent, $curDevId, &$removed): array {
         $devices = is_array($store['devices'] ?? null) ? $store['devices'] : [];
         $kept = [];
         foreach ($devices as $d) {
             if (!is_array($d)) {
                 continue;
             }
-            $sameUser = nd_admin_username_matches((string) ($d['username'] ?? ''), $username);
+            $sameUser = strcmp((string) ($d['username'] ?? ''), $username) === 0;
             $isCur = ($curDevId !== '' && ($d['device_id'] ?? '') === $curDevId);
             if ($sameUser && (!$keepCurrent || !$isCur)) {
                 $removed++;
@@ -561,7 +524,7 @@ function nd_admin_revoke_all_devices(string $username, bool $keepCurrent = false
     if (!$keepCurrent) {
         nd_admin_clear_remember_cookie();
     }
-    return empty($res['ok']) ? -1 : $removed;
+    return $removed;
 }
 
 function nd_admin_try_remember_login(): bool
@@ -604,14 +567,6 @@ function nd_admin_try_remember_login(): bool
             }
             $userRec = nd_admin_find_user_by_username((string) ($d['username'] ?? ''));
             if ($userRec === null || empty($userRec['active'])) {
-                $d['revoked'] = true;
-                return ['ok' => true];
-            }
-            $passwordChangedAt = strtotime((string) ($userRec['password_changed_at'] ?? ''));
-            $deviceCreatedAt = strtotime((string) ($d['created_at'] ?? ''));
-            if ($passwordChangedAt !== false && $passwordChangedAt > 0
-                && $deviceCreatedAt !== false && $deviceCreatedAt > 0
-                && $deviceCreatedAt < $passwordChangedAt) {
                 $d['revoked'] = true;
                 return ['ok' => true];
             }
@@ -779,10 +734,10 @@ function nd_admin_update_user_email(string $username, string $email): array
         nd_admin_ensure_users_array($store);
         $found = false;
         foreach ($store['users'] as &$u) {
-            if (nd_admin_username_matches((string) ($u['username'] ?? ''), $cleanUser)) {
+            if (strcmp((string) ($u['username'] ?? ''), $cleanUser) === 0) {
                 $u['email'] = $cleanEmail;
                 $u['updated_at'] = $now;
-                if (!empty($u['is_primary']) || nd_admin_username_matches((string) ($store['username'] ?? ''), $cleanUser)) {
+                if (!empty($u['is_primary']) || strcmp((string) ($store['username'] ?? ''), $cleanUser) === 0) {
                     $store['email'] = $cleanEmail;
                 }
                 $found = true;
@@ -803,7 +758,7 @@ function nd_admin_count_unused_recovery_keys(string $username): int
     $store = nd_storage_read_json('admin.json');
     $list = is_array($store['users'] ?? null) ? $store['users'] : [];
     foreach ($list as $u) {
-        if (is_array($u) && nd_admin_username_matches((string) ($u['username'] ?? ''), $cleanUser)) {
+        if (is_array($u) && strcmp((string) ($u['username'] ?? ''), $cleanUser) === 0) {
             $keys = is_array($u['recovery_keys'] ?? null) ? $u['recovery_keys'] : [];
             $count = 0;
             foreach ($keys as $k) {
@@ -814,7 +769,7 @@ function nd_admin_count_unused_recovery_keys(string $username): int
             return $count;
         }
     }
-    if (nd_admin_username_matches((string) ($store['username'] ?? ''), $cleanUser)) {
+    if (strcmp((string) ($store['username'] ?? ''), $cleanUser) === 0) {
         $keys = is_array($store['recovery_keys'] ?? null) ? $store['recovery_keys'] : [];
         $count = 0;
         foreach ($keys as $k) {
@@ -825,44 +780,6 @@ function nd_admin_count_unused_recovery_keys(string $username): int
         return $count;
     }
     return 0;
-}
-
-function nd_admin_recovery_keys_list(string $username): array
-{
-    $cleanUser = trim($username);
-    $store = nd_storage_read_json('admin.json');
-    $keys = [];
-    $list = is_array($store['users'] ?? null) ? $store['users'] : [];
-    $found = false;
-    foreach ($list as $u) {
-        if (is_array($u) && nd_admin_username_matches((string) ($u['username'] ?? ''), $cleanUser)) {
-            $keys = is_array($u['recovery_keys'] ?? null) ? $u['recovery_keys'] : [];
-            $found = true;
-            break;
-        }
-    }
-    if (!$found && nd_admin_username_matches((string) ($store['username'] ?? ''), $cleanUser)) {
-        $keys = is_array($store['recovery_keys'] ?? null) ? $store['recovery_keys'] : [];
-    }
-    $out = [];
-    $idx = 1;
-    foreach ($keys as $k) {
-        if (!is_array($k)) {
-            continue;
-        }
-        $hint = strtoupper((string) preg_replace('/[^A-Za-z0-9]/', '', (string) ($k['hint'] ?? '')));
-        $masked = strlen($hint) === 4 ? ('NDK-••••-••••-' . $hint) : 'NDK-••••-••••-••••';
-        $usedAt = !empty($k['used_at']) ? (string) $k['used_at'] : null;
-        $out[] = [
-            'slot' => $idx++,
-            'id' => (string) ($k['id'] ?? ''),
-            'masked_key' => $masked,
-            'status' => ($usedAt !== null || empty($k['hash'])) ? 'used' : 'available',
-            'created_at' => (string) ($k['created_at'] ?? ''),
-            'used_at' => $usedAt,
-        ];
-    }
-    return $out;
 }
 
 function nd_admin_generate_recovery_keys(string $username, int $count = 6): array
@@ -885,7 +802,6 @@ function nd_admin_generate_recovery_keys(string $username, int $count = 6): arra
         $plainKeys[] = $formatted;
         $hashedEntries[] = [
             'id' => nd_generate_id('rkey'),
-            'hint' => substr($raw, -4),
             'hash' => password_hash($normalized, PASSWORD_DEFAULT),
             'created_at' => $now,
             'used_at' => null,
@@ -896,10 +812,10 @@ function nd_admin_generate_recovery_keys(string $username, int $count = 6): arra
         nd_admin_ensure_users_array($store);
         $found = false;
         foreach ($store['users'] as &$u) {
-            if (nd_admin_username_matches((string) ($u['username'] ?? ''), $cleanUser)) {
+            if (strcmp((string) ($u['username'] ?? ''), $cleanUser) === 0) {
                 $u['recovery_keys'] = $hashedEntries;
                 $u['updated_at'] = $now;
-                if (!empty($u['is_primary']) || nd_admin_username_matches((string) ($store['username'] ?? ''), $cleanUser)) {
+                if (!empty($u['is_primary']) || strcmp((string) ($store['username'] ?? ''), $cleanUser) === 0) {
                     $store['recovery_keys'] = $hashedEntries;
                 }
                 $found = true;
@@ -947,17 +863,8 @@ function nd_admin_reset_password_with_recovery_key(string $username, string $rec
 
     $res = nd_storage_mutate('admin.json', static function (array &$store) use ($cleanUser, $normalizedKey, $newHash, $now, &$matched): array {
         nd_admin_ensure_users_array($store);
-        $matchingUsers = 0;
-        foreach ($store['users'] as $candidate) {
-            if (is_array($candidate) && nd_admin_username_matches((string) ($candidate['username'] ?? ''), $cleanUser)) {
-                $matchingUsers++;
-            }
-        }
-        if ($matchingUsers !== 1) {
-            return ['ok' => false, 'error' => 'Invalid username or recovery key.'];
-        }
         foreach ($store['users'] as &$u) {
-            if (!nd_admin_username_matches((string) ($u['username'] ?? ''), $cleanUser)) {
+            if (strcmp((string) ($u['username'] ?? ''), $cleanUser) !== 0) {
                 continue;
             }
             if (array_key_exists('active', $u) && empty($u['active'])) {
@@ -976,7 +883,7 @@ function nd_admin_reset_password_with_recovery_key(string $username, string $rec
                     $u['must_change_password'] = false;
                     $u['password_changed_at'] = $now;
                     $u['updated_at'] = $now;
-                    if (!empty($u['is_primary']) || nd_admin_username_matches((string) ($store['username'] ?? ''), $cleanUser)) {
+                    if (!empty($u['is_primary']) || strcmp((string) ($store['username'] ?? ''), $cleanUser) === 0) {
                         $store['password_hash'] = $newHash;
                         $store['must_change_password'] = false;
                         $store['password_changed_at'] = $now;
@@ -996,14 +903,6 @@ function nd_admin_reset_password_with_recovery_key(string $username, string $rec
     if (!$matched || empty($res['ok'])) {
         nd_admin_recovery_record_attempt();
         nd_audit_log('password_recovery_failed', 'security', $cleanUser, ['method' => 'recovery_key', 'status' => 'failed'], $cleanUser, 'Guest');
-        $storageErrorCodes = ['storage_lock_unavailable', 'storage_busy', 'storage_corrupt', 'storage_write_failed'];
-        if (in_array((string) ($res['error_code'] ?? ''), $storageErrorCodes, true)) {
-            nd_audit_log('password_recovery_storage_failed', 'security', $cleanUser, ['method' => 'recovery_key', 'status' => 'storage_error'], $cleanUser, 'Guest');
-            return [
-                'ok' => false,
-                'error' => 'Account recovery is temporarily unavailable. Please try again later or contact the administrator.',
-            ];
-        }
         return ['ok' => false, 'error' => 'Invalid username or recovery key.'];
     }
 
@@ -1056,7 +955,7 @@ function nd_admin_request_email_reset_code(string $username, string $email): arr
     $nowIso = gmdate('c', $now);
     $expiresAt = $now + ND_RESET_CODE_TTL_SECS;
 
-    $resetWrite = nd_storage_mutate('password_resets.json', static function (array &$store) use ($cleanUser, $codeHash, $now, $nowIso, $expiresAt): array {
+    nd_storage_mutate('password_resets.json', static function (array &$store) use ($cleanUser, $codeHash, $now, $nowIso, $expiresAt): array {
         $resets = is_array($store['resets'] ?? null) ? $store['resets'] : [];
         $kept = [];
         foreach ($resets as $r) {
@@ -1066,7 +965,7 @@ function nd_admin_request_email_reset_code(string $username, string $email): arr
             if (!empty($r['used']) || (int) ($r['expires_at'] ?? 0) <= $now) {
                 continue;
             }
-            if (nd_admin_username_matches((string) ($r['username'] ?? ''), $cleanUser)) {
+            if (strcmp((string) ($r['username'] ?? ''), $cleanUser) === 0) {
                 continue;
             }
             $kept[] = $r;
@@ -1084,12 +983,6 @@ function nd_admin_request_email_reset_code(string $username, string $email): arr
         $store['resets'] = $kept;
         return ['ok' => true];
     });
-    if (empty($resetWrite['ok'])) {
-        return [
-            'ok' => false,
-            'error' => 'Account recovery is temporarily unavailable. Please try again later or contact the administrator.',
-        ];
-    }
 
     $settings = nd_app_settings();
     $collegeName = (string) ($settings['college_name'] ?? 'N. D. Nakum Nursing & B.C.A. College');
@@ -1156,11 +1049,11 @@ function nd_admin_reset_password_with_email_code(string $username, string $code,
     $nowIso = gmdate('c', $now);
     $verified = false;
 
-    $otpVerify = nd_storage_mutate('password_resets.json', static function (array &$store) use ($cleanUser, $cleanCode, $now, $nowIso, &$verified): array {
+    nd_storage_mutate('password_resets.json', static function (array &$store) use ($cleanUser, $cleanCode, $now, $nowIso, &$verified): array {
         $resets = is_array($store['resets'] ?? null) ? $store['resets'] : [];
         for ($i = count($resets) - 1; $i >= 0; $i--) {
             $r = $resets[$i];
-            if (!is_array($r) || !nd_admin_username_matches((string) ($r['username'] ?? ''), $cleanUser)) {
+            if (!is_array($r) || strcmp((string) ($r['username'] ?? ''), $cleanUser) !== 0) {
                 continue;
             }
             if (!empty($r['used']) || (int) ($r['expires_at'] ?? 0) <= $now || empty($r['code_hash'])) {
@@ -1191,13 +1084,6 @@ function nd_admin_reset_password_with_email_code(string $username, string $code,
         return ['ok' => true];
     });
 
-    if (empty($otpVerify['ok'])) {
-        return [
-            'ok' => false,
-            'error' => 'Account recovery is temporarily unavailable. Please try again later or contact the administrator.',
-        ];
-    }
-
     if (!$verified) {
         nd_admin_recovery_record_attempt();
         nd_audit_log('password_recovery_failed', 'security', $cleanUser, ['method' => 'email_code', 'status' => 'failed'], $cleanUser, 'Guest');
@@ -1206,12 +1092,6 @@ function nd_admin_reset_password_with_email_code(string $username, string $code,
 
     $upd = nd_admin_update_user_password($cleanUser, $newPassword, false);
     if (empty($upd['ok'])) {
-        if (in_array((string) ($upd['error_code'] ?? ''), ['storage_lock_unavailable', 'storage_busy', 'storage_corrupt', 'storage_write_failed'], true)) {
-            return [
-                'ok' => false,
-                'error' => 'Account recovery is temporarily unavailable. Please try again later or contact the administrator.',
-            ];
-        }
         return ['ok' => false, 'error' => (string) ($upd['error'] ?? 'Unable to update password.')];
     }
 
@@ -1227,16 +1107,13 @@ function nd_admin_is_authenticated(): bool
     nd_admin_start_session();
     $auth = $_SESSION['nd_admin_auth'] ?? null;
     if (!is_array($auth) || empty($auth['logged_in']) || empty($auth['username'])) {
-        return false;
+        return nd_admin_try_remember_login();
     }
 
     $lastActive = (int) ($auth['last_activity'] ?? 0);
-    $absoluteExpires = (int) ($auth['absolute_expires_at'] ?? 0);
-    $now = time();
-    if ($lastActive <= 0 || ($now - $lastActive) > ND_ADMIN_IDLE_TTL
-        || ($absoluteExpires > 0 && $now >= $absoluteExpires)) {
+    if ($lastActive <= 0 || (time() - $lastActive) > ND_ADMIN_SESSION_TTL) {
         nd_admin_destroy_session(false);
-        return false;
+        return nd_admin_try_remember_login();
     }
 
     $uaHash = hash('sha256', (string) ($_SERVER['HTTP_USER_AGENT'] ?? 'cli'));
@@ -1248,19 +1125,6 @@ function nd_admin_is_authenticated(): bool
     // Verify account is still active and device has not been remotely revoked
     $userRec = nd_admin_find_user_by_username((string) $auth['username']);
     if ($userRec === null || empty($userRec['active'])) {
-        nd_admin_destroy_session(false);
-        return false;
-    }
-    $sessionCredentialVersion = (int) ($auth['credential_version'] ?? -1);
-    $currentCredentialVersion = (int) ($userRec['credential_version'] ?? 0);
-    if ($sessionCredentialVersion !== $currentCredentialVersion) {
-        nd_admin_destroy_session(false);
-        return false;
-    }
-
-    $passwordChangedAt = strtotime((string) ($userRec['password_changed_at'] ?? ''));
-    $loggedInAt = (int) ($auth['logged_in_at'] ?? 0);
-    if ($passwordChangedAt !== false && $passwordChangedAt > 0 && $loggedInAt > 0 && $loggedInAt < $passwordChangedAt) {
         nd_admin_destroy_session(false);
         return false;
     }
@@ -1310,196 +1174,7 @@ function nd_admin_is_authenticated(): bool
     return true;
 }
 
-function nd_admin_passphrase_hash(string $passphrase): array
-{
-    $algo = defined('PASSWORD_ARGON2ID') ? 'argon2id' : 'bcrypt';
-    if ($algo === 'argon2id') {
-        return [
-            'hash' => password_hash($passphrase, PASSWORD_ARGON2ID),
-            'algo' => 'argon2id',
-        ];
-    }
-    $bcryptInput = base64_encode(hash('sha384', $passphrase, true));
-    return [
-        'hash' => password_hash($bcryptInput, PASSWORD_BCRYPT),
-        'algo' => 'bcrypt_sha384',
-    ];
-}
-
-function nd_admin_passphrase_verify(string $passphrase, string $hash, string $algo): bool
-{
-    if ($hash === '') {
-        return false;
-    }
-    if ($algo === 'bcrypt_sha384') {
-        return password_verify(base64_encode(hash('sha384', $passphrase, true)), $hash);
-    }
-    return password_verify($passphrase, $hash);
-}
-
-function nd_admin_passphrase_role(string $accountRole): string
-{
-    $role = nd_normalize_role($accountRole);
-    if ($role === 'BCA Administrator') {
-        return 'BCA Admin';
-    }
-    if ($role === 'Nursing Administrator') {
-        return 'Nursing Admin';
-    }
-    if ($role === 'Super Administrator') {
-        return 'Super Admin';
-    }
-    return '';
-}
-
-function nd_admin_passphrase_rate_limit(): array
-{
-    $key = 'passphrase|' . hash('sha256', ((string) ($_SERVER['REMOTE_ADDR'] ?? 'cli')) . '|nakum');
-    $store = nd_storage_read_json('rate_limits.json');
-    $now = time();
-    $entries = is_array($store['buckets'][$key] ?? null) ? $store['buckets'][$key] : [];
-    $entries = array_values(array_filter($entries, static fn($ts): bool => is_int($ts) && ($now - (int) $ts) < 900));
-    if (count($entries) >= 5) {
-        return ['allowed' => false, 'retry_after' => max(1, 900 - ($now - (int) $entries[0]))];
-    }
-    return ['allowed' => true];
-}
-
-function nd_admin_passphrase_record_failure(): void
-{
-    $key = 'passphrase|' . hash('sha256', ((string) ($_SERVER['REMOTE_ADDR'] ?? 'cli')) . '|nakum');
-    $now = time();
-    nd_storage_mutate('rate_limits.json', static function (array &$store) use ($key, $now): array {
-        $entries = is_array($store['buckets'][$key] ?? null) ? $store['buckets'][$key] : [];
-        $entries = array_values(array_filter($entries, static fn($ts): bool => is_int($ts) && ($now - (int) $ts) < 900));
-        $entries[] = $now;
-        $store['buckets'][$key] = $entries;
-        return ['ok' => true];
-    });
-}
-
-function nd_admin_passphrase_clear_failures(): void
-{
-    $key = 'passphrase|' . hash('sha256', ((string) ($_SERVER['REMOTE_ADDR'] ?? 'cli')) . '|nakum');
-    nd_storage_mutate('rate_limits.json', static function (array &$store) use ($key): array {
-        unset($store['buckets'][$key]);
-        return ['ok' => true];
-    });
-}
-
-function nd_admin_dashboard_route(string $role): string
-{
-    $normalized = nd_normalize_role($role);
-    if ($normalized === 'BCA Administrator') {
-        return 'bca-dashboard.php';
-    }
-    if ($normalized === 'Nursing Administrator') {
-        return 'nursing-dashboard.php';
-    }
-    return 'dashboard.php';
-}
-
-function nd_admin_attempt_passphrase(string $passphrase, string $selectedRole = '', string $accountIdentifier = ''): array
-{
-    nd_admin_start_session();
-    $rate = nd_admin_passphrase_rate_limit();
-    if (!$rate['allowed']) {
-        return ['ok' => false, 'error' => 'Too many attempts. Please try again later.', 'rate_limited' => true];
-    }
-    $length = function_exists('mb_strlen') ? mb_strlen($passphrase, 'UTF-8') : strlen($passphrase);
-    if ($passphrase === '') {
-        nd_admin_passphrase_record_failure();
-        return ['ok' => false, 'error' => 'Please enter your passphrase.'];
-    }
-    if ($length > ND_PASSPHRASE_MAX_LENGTH) {
-        nd_admin_passphrase_record_failure();
-        return ['ok' => false, 'error' => 'Unable to sign in. Please check your passphrase.'];
-    }
-
-    $selectedRole = strtolower(trim($selectedRole));
-    if ($selectedRole !== '' && !in_array($selectedRole, ['bca', 'nursing'], true)) {
-        nd_admin_passphrase_record_failure();
-        return ['ok' => false, 'error' => 'Invalid department selection.'];
-    }
-    if ($selectedRole !== '' && trim($accountIdentifier) === '') {
-        nd_admin_passphrase_record_failure();
-        return ['ok' => false, 'error' => 'Select a department account before signing in.'];
-    }
-
-    $matched = null;
-    $matchCount = 0;
-    $users = nd_admin_users_all();
-    foreach ($users as $user) {
-        if (empty($user['active'])) {
-            continue;
-        }
-        $accountRole = nd_normalize_role((string) ($user['role'] ?? ''));
-        $department = strtolower(trim((string) ($user['department'] ?? '')));
-        $username = trim((string) ($user['username'] ?? ''));
-        if ($selectedRole !== '') {
-            if ($selectedRole === 'bca' && ($accountRole !== 'BCA Administrator' || $department !== 'bca')) {
-                continue;
-            }
-            if ($selectedRole === 'nursing' && ($accountRole !== 'Nursing Administrator' || $department !== 'nursing')) {
-                continue;
-            }
-            $identifierMatches = strcasecmp($accountIdentifier, $username) === 0;
-            if (!$identifierMatches) {
-                $identifierMatches = ($selectedRole === 'bca' && strcasecmp($accountIdentifier, 'BCA') === 0)
-                    || ($selectedRole === 'nursing' && strcasecmp($accountIdentifier, 'Nursing') === 0);
-            }
-            if (!$identifierMatches) {
-                continue;
-            }
-        } else {
-            if ($accountIdentifier !== '' && strcasecmp($accountIdentifier, $username) !== 0) {
-                continue;
-            }
-        }
-
-        $passphraseHash = (string) ($user['passphrase_hash'] ?? '');
-        $passphraseAlgo = (string) ($user['passphrase_algo'] ?? '');
-        if ($passphraseHash !== '') {
-            $verified = nd_admin_passphrase_verify($passphrase, $passphraseHash, $passphraseAlgo);
-        } else {
-            $verified = (string) ($user['password_hash'] ?? '') !== ''
-                && password_verify($passphrase, (string) $user['password_hash']);
-        }
-        if (!$verified) {
-            continue;
-        }
-        $matchCount++;
-        $matched = $user;
-    }
-    if ($matchCount !== 1 || $matched === null) {
-        nd_admin_passphrase_record_failure();
-        nd_audit_log('passphrase_login_failed', 'auth', 'Guest', ['status' => 'failed']);
-        return ['ok' => false, 'error' => 'Unable to sign in. Please check your passphrase.'];
-    }
-
-    nd_admin_passphrase_clear_failures();
-    nd_admin_clear_failed_attempts();
-    @session_regenerate_id(true);
-    $_SESSION['nd_admin_csrf'] = bin2hex(random_bytes(32));
-    $_SESSION['nd_admin_auth'] = [
-        'logged_in' => true,
-        'user_id' => $matched['id'],
-        'username' => $matched['username'],
-        'display_name' => $matched['display_name'],
-        'role' => $matched['role'],
-        'department' => $matched['department'],
-        'credential_version' => (int) ($matched['credential_version'] ?? 0),
-        'device_id' => '',
-        'logged_in_at' => time(),
-        'absolute_expires_at' => time() + ND_ADMIN_ABSOLUTE_TTL,
-        'last_activity' => time(),
-        'ua_hash' => hash('sha256', (string) ($_SERVER['HTTP_USER_AGENT'] ?? 'cli')),
-    ];
-    nd_audit_log('passphrase_login_success', 'auth', (string) $matched['username'], ['status' => 'ok'], (string) $matched['username'], (string) $matched['role']);
-    return ['ok' => true, 'role' => (string) $matched['role']];
-}
-
-function nd_admin_attempt_login_legacy_disabled(string $username, string $password, bool $rememberMe = false): array
+function nd_admin_attempt_login(string $username, string $password, bool $rememberMe = false): array
 {
     nd_admin_start_session();
 
@@ -1525,7 +1200,7 @@ function nd_admin_attempt_login_legacy_disabled(string $username, string $passwo
     if (!$passMatch) {
         nd_admin_record_failed_attempt();
         nd_audit_log('login_failed', 'auth', $cleanUser, ['status' => 'failed'], $cleanUser, 'Guest');
-        return ['ok' => false, 'error' => 'Invalid username or password. Passwords are case-sensitive.'];
+        return ['ok' => false, 'error' => 'Invalid username or password. Credentials are case-sensitive.'];
     }
 
     // Transparently upgrade password hash algorithm/cost if PHP defaults advance
@@ -1534,13 +1209,13 @@ function nd_admin_attempt_login_legacy_disabled(string $username, string $passwo
     nd_storage_mutate('admin.json', static function (array &$store) use ($cleanUser, $nowIso, $rehashed): array {
         nd_admin_ensure_users_array($store);
         foreach ($store['users'] as &$u) {
-            if (nd_admin_username_matches((string) ($u['username'] ?? ''), $cleanUser)) {
+            if (strcmp((string) ($u['username'] ?? ''), $cleanUser) === 0) {
                 $u['last_login_at'] = $nowIso;
                 $u['updated_at'] = $nowIso;
                 if ($rehashed !== null) {
                     $u['password_hash'] = $rehashed;
                 }
-                if (!empty($u['is_primary']) || nd_admin_username_matches((string) ($store['username'] ?? ''), $cleanUser)) {
+                if (!empty($u['is_primary']) || strcmp((string) ($store['username'] ?? ''), $cleanUser) === 0) {
                     $store['last_login_at'] = $nowIso;
                     if ($rehashed !== null) {
                         $store['password_hash'] = $rehashed;

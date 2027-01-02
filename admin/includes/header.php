@@ -8,8 +8,9 @@ declare(strict_types=1);
 $adminPageId = $adminPageId ?? 'dashboard';
 $adminTitle = $adminTitle ?? 'Dashboard';
 $adminBreadcrumbs = $adminBreadcrumbs ?? [];
+$isLocalAdmin = nd_admin_is_local_autologin_active();
 $adminRecord = nd_admin_user();
-$needsPasswordChange = !empty($adminRecord['must_change_password']);
+$needsPasswordChange = !$isLocalAdmin && !empty($adminRecord['must_change_password']);
 $flash = nd_admin_flash_pop();
 $currentAcademicSession = nd_current_academic_session();
 $dynamicYearsList = nd_dynamic_academic_years();
@@ -25,9 +26,13 @@ if ($activeAyFilter !== 'all' && !isset($dynamicYearsList[$activeAyFilter])) {
     $activeAyFilter = $currentAcademicSession;
 }
 
-$rawUsername = (string) ($adminAuth['username'] ?? 'ND.NAKUM');
+$rawUsername = (string) ($adminAuth['username'] ?? 'nd.nakum');
 $rawDisplayName = (string) ($adminAuth['display_name'] ?? $rawUsername);
 $rawRole = (string) ($adminAuth['role'] ?? 'Super Administrator');
+if ($isLocalAdmin) {
+  $rawDisplayName = 'Kunj Bosamiya';
+  $rawRole = 'Super Administrator';
+}
 $avatarInitials = strtoupper(substr(preg_replace('/[^A-Za-z]/', '', $rawUsername) ?: 'ND', 0, 2));
 
 $auditStore = nd_storage_read_json('audit_logs.json');
@@ -198,7 +203,7 @@ $topbarHeadingText = ($adminPageId === 'dashboard') ? 'Dashboard' : $adminTitle;
             <div class="adm-profile-dropdown glass-card" id="adm-profile-dropdown" role="menu" hidden>
               <div class="adm-profile-dropdown__head">
                 <strong><?= esc($rawDisplayName) ?></strong>
-                <span><?= esc($rawRole) ?> &bull; AY <?= esc($currentAcademicSession) ?></span>
+                <span><?= esc($rawRole) ?> &bull; <?= $isLocalAdmin ? 'Local Development' : ('AY ' . esc($currentAcademicSession)) ?></span>
               </div>
               <a href="<?= esc(nd_admin_url('activities.php')) ?>" class="adm-profile-dropdown__item" role="menuitem">
                 <span aria-hidden="true"><?= nd_admin_svg_icon('calendar') ?></span>
@@ -208,23 +213,31 @@ $topbarHeadingText = ($adminPageId === 'dashboard') ? 'Dashboard' : $adminTitle;
                 <span aria-hidden="true"><?= nd_admin_svg_icon('file') ?></span>
                 <span>All Documents</span>
               </a>
-              <a href="<?= esc(nd_admin_url('security.php')) ?>" class="adm-profile-dropdown__item" role="menuitem">
-                <span aria-hidden="true"><?= nd_admin_svg_icon('lock') ?></span>
-                <span>Security &amp; Devices</span>
-              </a>
-              <a href="<?= esc(nd_admin_url('settings.php')) ?>" class="adm-profile-dropdown__item" role="menuitem">
-                <span aria-hidden="true"><?= nd_admin_svg_icon('shield') ?></span>
-                <span>Settings</span>
-              </a>
+              <?php if (!$isLocalAdmin): ?>
+                <a href="<?= esc(nd_admin_url('security.php')) ?>" class="adm-profile-dropdown__item" role="menuitem">
+                  <span aria-hidden="true"><?= nd_admin_svg_icon('lock') ?></span>
+                  <span>Security &amp; Devices</span>
+                </a>
+                <a href="<?= esc(nd_admin_url('forgot-password.php')) ?>" class="adm-profile-dropdown__item" role="menuitem">
+                  <span aria-hidden="true"><?= nd_admin_svg_icon('lock') ?></span>
+                  <span>Forgot / Change Password</span>
+                </a>
+                <a href="<?= esc(nd_admin_url('settings.php')) ?>" class="adm-profile-dropdown__item" role="menuitem">
+                  <span aria-hidden="true"><?= nd_admin_svg_icon('shield') ?></span>
+                  <span>Settings</span>
+                </a>
+              <?php endif; ?>
               <a href="<?= esc(page_url('index.php')) ?>" target="_blank" rel="noopener noreferrer" class="adm-profile-dropdown__item" role="menuitem">
                 <span aria-hidden="true"><?= nd_admin_svg_icon('external') ?></span>
                 <span>Public Website</span>
               </a>
-              <div class="adm-profile-dropdown__divider"></div>
-              <button type="button" class="adm-profile-dropdown__item adm-profile-dropdown__item--danger" data-open-logout-modal role="menuitem">
-                <span aria-hidden="true"><?= nd_admin_svg_icon('logout') ?></span>
-                <span>Sign out</span>
-              </button>
+              <?php if (!$isLocalAdmin): ?>
+                <div class="adm-profile-dropdown__divider"></div>
+                <button type="button" class="adm-profile-dropdown__item adm-profile-dropdown__item--danger" data-open-logout-modal role="menuitem">
+                  <span aria-hidden="true"><?= nd_admin_svg_icon('logout') ?></span>
+                  <span>Sign out</span>
+                </button>
+              <?php endif; ?>
             </div>
           </div>
         </div>

@@ -53,7 +53,11 @@ if ($action === 'logout_all_devices') {
         exit;
     }
     nd_admin_destroy_session(true);
-    header('Location: ' . nd_admin_url('login.php?logged_out=1'));
+    if (nd_admin_is_local_autologin_active()) {
+        header('Location: ' . nd_admin_url('dashboard.php'));
+    } else {
+        header('Location: ' . nd_admin_url('login.php?logged_out=1'));
+    }
     exit;
 }
 

@@ -123,86 +123,48 @@ include __DIR__ . '/includes/header.php';
     <section class="adm-card glass-card">
       <div class="adm-card__head">
         <h2>Change Password</h2>
-        <?php if ($mustChange): ?>
-          <span class="adm-badge adm-badge--gold">Action Recommended</span>
-        <?php else: ?>
-          <span class="adm-badge adm-badge--published">Updated</span>
-        <?php endif; ?>
+        <span class="adm-badge adm-badge--gold">Account Security</span>
       </div>
-
-      <form method="post" action="<?= esc(nd_admin_url('actions/account-actions.php')) ?>" data-admin-lock>
+      <form method="post" action="<?= esc(nd_admin_url('actions/account-actions.php')) ?>" class="adm-form-grid" style="grid-template-columns:1fr;">
         <?= nd_admin_csrf_field() ?>
         <input type="hidden" name="action" value="change_password">
         <input type="hidden" name="return_to" value="settings.php">
-
-        <div class="adm-form-grid" style="grid-template-columns:1fr;">
-          <div class="adm-field">
-            <label for="cur-pass">Current Password <span class="adm-req">*</span></label>
-            <div class="adm-input-box">
-              <input id="cur-pass" name="current_password" type="password" autocomplete="current-password" required>
-              <button type="button" class="adm-eye-btn" data-toggle-password="cur-pass" aria-label="Show current password">Show</button>
-            </div>
-          </div>
-
-          <div class="adm-field">
-            <label for="new-pass">New Password (Min 8 characters) <span class="adm-req">*</span></label>
-            <div class="adm-input-box">
-              <input id="new-pass" name="new_password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
-              <button type="button" class="adm-eye-btn" data-toggle-password="new-pass" aria-label="Show new password">Show</button>
-            </div>
-          </div>
-
-          <div class="adm-field">
-            <label for="conf-pass">Confirm New Password <span class="adm-req">*</span></label>
-            <div class="adm-input-box">
-              <input id="conf-pass" name="confirm_password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
-              <button type="button" class="adm-eye-btn" data-toggle-password="conf-pass" aria-label="Show confirm password">Show</button>
-            </div>
+        <div class="adm-field">
+          <label for="current-password">Current Password</label>
+          <div class="adm-input-box">
+            <input id="current-password" name="current_password" type="password" autocomplete="current-password" minlength="1" required>
           </div>
         </div>
-
-        <div style="margin-top:1rem;">
-          <button type="submit" class="adm-btn adm-btn--gold">Update Password</button>
+        <div class="adm-field">
+          <label for="new-password">New Password</label>
+          <div class="adm-input-box">
+            <input id="new-password" name="new_password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+          </div>
         </div>
+        <div class="adm-field">
+          <label for="confirm-password">Confirm New Password</label>
+          <div class="adm-input-box">
+            <input id="confirm-password" name="confirm_password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+          </div>
+        </div>
+        <button type="submit" class="adm-btn adm-btn--gold">Update Password</button>
       </form>
     </section>
 
     <section class="adm-card glass-card">
       <div class="adm-card__head">
-        <h2>Account Recovery (Forgot Password)</h2>
-        <span class="adm-badge <?= $unusedRecoveryKeys > 0 ? 'adm-badge--published' : 'adm-badge--gold' ?>"><?= $unusedRecoveryKeys ?> Key<?= $unusedRecoveryKeys === 1 ? '' : 's' ?> Left</span>
+        <h2>Passphrase Access</h2>
+        <span class="adm-badge adm-badge--gold">Developer managed</span>
       </div>
+      <p class="adm-modal__desc">Administrative passphrases are provisioned and rotated only by the authorized developer using the private CLI tool. Passphrases cannot be changed or viewed from this browser interface.</p>
+    </section>
 
-      <form method="post" action="<?= esc(nd_admin_url('actions/account-actions.php')) ?>" data-admin-lock style="margin-bottom:1.1rem;">
-        <?= nd_admin_csrf_field() ?>
-        <input type="hidden" name="action" value="save_recovery_email">
-        <input type="hidden" name="return_to" value="settings.php">
-        <div class="adm-field">
-          <label for="rec-email">Personal Recovery Email (for 6-Digit Reset Code)</label>
-          <div class="adm-input-box">
-            <input id="rec-email" name="recovery_email" type="email" value="<?= esc((string) ($adminRec['email'] ?? '')) ?>" placeholder="you@example.edu">
-          </div>
-        </div>
-        <div style="margin-top:0.65rem;">
-          <button type="submit" class="adm-btn adm-btn--ghost adm-btn--sm">Save Recovery Email</button>
-        </div>
-      </form>
-
-      <form method="post" action="<?= esc(nd_admin_url('actions/account-actions.php')) ?>" data-admin-lock>
-        <?= nd_admin_csrf_field() ?>
-        <input type="hidden" name="action" value="generate_recovery_keys">
-        <input type="hidden" name="return_to" value="settings.php">
-        <div class="adm-field">
-          <label for="rec-cur-pass">Confirm Current Password to Generate 6 New Keys</label>
-          <div class="adm-input-box">
-            <input id="rec-cur-pass" name="current_password" type="password" autocomplete="current-password" placeholder="Replaces any previous keys" required>
-            <button type="button" class="adm-eye-btn" data-toggle-password="rec-cur-pass" aria-label="Show current password">Show</button>
-          </div>
-        </div>
-        <div style="margin-top:0.65rem;">
-          <button type="submit" class="adm-btn adm-btn--gold adm-btn--sm">Generate 6 One-Time Keys</button>
-        </div>
-      </form>
+    <section class="adm-card glass-card">
+      <div class="adm-card__head">
+        <h2>Passphrase Replacement</h2>
+        <span class="adm-badge adm-badge--gold">Private CLI</span>
+      </div>
+      <p class="adm-modal__desc">Rotation requires the developer to run the private tool on an authorized interactive terminal. Rotation invalidates existing sessions for only the selected role.</p>
     </section>
 
     <section class="adm-card glass-card">
@@ -212,7 +174,7 @@ include __DIR__ . '/includes/header.php';
       </div>
       <div class="adm-meta-list">
         <div><strong>Account:</strong> <?= esc((string) ($adminAuth['username'] ?? '')) ?> (<?= esc((string) ($adminAuth['role'] ?? '')) ?>)</div>
-        <div><strong>Password Updated:</strong> <?= esc((string) (($adminRec['password_changed_at'] ?? '') ?: 'Initial setup password')) ?></div>
+        <div><strong>Passphrase Updated:</strong> <?= esc((string) (($adminRec['passphrase_updated_at'] ?? '') ?: 'Not configured')) ?></div>
         <div><strong>Uploads Directory:</strong> <?= esc(nd_format_bytes($uploadBytes)) ?></div>
         <div><strong>JSON Storage:</strong> <?= esc(nd_format_bytes($storageBytes)) ?></div>
         <div><strong>PDF Upload Cap:</strong> <?= esc(nd_format_bytes(nd_effective_limit(ND_PDF_MAX_BYTES))) ?> (PHP: <?= esc((string) ini_get('upload_max_filesize')) ?>)</div>

@@ -78,8 +78,8 @@ include __DIR__ . '/includes/header.php';
         <button type="button" class="activity-filter-btn" data-filter-target="college-wide" data-filter-scope="gallery" aria-pressed="false">College-wide</button>
       </div>
 
-      <div class="grid grid-3 scene-3d-stage" id="gallery-filter-grid" data-animate="stagger">
-        <?php foreach ($galleryPhotos as $item): ?>
+      <div class="activity-gallery-grid scene-3d-stage" id="gallery-filter-grid" data-animate="stagger">
+        <?php foreach ($galleryPhotos as $index => $item): ?>
           <article class="card card--inner-lined card-3d-layer activity-gallery-card" data-filter-item="<?= esc($item['filter']) ?>" data-tilt-activity>
             <a
               href="<?= esc($item['url']) ?>"
@@ -87,21 +87,24 @@ include __DIR__ . '/includes/header.php';
               data-type="image"
               data-gallery="nd-campus-gallery"
               data-title="<?= esc($item['title']) ?><?= $item['caption'] !== '' ? ' — ' . esc($item['caption']) : '' ?>"
-              style="aspect-ratio:4/3;display:block;overflow:hidden;"
+              data-no-barba
+              data-barba-prevent
+              aria-label="View <?= esc($item['title']) ?> fullscreen"
             >
-              <img src="<?= esc($item['url']) ?>" alt="<?= esc($item['title']) ?>" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+              <img src="<?= esc($item['url']) ?>" alt="<?= esc($item['title'] . ' - ' . $item['dept']) ?>" loading="lazy" decoding="async">
+              <span class="activity-gallery-card__department"><?= esc($item['dept']) ?></span>
               <span class="activity-gallery-card__zoom" aria-hidden="true">View Fullscreen</span>
             </a>
             <div class="activity-gallery-card__body">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
-                <span class="placeholder-tag"><?= esc($item['dept']) ?></span>
+              <div class="activity-gallery-card__meta">
+                <span><?= esc(str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT)) ?></span>
                 <?php if ($item['date'] !== ''): ?>
-                  <span style="font-size:0.78rem;color:var(--text-muted);"><?= esc($item['date']) ?></span>
+                  <time datetime="<?= esc($item['date']) ?>"><?= esc(date('d M Y', strtotime($item['date']))) ?></time>
                 <?php endif; ?>
               </div>
-              <h3 style="font-size:1.12rem;margin-top:0.5rem;margin-bottom:0.25rem;"><?= esc($item['title']) ?></h3>
+              <h3><?= esc($item['title']) ?></h3>
               <?php if ($item['caption'] !== ''): ?>
-                <p style="font-size:0.86rem;color:var(--text-secondary);margin:0;"><?= esc($item['caption']) ?></p>
+                <p><?= esc($item['caption']) ?></p>
               <?php endif; ?>
             </div>
           </article>

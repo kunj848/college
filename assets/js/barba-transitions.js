@@ -22,7 +22,15 @@
           const href = data.href || '';
           if (!href) return false;
           if (href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('whatsapp:') || href.indexOf('wa.me/') !== -1 || /\.pdf(\?|#|$)/i.test(href)) return true;
-          return !!(data.el && (data.el.hasAttribute('data-no-barba') || data.el.hasAttribute('download') || data.el.getAttribute('target') === '_blank'));
+          if (!data.el) return false;
+          return !!(
+            data.el.hasAttribute('data-no-barba') ||
+            data.el.hasAttribute('data-barba-prevent') ||
+            data.el.classList.contains('glightbox') ||
+            data.el.closest('.glightbox') ||
+            data.el.hasAttribute('download') ||
+            data.el.getAttribute('target') === '_blank'
+          );
         },
         transitions: [
           {

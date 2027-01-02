@@ -8,7 +8,12 @@
   let ctx = null;
   let tiltElements = [];
   let lightboxInstance = null;
+  let lightboxRoot = null;
   let cleanups = [];
+  let lightboxScrollPosition = 0;
+  let lightboxBodyOverflow = '';
+  let lightboxLenisWasRunning = false;
+  let lightboxTrigger = null;
 
   function listen(el, evt, fn) {
     if (!el) return;
@@ -19,8 +24,11 @@
   }
 
   function init(container) {
-    cleanup();
     const root = container || document;
+    if (lightboxInstance && lightboxRoot === root) {
+      return;
+    }
+    cleanup();
     const reduced = global.NDSharedAnim && global.NDSharedAnim.isReducedMotion();
     const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
 
@@ -31,9 +39,61 @@
       }
     }
 
-    if (typeof GLightbox !== 'undefined' && root.querySelector('.glightbox')) {
-      lightboxInstance = GLightbox({ selector: '.glightbox', touchNavigation: true });
+    if (typeof GLightbox !== 'undefined' && root.querySelector('.activity-gallery-card .glightbox')) {
+      lightboxRoot = root;
+      root.querySelectorAll('.activity-gallery-card .glightbox').forEach(function (anchor) {
+        listen(anchor, 'click', function () {
+          lightboxTrigger = anchor;
+        });
+      });
+      lightboxInstance = GLightbox({
+        selector: '.activity-gallery-card .glightbox',
+        touchNavigation: true,
+        openEffect: 'fade',
+        closeEffect: 'fade',
+        slideEffect: 'slide',
+        loop: true,
+        onOpen: function () {
+          const active = document.activeElement;
+          lightboxTrigger = active && active.classList && active.classList.contains('glightbox') ? active : null;
+          lightboxScrollPosition = window.scrollY;
+          lightboxBodyOverflow = document.body.style.overflow;
+          document.body.style.overflow = 'hidden';
+          document.body.classList.add('nd-lightbox-open');
+          if (global.NDLenis) {
+            lightboxLenisWasRunning = typeof global.NDLenis.isStopped !== 'function' || !global.NDLenis.isStopped();
+            if (lightboxLenisWasRunning && typeof global.NDLenis.stop === 'function') {
+              global.NDLenis.stop();
+            }
+          }
+        },
+        onClose: function () {
+          document.body.classList.remove('nd-lightbox-open');
+          document.body.style.overflow = lightboxBodyOverflow;
+          if (global.NDLenis) {
+            if (lightboxLenisWasRunning && typeof global.NDLenis.start === 'function') {
+              global.NDLenis.start();
+            }
+          }
+          window.scrollTo(0, lightboxScrollPosition);
+          if (lightboxTrigger && typeof lightboxTrigger.focus === 'function') {
+            lightboxTrigger.focus({ preventScroll: true });
+          }
+          lightboxTrigger = null;
+        }
+      });
     }
+
+    root.querySelectorAll('.activity-gallery-card__media img').forEach(function (img) {
+      function markError() {
+        img.closest('.activity-gallery-card__media')?.classList.add('is-image-error');
+      }
+      if (img.complete && img.naturalWidth === 0) {
+        markError();
+      } else {
+        listen(img, 'error', markError);
+      }
+    });
 
     // Category filter buttons (Events, Gallery, Notices)
     const filterButtons = Array.from(root.querySelectorAll('.activity-filter-btn'));
@@ -116,6 +176,7 @@
       lightboxInstance.destroy();
       lightboxInstance = null;
     }
+    lightboxRoot = null;
     tiltElements.forEach(function (el) {
       if (el && el.vanillaTilt) el.vanillaTilt.destroy();
     });

@@ -65,8 +65,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
   <meta name="theme-color" content="#101D35">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Nakum Admin">
-  <title>Sign In | Nakum Admin Pro</title>
+  <meta name="apple-mobile-web-app-title" content="N. D. Nakum Institute">
+  <title>Sign In | N. D. Nakum Institute</title>
   <link rel="icon" type="image/png" href="<?= esc(asset('assets/images/logo/favicon.png')) ?>">
   <link rel="apple-touch-icon" href="<?= esc(nd_admin_url('assets/icons/apple-touch-icon.png')) ?>">
   <link rel="manifest" href="<?= esc(nd_admin_url('manifest.webmanifest')) ?>">
@@ -99,11 +99,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
       <div class="adm-login-brand">
         <picture class="adm-login-crest">
           <source srcset="<?= esc(asset('assets/images/logo/nd-nakum-logo.webp')) ?>" type="image/webp">
-          <img src="<?= esc(asset('assets/images/logo/nd-nakum-logo.png')) ?>" alt="N.D. Nakum College Official Logo" width="48" height="48">
+          <img src="<?= esc(asset('assets/images/logo/nd-nakum-logo.png')) ?>" alt="N.D. Nakum Institute Official Logo" width="48" height="48">
         </picture>
         <div>
           <span class="adm-login-kicker">Nakum Admin Pro</span>
-          <h1 id="login-heading">N. D. Nakum College</h1>
+          <h1 id="login-heading">N. D. Nakum Institute</h1>
           <p class="adm-login-sub">Nursing &amp; B.C.A. Administration Suite</p>
         </div>
       </div>
